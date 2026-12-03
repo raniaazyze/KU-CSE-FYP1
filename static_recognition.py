@@ -89,6 +89,82 @@ def apply_tip_contact_check(points, comparison, settings):
     result["passed"] = contact_passed and result["score"] >= threshold
     return result
 
+def apply_tip_opening_check(points, comparison, settings):
+    """Check the fingertip opening for the C development profile."""
+    tips = settings.get("landmarks")
+    limit = settings.get("lower_limit")
+    mean_limit = settings.get("mean_opening_lower_limit")
+
+    if (not isinstance(tips, list) or len(tips) != 2
+            or tips[0] == tips[1]
+            or any(isinstance(t, bool) or not isinstance(t, int)
+                   or not 0 <= t <= 20 for t in tips)
+            or isinstance(limit, bool)
+            or not isinstance(limit, (int, float))
+            or not math.isfinite(limit) or limit <= 0):
+        raise LandmarkError("Invalid tip opening settings.")
+
+    if mean_limit is not None:
+        if (isinstance(mean_limit, bool)
+                or not isinstance(mean_limit, (int, float))
+                or not math.isfinite(mean_limit)
+                or mean_limit <= 0):
+            raise LandmarkError("Invalid mean opening setting.")
+
+    normalized = normalize(points)
+
+    def distance(a, b):
+        return math.sqrt(sum(
+            (normalized[a][axis] - normalized[b][axis]) ** 2
+            for axis in ("x", "y", "z")
+        ))
+
+    threshold = comparison["threshold"]
+
+    def opening_score(gap, minimum):
+        if gap <= 0:
+            return 0
+        return math.floor(max(
+            0, 100 - (100 - threshold) * minimum / gap
+        ))
+
+    name = settings.get("name") or "tip_opening_gap"
+    gap = distance(tips[0], tips[1])
+
+    features = {name: gap}
+    limits = {name: limit}
+    checks = {name: gap >= limit}
+    shape_score = opening_score(gap, limit)
+
+    if mean_limit is not None:
+        mean_gap = sum(
+            distance(4, tip) for tip in (8, 12, 16, 20)
+        ) / 4
+
+        mean_name = "thumb_four_finger_mean_gap"
+        features[mean_name] = mean_gap
+        limits[mean_name] = mean_limit
+        checks[mean_name] = mean_gap >= mean_limit
+        shape_score = min(
+            shape_score, opening_score(mean_gap, mean_limit)
+        )
+
+    result = dict(comparison)
+    result.update(
+        angle_score=comparison["score"],
+        shape_score=shape_score,
+        shape_features=features,
+        shape_lower_limits=limits,
+        shape_checks=checks,
+        score=min(comparison["score"], shape_score),
+    )
+    result["passed"] = (
+        comparison["passed"]
+        and all(checks.values())
+        and result["score"] >= threshold
+    )
+    return result
+
 def compare_lesson(user_landmarks, reference_data, lesson_id, sign_name, request_data):
     # This file is required so a missing installation cannot silently use old scoring.
     with PROFILE_PATH.open(encoding='utf-8') as source:
@@ -119,6 +195,11 @@ def compare_lesson(user_landmarks, reference_data, lesson_id, sign_name, request
         tip_contact = profile.get("tip_contact_check", {})
         if tip_contact.get("enabled") is True:
             result = apply_tip_contact_check(user_landmarks, result, tip_contact)
+        tip_opening = profile.get("tip_opening_check", {})
+        if tip_opening.get("enabled") is True:
+            result = apply_tip_opening_check(
+                user_landmarks, result, tip_opening
+            )
         if profile.get('shape_checks', {}).get('enabled') is True:
             result = apply_shape_checks(user_landmarks, result, profile['shape_checks'])
         result.update(reference_source=('configured_single_angles'

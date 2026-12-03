@@ -325,87 +325,162 @@
       }
     },
     "12": {
+      "enabled": true,
+      "sign_name": "7",
+      "method": "angles",
+      "slope": 1,
+      "threshold": 70,
+      "reference": {
+        "angles": [
+          156.4451189244938,
+          165.4870789192776,
+          174.64340622288518,
+          175.69143299393528,
+          170.8107554487623,
+          177.89869968873523,
+          79.31694757767414,
+          146.3012746353786,
+          173.2330584203897,
+          175.4524215451924
+        ],
+        "reference_method": "mean_joint_angles"
+      },
+      "reference_hand": "right",
+      "capture_count": 5,
+      "source": "lesson-12-7_experiment.json",
+      "evaluation_scope": "Number 7 development candidate. Saved-input replay: correct right 10/10, correct left 9/10; incorrect accepted 0/10 per hand. Settings selected using these inputs; fresh evaluation pending.",
+      "number_7_checks": {
+        "enabled": true,
+        "ring_weight": 0.5,
+        "thumb_ring_gap_limit": 0.55
+      }
+    },
+    "13": {
+      "enabled": true,
+      "sign_name": "8",
+      "method": "angles",
+      "slope": 1,
+      "threshold": 70,
+      "reference": {
+        "angles": [
+          156.72205859847983,
+          143.0036365180353,
+          176.11374492319513,
+          174.07552074912013,
+          46.86814044350013,
+          149.9765563325763,
+          171.06706066412778,
+          174.75013087767198,
+          174.839555243473,
+          178.064536362643
+        ],
+        "reference_method": "mean_joint_angles"
+      },
+      "reference_hand": "right",
+      "capture_count": 5,
+      "source": "lesson-13-8_experiment.json",
+      "evaluation_scope": "Number 8 preliminary single-participant evaluation: 10/10 correct accepted and 0/10 incorrect accepted per hand in 40 saved inputs. Fresh actual-app evaluation pending."
+    },
+    "14": {
+      "enabled": true,
+      "sign_name": "9",
+      "method": "angles",
+      "slope": 1,
+      "threshold": 70,
+      "reference": {
+        "angles": [
+          174.51555852451813,
+          122.31164573746187,
+          91.41471524872786,
+          142.52994460794733,
+          176.1700590202795,
+          174.30709119563866,
+          174.82057522859287,
+          175.80516405002635,
+          176.61423993347086,
+          171.93298652999619
+        ],
+        "reference_method": "mean_joint_angles"
+      },
+      "reference_hand": "right",
+      "capture_count": 5,
+      "source": "lesson-14-9_experiment.json",
+      "evaluation_scope": "Number 9 preliminary single-participant evaluation: 10/10 correct accepted and 0/10 incorrect accepted per hand in 40 saved inputs. Fresh actual-app evaluation pending."
+    },
+    "15": {
+      "enabled": true,
+      "sign_name": "F",
+      "method": "angles",
+      "slope": 1,
+      "threshold": 70,
+      "reference": {
+        "angles": [
+          160.67364238622548,
+          132.56617234078058,
+          97.66482326311014,
+          155.87372063145068,
+          176.93516255421792,
+          175.2840487587536,
+          176.3747343950011,
+          174.71633582510216,
+          169.8722375146403,
+          177.24319692595213
+        ],
+        "reference_method": "mean_joint_angles"
+      },
+      "reference_hand": "left",
+      "capture_count": 5,
+      "source": "Five reference captures from lesson-23-F_experiment.json",
+      "evaluation_scope": "Left-hand F profile from five captures; not yet validated against look-alike wrong poses.",
+      "tip_contact_check": {
+        "enabled": true,
+        "version": 1,
+        "name": "thumb_index_tip_gap",
+        "landmarks": [
+          4,
+          8
+        ],
+        "upper_limit": 0.31929889823684376,
+        "reference_maxima": 0.21929889823684373,
+        "additive_margin": 0.1,
+        "construction": "Largest thumb-index tip gap across the five references plus a provisional margin, in palm-length units.",
+        "validation_scope": "Limit built from the five references only; fresh-data evaluation pending."
+      }
+    },
+    "16": {
   "enabled": true,
-  "sign_name": "7",
+  "sign_name": "C",
   "method": "angles",
   "slope": 1,
   "threshold": 70,
   "reference": {
     "angles": [
-      156.4451189244938,
-      165.4870789192776,
-      174.64340622288518,
-      175.69143299393528,
-      170.8107554487623,
-      177.89869968873523,
-      79.31694757767414,
-      146.3012746353786,
-      173.2330584203897,
-      175.4524215451924
+      159.2263002719791,
+      175.64795283725502,
+      142.18115919243428,
+      153.20583297820136,
+      121.36563257081707,
+      143.7770785299903,
+      121.75849137042341,
+      148.191812575291,
+      139.33377031728665,
+      157.269663056238
     ],
     "reference_method": "mean_joint_angles"
   },
   "reference_hand": "right",
   "capture_count": 5,
-  "source": "lesson-12-7_experiment.json",
-  "evaluation_scope": "Number 7 development candidate. Saved-input replay: correct right 10/10, correct left 9/10; incorrect accepted 0/10 per hand. Settings selected using these inputs; fresh evaluation pending.",
-  "number_7_checks": {
-    "enabled": true,
-    "ring_weight": 0.5,
-    "thumb_ring_gap_limit": 0.55
-  }
-},
-"13": {
+  "source": "lesson-16-C_experiment.json",
+  "evaluation_scope": "C development candidate: opening checks revised using 80 inspected inputs. Replay accepted all 40 correct inputs and rejected all 40 labelled incorrect inputs. Fresh evaluation of the revised checks pending.",
+  "tip_opening_check": {
   "enabled": true,
-  "sign_name": "8",
-  "method": "angles",
-  "slope": 1,
-  "threshold": 70,
-  "reference": {
-    "angles": [
-      156.72205859847983,
-      143.0036365180353,
-      176.11374492319513,
-      174.07552074912013,
-      46.86814044350013,
-      149.9765563325763,
-      171.06706066412778,
-      174.75013087767198,
-      174.839555243473,
-      178.064536362643
-    ],
-    "reference_method": "mean_joint_angles"
-  },
-  "reference_hand": "right",
-  "capture_count": 5,
-  "source": "lesson-13-8_experiment.json",
-  "evaluation_scope": "Number 8 preliminary single-participant evaluation: 10/10 correct accepted and 0/10 incorrect accepted per hand in 40 saved inputs. Fresh actual-app evaluation pending."
-},
-"14": {
-  "enabled": true,
-  "sign_name": "9",
-  "method": "angles",
-  "slope": 1,
-  "threshold": 70,
-  "reference": {
-    "angles": [
-      174.51555852451813,
-      122.31164573746187,
-      91.41471524872786,
-      142.52994460794733,
-      176.1700590202795,
-      174.30709119563866,
-      174.82057522859287,
-      175.80516405002635,
-      176.61423993347086,
-      171.93298652999619
-    ],
-    "reference_method": "mean_joint_angles"
-  },
-  "reference_hand": "right",
-  "capture_count": 5,
-  "source": "lesson-14-9_experiment.json",
-  "evaluation_scope": "Number 9 preliminary single-participant evaluation: 10/10 correct accepted and 0/10 incorrect accepted per hand in 40 saved inputs. Fresh actual-app evaluation pending."
+  "version": 1,
+  "name": "thumb_index_opening_gap",
+  "landmarks": [4, 8],
+  "lower_limit": 0.42,
+  "mean_opening_lower_limit": 0.55,
+  "construction": "Provisional index and mean four-fingertip opening limits selected using development inputs; not universal ASL validity boundaries."
+}
 }
   }
 }
