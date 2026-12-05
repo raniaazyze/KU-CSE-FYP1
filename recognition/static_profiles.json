@@ -621,6 +621,39 @@
   "maximum_absolute_cosine": 0.6,
   "minimum_thumb_index_cosine": 0.89
 }
+},
+"20": {
+  "enabled": true,
+  "sign_name": "H",
+  "method": "angles",
+  "slope": 1,
+  "threshold": 70,
+  "reference": {
+    "angles": [
+      143.1902557374921,
+      171.68923386452255,
+      173.14663764669848,
+      173.5164668848101,
+      169.12628123741223,
+      171.35019176431484,
+      71.59352097278203,
+      148.5502265992439,
+      83.23170052503326,
+      155.8383845701432
+    ],
+    "reference_method": "mean_joint_angles"
+  },
+  "reference_hand": "right",
+  "capture_count": 5,
+  "source": "lesson-20-H_experiment.json",
+  "evaluation_scope": "H preliminary single-participant evaluation: latest actual-app batch accepted correct H 5/5 per hand and rejected incorrect poses 8/8 per hand. Checks include weighted ring/little angle differences, curled fingers, thumb placement, index/middle extension and sideways direction. Broader validation pending.",
+  "h_thumb_position_check": {
+  "enabled": true,
+  "upper_limit": 1.25,
+  "minimum_extended_angle": 160,
+  "curled_finger_weight": 0.5,
+  "maximum_curled_angle": 140
+}
 }
   }
 }

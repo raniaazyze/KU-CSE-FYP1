@@ -1,0 +1,185 @@
+{
+  "format": "fyp-static-lesson",
+  "version": 1,
+  "identity": {
+    "language": "ASL",
+    "category": "지문자",
+    "sign_name": "H"
+  },
+  "category_description": "Basic Fingerspelling",
+  "lesson": {
+    "sign_name": "H",
+    "difficulty": "쉬움",
+    "video_url": null,
+    "image_url": null,
+    "description": "point your index and middle fingers out to the side, held together, and fold your other fingers in with the thumb.\n\n검지와 중지를 옆으로 향하게 하여 붙인 상태에서, 엄지손가락과 함께 나머지 손가락을 접으세요.",
+    "hint": ""
+  },
+  "gesture": {
+    "sign_name": "H",
+    "category": "지문자",
+    "hand": "right",
+    "landmarks": [
+      {
+        "id": 0,
+        "x": 0.3078,
+        "y": 0.7027,
+        "z": 0
+      },
+      {
+        "id": 1,
+        "x": 0.3594,
+        "y": 0.6362,
+        "z": 0.0584
+      },
+      {
+        "id": 2,
+        "x": 0.4106,
+        "y": 0.62,
+        "z": 0.0515
+      },
+      {
+        "id": 3,
+        "x": 0.4506,
+        "y": 0.6407,
+        "z": 0.0365
+      },
+      {
+        "id": 4,
+        "x": 0.4846,
+        "y": 0.6609,
+        "z": 0.0181
+      },
+      {
+        "id": 5,
+        "x": 0.4162,
+        "y": 0.5605,
+        "z": -0.036
+      },
+      {
+        "id": 6,
+        "x": 0.4919,
+        "y": 0.5568,
+        "z": -0.0414
+      },
+      {
+        "id": 7,
+        "x": 0.536,
+        "y": 0.5485,
+        "z": -0.0461
+      },
+      {
+        "id": 8,
+        "x": 0.5706,
+        "y": 0.5383,
+        "z": -0.0523
+      },
+      {
+        "id": 9,
+        "x": 0.416,
+        "y": 0.6013,
+        "z": -0.0699
+      },
+      {
+        "id": 10,
+        "x": 0.5064,
+        "y": 0.5859,
+        "z": -0.0696
+      },
+      {
+        "id": 11,
+        "x": 0.5544,
+        "y": 0.5842,
+        "z": -0.0662
+      },
+      {
+        "id": 12,
+        "x": 0.5945,
+        "y": 0.5783,
+        "z": -0.072
+      },
+      {
+        "id": 13,
+        "x": 0.4179,
+        "y": 0.6475,
+        "z": -0.09
+      },
+      {
+        "id": 14,
+        "x": 0.4894,
+        "y": 0.6601,
+        "z": -0.0524
+      },
+      {
+        "id": 15,
+        "x": 0.461,
+        "y": 0.6751,
+        "z": -0.0104
+      },
+      {
+        "id": 16,
+        "x": 0.4315,
+        "y": 0.6772,
+        "z": 0.0029
+      },
+      {
+        "id": 17,
+        "x": 0.4208,
+        "y": 0.6983,
+        "z": -0.1076
+      },
+      {
+        "id": 18,
+        "x": 0.4632,
+        "y": 0.6971,
+        "z": -0.0627
+      },
+      {
+        "id": 19,
+        "x": 0.4397,
+        "y": 0.7036,
+        "z": -0.0212
+      },
+      {
+        "id": 20,
+        "x": 0.416,
+        "y": 0.7061,
+        "z": -0.0009
+      }
+    ]
+  },
+  "recognition_profile": {
+    "enabled": true,
+    "sign_name": "H",
+    "method": "angles",
+    "slope": 1,
+    "threshold": 70,
+    "reference": {
+      "angles": [
+        143.1902557374921,
+        171.68923386452255,
+        173.14663764669848,
+        173.5164668848101,
+        169.12628123741223,
+        171.35019176431484,
+        71.59352097278203,
+        148.5502265992439,
+        83.23170052503326,
+        155.8383845701432
+      ],
+      "reference_method": "mean_joint_angles"
+    },
+    "reference_hand": "right",
+    "capture_count": 5,
+    "source": "lesson-20-H_experiment.json",
+    "evaluation_scope": "H preliminary single-participant evaluation: latest actual-app batch accepted correct H 5/5 per hand and rejected incorrect poses 8/8 per hand. Checks include weighted ring/little angle differences, curled fingers, thumb placement, index/middle extension and sideways direction. Broader validation pending.",
+    "h_thumb_position_check": {
+      "enabled": true,
+      "upper_limit": 1.25,
+      "minimum_extended_angle": 160,
+      "curled_finger_weight": 0.5,
+      "maximum_curled_angle": 140
+    }
+  },
+  "assets": []
+}

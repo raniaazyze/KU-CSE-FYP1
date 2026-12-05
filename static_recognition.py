@@ -321,6 +321,110 @@ def apply_g_direction_check(points, comparison, settings):
     result["passed"] = comparison["passed"] and sideways and parallel_passed
     return result
 
+def apply_h_thumb_check(points, comparison, settings):
+    limit = settings.get("upper_limit")
+    minimum = settings.get("minimum_extended_angle", 160)
+    weight = settings.get("curled_finger_weight", 1)
+    curl_maximum = settings.get("maximum_curled_angle", 140)
+
+    values = (limit, minimum, weight, curl_maximum)
+    if any(
+        isinstance(value, bool)
+        or not isinstance(value, (int, float))
+        or not math.isfinite(value)
+        for value in values
+    ):
+        raise LandmarkError("Invalid H recognition settings.")
+
+    if not (
+        limit > 0
+        and 0 < minimum <= 180
+        and 0 < weight <= 1
+        and 0 < curl_maximum < minimum
+    ):
+        raise LandmarkError("Invalid H recognition limits.")
+
+    angles = joint_angles(points)
+
+    fingers_extended = (
+        angles[2] >= minimum and angles[4] >= minimum
+    )
+    fingers_curled = (
+        angles[6] <= curl_maximum
+        and angles[8] <= curl_maximum
+    )
+
+    normalized = normalize(points)
+    gap = math.sqrt(sum(
+        (normalized[4][axis] - normalized[17][axis]) ** 2
+        for axis in ("x", "y", "z")
+    ))
+    tucked = gap <= limit
+
+    horizontal_components = []
+    for base, tip in ((5, 8), (9, 12)):
+        dx = normalized[tip]["x"] - normalized[base]["x"]
+        dy = normalized[tip]["y"] - normalized[base]["y"]
+        length = math.hypot(dx, dy)
+
+        if length < 1e-8:
+            raise LandmarkError(
+                "Show both extended fingers clearly to the camera."
+            )
+
+        horizontal_components.append(abs(dx) / length)
+
+    sideways = min(horizontal_components) >= 0.75
+
+    errors = dict(comparison["finger_errors"])
+    errors["ring"] *= weight
+    errors["little"] *= weight
+    distance = max(errors.values())
+
+    angle_score = round(max(
+        0, 100 - comparison["slope"] * distance
+    ))
+
+    checks_passed = (
+        tucked and fingers_extended and fingers_curled and sideways
+    )
+
+    result = dict(comparison)
+    result.update(
+        unweighted_angle_score=comparison["score"],
+        unweighted_distance=comparison["distance"],
+        weighted_finger_errors=errors,
+        distance=distance,
+        angle_score=angle_score,
+        score=angle_score,
+        h_curled_finger_weight=weight,
+        h_index_pip_angle=angles[2],
+        h_middle_pip_angle=angles[4],
+        h_ring_pip_angle=angles[6],
+        h_little_pip_angle=angles[8],
+        h_minimum_extended_angle=minimum,
+        h_maximum_curled_angle=curl_maximum,
+        h_fingers_extended=fingers_extended,
+        h_fingers_curled=fingers_curled,
+        h_thumb_to_little_base=gap,
+        h_thumb_upper_limit=limit,
+        h_thumb_position_passed=tucked,
+        h_horizontal_components=horizontal_components,
+        h_minimum_horizontal_component=0.75,
+        h_sideways_passed=sideways,
+    )
+
+    if not checks_passed:
+        result["score"] = min(
+            angle_score,
+            max(0, math.ceil(comparison["threshold"]) - 1),
+        )
+
+    result["passed"] = (
+        checks_passed and result["score"] >= comparison["threshold"]
+    )
+    return result
+
 def compare_lesson(user_landmarks, reference_data, lesson_id, sign_name, request_data):
     # This file is required so a missing installation cannot silently use old scoring.
     with PROFILE_PATH.open(encoding='utf-8') as source:
@@ -418,6 +522,15 @@ def compare_lesson(user_landmarks, reference_data, lesson_id, sign_name, request
             if sign_name != "G":
                 raise LandmarkError("G direction checks require sign name G.")
             result = apply_g_direction_check(user_landmarks, result, g_check)
+        h_check = profile.get("h_thumb_position_check", {})
+        if h_check.get("enabled") is True:
+            if sign_name != "H":
+                raise LandmarkError(
+                    "H thumb checks require sign name H."
+                )
+            result = apply_h_thumb_check(
+                user_landmarks, result, h_check
+            )
         result.update(reference_source=('configured_single_angles'
                                         if profile['reference'].get('reference_method') == 'single_capture_joint_angles'
                                         else 'configured_average_angles'),
