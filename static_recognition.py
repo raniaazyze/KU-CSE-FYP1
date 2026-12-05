@@ -425,6 +425,87 @@ def apply_h_thumb_check(points, comparison, settings):
     )
     return result
 
+def apply_k_checks(points, comparison, settings):
+    weight = settings.get("finger_weight")
+    gap_limit = settings.get("thumb_middle_gap_limit")
+    minimum_index = settings.get("minimum_index_angle")
+    maximum_curled = settings.get("maximum_curled_angle")
+
+    values = (weight, gap_limit, minimum_index, maximum_curled)
+    if any(
+        isinstance(value, bool)
+        or not isinstance(value, (int, float))
+        or not math.isfinite(value)
+        for value in values
+    ):
+        raise LandmarkError("Invalid K recognition settings.")
+
+    if not (
+        0 < weight <= 1
+        and gap_limit > 0
+        and 0 < maximum_curled < minimum_index <= 180
+    ):
+        raise LandmarkError("Invalid K recognition limits.")
+
+    angles = joint_angles(points)
+    normalized = normalize(points)
+
+    # Thumb tip (4) to middle-finger PIP joint (10).
+    gap = math.sqrt(sum(
+        (normalized[4][axis] - normalized[10][axis]) ** 2
+        for axis in ("x", "y", "z")
+    ))
+
+    thumb_position_passed = gap <= gap_limit
+    index_extended = angles[2] >= minimum_index
+    fingers_curled = (
+        angles[6] <= maximum_curled
+        and angles[8] <= maximum_curled
+    )
+
+    errors = dict(comparison["finger_errors"])
+    for finger in ("middle", "ring", "little"):
+        errors[finger] *= weight
+
+    distance = max(errors.values())
+    angle_score = round(max(
+        0, 100 - comparison["slope"] * distance
+    ))
+
+    checks_passed = (
+        thumb_position_passed and index_extended and fingers_curled
+    )
+
+    result = dict(comparison)
+    result.update(
+        unweighted_angle_score=comparison["score"],
+        unweighted_distance=comparison["distance"],
+        weighted_finger_errors=errors,
+        distance=distance,
+        angle_score=angle_score,
+        score=angle_score,
+        k_finger_weight=weight,
+        k_thumb_middle_gap=gap,
+        k_thumb_middle_gap_limit=gap_limit,
+        k_thumb_position_passed=thumb_position_passed,
+        k_index_pip_angle=angles[2],
+        k_index_extended=index_extended,
+        k_ring_pip_angle=angles[6],
+        k_little_pip_angle=angles[8],
+        k_fingers_curled=fingers_curled,
+    )
+
+    if not checks_passed:
+        result["score"] = min(
+            angle_score,
+            max(0, math.ceil(comparison["threshold"]) - 1),
+        )
+
+    result["passed"] = (
+        checks_passed and result["score"] >= comparison["threshold"]
+    )
+    return result
+
 def compare_lesson(user_landmarks, reference_data, lesson_id, sign_name, request_data):
     # This file is required so a missing installation cannot silently use old scoring.
     with PROFILE_PATH.open(encoding='utf-8') as source:
@@ -531,6 +612,17 @@ def compare_lesson(user_landmarks, reference_data, lesson_id, sign_name, request
             result = apply_h_thumb_check(
                 user_landmarks, result, h_check
             )
+
+        k_check = profile.get("k_checks", {})
+        if k_check.get("enabled") is True:
+            if sign_name != "K":
+                raise LandmarkError(
+                    "K checks require sign name K."
+                )
+            result = apply_k_checks(
+                user_landmarks, result, k_check
+            )
+
         result.update(reference_source=('configured_single_angles'
                                         if profile['reference'].get('reference_method') == 'single_capture_joint_angles'
                                         else 'configured_average_angles'),

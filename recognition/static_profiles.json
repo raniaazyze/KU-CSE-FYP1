@@ -680,6 +680,39 @@
   "capture_count": 5,
   "source": "lesson-21-I_experiment.json",
   "evaluation_scope": "I preliminary single-participant evaluation: fresh actual-app batch accepted correct I 5/5 per hand and rejected incorrect poses 6/6 per hand. Correct scores ranged from 71 to 75. Broader validation pending."
+},
+"22": {
+  "enabled": true,
+  "sign_name": "K",
+  "method": "angles",
+  "slope": 1,
+  "threshold": 70,
+  "reference": {
+    "angles": [
+      170.35085277963213,
+      173.54149847398793,
+      171.20240579033958,
+      174.27301431688477,
+      148.54017028654192,
+      170.0573971337597,
+      76.23040533208453,
+      159.3613897158671,
+      83.91459163803685,
+      152.7633887792021
+    ],
+    "reference_method": "mean_joint_angles"
+  },
+  "reference_hand": "right",
+  "capture_count": 5,
+  "source": "lesson-22-K_experiment.json",
+  "evaluation_scope": "K preliminary single-participant actual-app evaluation: correct K accepted 5/5 per hand. Incorrect poses rejected in all 11 detected attempts; one additional right-hand D attempt had no hand detected. Broader validation pending.",
+  "k_checks": {
+    "enabled": true,
+    "finger_weight": 0.5,
+    "thumb_middle_gap_limit": 0.36,
+    "minimum_index_angle": 160,
+    "maximum_curled_angle": 155
+  }
 }
   }
 }

@@ -1,0 +1,185 @@
+{
+  "format": "fyp-static-lesson",
+  "version": 1,
+  "identity": {
+    "language": "ASL",
+    "category": "지문자",
+    "sign_name": "K"
+  },
+  "category_description": "Basic Fingerspelling",
+  "lesson": {
+    "sign_name": "K",
+    "difficulty": "쉬움",
+    "video_url": null,
+    "image_url": null,
+    "description": "hold your dominant hand up with your palm facing outward, point your index and middle fingers upward in a V, and tuck your thumb up between them while curling your ring and pinky fingers against your palm. \n\n주로 사용하는 손을 손바닥이 바깥을 향하게 들어 올리고, 검지와 중지를 V자 모양으로 위로 향하게 한 뒤, 엄지를 그 사이에 끼우고 약지와 손가락을 손바닥 쪽으로 말아 올리세요",
+    "hint": ""
+  },
+  "gesture": {
+    "sign_name": "K",
+    "category": "지문자",
+    "hand": "right",
+    "landmarks": [
+      {
+        "id": 0,
+        "x": 0.2103,
+        "y": 0.8553,
+        "z": 0
+      },
+      {
+        "id": 1,
+        "x": 0.2502,
+        "y": 0.7598,
+        "z": 0.0096
+      },
+      {
+        "id": 2,
+        "x": 0.2578,
+        "y": 0.6767,
+        "z": 0.0041
+      },
+      {
+        "id": 3,
+        "x": 0.263,
+        "y": 0.6125,
+        "z": -0.0107
+      },
+      {
+        "id": 4,
+        "x": 0.2769,
+        "y": 0.5554,
+        "z": -0.0242
+      },
+      {
+        "id": 5,
+        "x": 0.1985,
+        "y": 0.6263,
+        "z": 0.0144
+      },
+      {
+        "id": 6,
+        "x": 0.2215,
+        "y": 0.5482,
+        "z": -0.0056
+      },
+      {
+        "id": 7,
+        "x": 0.2354,
+        "y": 0.4971,
+        "z": -0.0171
+      },
+      {
+        "id": 8,
+        "x": 0.2437,
+        "y": 0.455,
+        "z": -0.0237
+      },
+      {
+        "id": 9,
+        "x": 0.1799,
+        "y": 0.6375,
+        "z": -0.0052
+      },
+      {
+        "id": 10,
+        "x": 0.235,
+        "y": 0.565,
+        "z": -0.0326
+      },
+      {
+        "id": 11,
+        "x": 0.2672,
+        "y": 0.5301,
+        "z": -0.0417
+      },
+      {
+        "id": 12,
+        "x": 0.2875,
+        "y": 0.502,
+        "z": -0.0431
+      },
+      {
+        "id": 13,
+        "x": 0.1718,
+        "y": 0.6588,
+        "z": -0.0268
+      },
+      {
+        "id": 14,
+        "x": 0.254,
+        "y": 0.6305,
+        "z": -0.058
+      },
+      {
+        "id": 15,
+        "x": 0.2671,
+        "y": 0.6885,
+        "z": -0.0534
+      },
+      {
+        "id": 16,
+        "x": 0.2656,
+        "y": 0.7302,
+        "z": -0.0413
+      },
+      {
+        "id": 17,
+        "x": 0.1757,
+        "y": 0.6864,
+        "z": -0.0487
+      },
+      {
+        "id": 18,
+        "x": 0.2445,
+        "y": 0.6675,
+        "z": -0.0663
+      },
+      {
+        "id": 19,
+        "x": 0.2576,
+        "y": 0.7057,
+        "z": -0.0595
+      },
+      {
+        "id": 20,
+        "x": 0.256,
+        "y": 0.7344,
+        "z": -0.0492
+      }
+    ]
+  },
+  "recognition_profile": {
+    "enabled": true,
+    "sign_name": "K",
+    "method": "angles",
+    "slope": 1,
+    "threshold": 70,
+    "reference": {
+      "angles": [
+        170.35085277963213,
+        173.54149847398793,
+        171.20240579033958,
+        174.27301431688477,
+        148.54017028654192,
+        170.0573971337597,
+        76.23040533208453,
+        159.3613897158671,
+        83.91459163803685,
+        152.7633887792021
+      ],
+      "reference_method": "mean_joint_angles"
+    },
+    "reference_hand": "right",
+    "capture_count": 5,
+    "source": "lesson-22-K_experiment.json",
+    "evaluation_scope": "K preliminary single-participant actual-app evaluation: correct K accepted 5/5 per hand. Incorrect poses rejected in all 11 detected attempts; one additional right-hand D attempt had no hand detected. Broader validation pending.",
+    "k_checks": {
+      "enabled": true,
+      "finger_weight": 0.5,
+      "thumb_middle_gap_limit": 0.36,
+      "minimum_index_angle": 160,
+      "maximum_curled_angle": 155
+    }
+  },
+  "assets": []
+}
