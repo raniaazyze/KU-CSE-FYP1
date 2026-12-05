@@ -1,0 +1,187 @@
+{
+  "format": "fyp-static-lesson",
+  "version": 1,
+  "identity": {
+    "language": "ASL",
+    "category": "지문자",
+    "sign_name": "G"
+  },
+  "category_description": "Basic Fingerspelling",
+  "lesson": {
+    "sign_name": "G",
+    "difficulty": "쉬움",
+    "video_url": null,
+    "image_url": null,
+    "description": "hold your dominant hand up with your palm facing sideways toward your chest, curl your middle, ring, and pinky fingers tightly into your palm, and extend your index finger and thumb straight out horizontally so they are parallel to each other with a small gap between them.\n\n주로 사용하는 손을 가슴 쪽으로 옆으로 향하게 들어 올리고, 중지, 약지, 손가락을 손바닥 안으로 단단히 말아 올린 뒤, 검지와 엄지를 수평으로 곧게 펴서 서로 평행하게 놓되 약간의 간격을 둡니다.",
+    "hint": ""
+  },
+  "gesture": {
+    "sign_name": "G",
+    "category": "지문자",
+    "hand": "right",
+    "landmarks": [
+      {
+        "id": 0,
+        "x": 0.33,
+        "y": 0.8473,
+        "z": 0
+      },
+      {
+        "id": 1,
+        "x": 0.3693,
+        "y": 0.7884,
+        "z": 0.004
+      },
+      {
+        "id": 2,
+        "x": 0.4209,
+        "y": 0.7459,
+        "z": -0.009
+      },
+      {
+        "id": 3,
+        "x": 0.4745,
+        "y": 0.7332,
+        "z": -0.0245
+      },
+      {
+        "id": 4,
+        "x": 0.5184,
+        "y": 0.7242,
+        "z": -0.0401
+      },
+      {
+        "id": 5,
+        "x": 0.41,
+        "y": 0.6802,
+        "z": -0.0305
+      },
+      {
+        "id": 6,
+        "x": 0.4859,
+        "y": 0.6917,
+        "z": -0.0483
+      },
+      {
+        "id": 7,
+        "x": 0.5289,
+        "y": 0.6969,
+        "z": -0.0578
+      },
+      {
+        "id": 8,
+        "x": 0.5603,
+        "y": 0.6979,
+        "z": -0.0652
+      },
+      {
+        "id": 9,
+        "x": 0.4057,
+        "y": 0.7119,
+        "z": -0.0456
+      },
+      {
+        "id": 10,
+        "x": 0.4775,
+        "y": 0.753,
+        "z": -0.0628
+      },
+      {
+        "id": 11,
+        "x": 0.4605,
+        "y": 0.7744,
+        "z": -0.0601
+      },
+      {
+        "id": 12,
+        "x": 0.4376,
+        "y": 0.7673,
+        "z": -0.0595
+      },
+      {
+        "id": 13,
+        "x": 0.4032,
+        "y": 0.7576,
+        "z": -0.0594
+      },
+      {
+        "id": 14,
+        "x": 0.4704,
+        "y": 0.7941,
+        "z": -0.0711
+      },
+      {
+        "id": 15,
+        "x": 0.4507,
+        "y": 0.8093,
+        "z": -0.0568
+      },
+      {
+        "id": 16,
+        "x": 0.4293,
+        "y": 0.7997,
+        "z": -0.0489
+      },
+      {
+        "id": 17,
+        "x": 0.4023,
+        "y": 0.8053,
+        "z": -0.0733
+      },
+      {
+        "id": 18,
+        "x": 0.4536,
+        "y": 0.829,
+        "z": -0.0756
+      },
+      {
+        "id": 19,
+        "x": 0.4364,
+        "y": 0.8388,
+        "z": -0.0626
+      },
+      {
+        "id": 20,
+        "x": 0.416,
+        "y": 0.8299,
+        "z": -0.0547
+      }
+    ]
+  },
+  "recognition_profile": {
+    "enabled": true,
+    "sign_name": "G",
+    "method": "angles",
+    "slope": 1,
+    "threshold": 70,
+    "reference": {
+      "angles": [
+        150.86928223836736,
+        174.6871745666033,
+        178.54242401343046,
+        178.5741707925601,
+        73.03674845048286,
+        113.73627706135244,
+        57.41126115597372,
+        124.65182707686111,
+        56.7744433283504,
+        130.41730790284856
+      ],
+      "reference_method": "mean_joint_angles"
+    },
+    "reference_hand": "right",
+    "capture_count": 5,
+    "source": "lesson-19-G_experiment.json",
+    "evaluation_scope": "G preliminary single-participant evaluation. With the latest checks, an initial actual-app batch accepted correct G 5/5 right and 2/5 left, and rejected finger hearts 5/5 per hand. A subsequent left-hand batch accepted 5/5 correct G and rejected 5/5 finger hearts. Earlier correct-pose rejection remains a limitation.",
+    "index_extension_check": {
+      "enabled": true,
+      "minimum_angle": 165
+    },
+    "g_direction_check": {
+      "enabled": true,
+      "maximum_absolute_cosine": 0.6,
+      "minimum_thumb_index_cosine": 0.89
+    }
+  },
+  "assets": []
+}

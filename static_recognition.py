@@ -266,6 +266,61 @@ def apply_e_thumb_position_check(points, comparison, settings):
     result["passed"] = comparison["passed"] and placement_passed
     return result
 
+def apply_g_direction_check(points, comparison, settings):
+    """Require a sideways index direction relative to the palm in image space."""
+    maximum = settings.get("maximum_absolute_cosine")
+    if (isinstance(maximum, bool)
+            or not isinstance(maximum, (int, float))
+            or not math.isfinite(maximum) or not 0 < maximum < 1):
+        raise LandmarkError("Invalid G direction setting.")
+
+    minimum_parallel = settings.get("minimum_thumb_index_cosine")
+    if minimum_parallel is not None and (
+            isinstance(minimum_parallel, bool)
+            or not isinstance(minimum_parallel, (int, float))
+            or not math.isfinite(minimum_parallel)
+            or not -1 <= minimum_parallel <= 1):
+        raise LandmarkError("Invalid G thumb-index direction setting.")
+
+    points = normalize(points)
+    palm = [points[9][axis] - points[0][axis] for axis in ("x", "y")]
+    index = [points[8][axis] - points[5][axis] for axis in ("x", "y")]
+    denominator = math.sqrt(sum(v * v for v in palm) * sum(v * v for v in index))
+    if denominator < 1e-8:
+        raise LandmarkError("Show the palm and index finger clearly to the camera.")
+
+    cosine = sum(a * b for a, b in zip(palm, index)) / denominator
+    sideways = abs(cosine) <= maximum
+    result = dict(comparison)
+    result.update(
+        g_index_palm_cosine=cosine,
+        g_maximum_absolute_cosine=maximum,
+        g_direction_passed=sideways,
+    )
+    parallel_passed = True
+    if minimum_parallel is not None:
+        thumb = [points[4][axis] - points[2][axis] for axis in ("x", "y")]
+        parallel_denominator = math.sqrt(
+            sum(v * v for v in thumb) * sum(v * v for v in index)
+        )
+        if parallel_denominator < 1e-8:
+            raise LandmarkError("Show the thumb and index finger clearly to the camera.")
+        parallel_cosine = sum(a * b for a, b in zip(thumb, index)) / parallel_denominator
+        parallel_cosine = max(-1.0, min(1.0, parallel_cosine))
+        parallel_passed = parallel_cosine >= minimum_parallel
+        result.update(
+            g_thumb_index_cosine=parallel_cosine,
+            g_minimum_thumb_index_cosine=minimum_parallel,
+            g_thumb_index_parallel_passed=parallel_passed,
+        )
+
+    if not sideways or not parallel_passed:
+        result["score"] = min(
+            result["score"], max(0, math.ceil(result["threshold"]) - 1)
+        )
+    result["passed"] = comparison["passed"] and sideways and parallel_passed
+    return result
+
 def compare_lesson(user_landmarks, reference_data, lesson_id, sign_name, request_data):
     # This file is required so a missing installation cannot silently use old scoring.
     with PROFILE_PATH.open(encoding='utf-8') as source:
@@ -358,6 +413,11 @@ def compare_lesson(user_landmarks, reference_data, lesson_id, sign_name, request
             result = apply_e_thumb_position_check(
                 user_landmarks, result, e_check
             )
+        g_check = profile.get("g_direction_check", {})
+        if g_check.get("enabled") is True:
+            if sign_name != "G":
+                raise LandmarkError("G direction checks require sign name G.")
+            result = apply_g_direction_check(user_landmarks, result, g_check)
         result.update(reference_source=('configured_single_angles'
                                         if profile['reference'].get('reference_method') == 'single_capture_joint_angles'
                                         else 'configured_average_angles'),

@@ -586,6 +586,41 @@
   }
 ],
   "evaluation_scope": "E development candidate: original five-capture average plus two five-capture alternative averages and a thumb-position check. Replayed 140 inspected diagnostic inputs: 50 valid E examples accepted and 90 incorrect examples rejected. These inputs were used during development; fresh evaluation pending."
+},
+"19": {
+  "enabled": true,
+  "sign_name": "G",
+  "method": "angles",
+  "slope": 1,
+  "threshold": 70,
+  "reference": {
+    "angles": [
+      150.86928223836736,
+      174.6871745666033,
+      178.54242401343046,
+      178.5741707925601,
+      73.03674845048286,
+      113.73627706135244,
+      57.41126115597372,
+      124.65182707686111,
+      56.7744433283504,
+      130.41730790284856
+    ],
+    "reference_method": "mean_joint_angles"
+  },
+  "reference_hand": "right",
+  "capture_count": 5,
+  "source": "lesson-19-G_experiment.json",
+  "evaluation_scope": "G preliminary single-participant evaluation. With the latest checks, an initial actual-app batch accepted correct G 5/5 right and 2/5 left, and rejected finger hearts 5/5 per hand. A subsequent left-hand batch accepted 5/5 correct G and rejected 5/5 finger hearts. Earlier correct-pose rejection remains a limitation.",
+  "index_extension_check": {
+    "enabled": true,
+    "minimum_angle": 165
+  },
+  "g_direction_check": {
+  "enabled": true,
+  "maximum_absolute_cosine": 0.6,
+  "minimum_thumb_index_cosine": 0.89
+}
 }
   }
 }
