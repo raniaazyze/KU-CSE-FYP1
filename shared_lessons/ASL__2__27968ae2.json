@@ -11,7 +11,7 @@
     "sign_name": "2",
     "difficulty": "쉬움",
     "video_url": null,
-    "image_url": null,
+    "image_url": "/static/uploads/images/lesson_7_ac6c4b3dbce84bf5aeac7e034eea8f9f.png",
     "description": "Extend your index and middle fingers straight up in a \"V\" shape. /  검지와 중지를 위로 곧게 뻗어 'V'자 모양을 만드세요.",
     "hint": ""
   },
@@ -174,5 +174,11 @@
     "source": "lesson-7-2_experiment_corrected.json (five right-hand reference captures)",
     "evaluation_scope": "Number 2 preliminary single-participant evaluation: 10/10 correct accepted and 0/10 incorrect accepted per hand in 40 saved inputs; broader validation pending."
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/9f56348b1f007b36de5de94f216c1cda29936c9d5e9e35ba4f9fb19e488c8c60.png",
+      "sha256": "9f56348b1f007b36de5de94f216c1cda29936c9d5e9e35ba4f9fb19e488c8c60"
+    }
+  ]
 }

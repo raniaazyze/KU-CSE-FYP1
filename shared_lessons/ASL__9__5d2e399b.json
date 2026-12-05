@@ -11,7 +11,7 @@
     "sign_name": "9",
     "difficulty": "쉬움",
     "video_url": null,
-    "image_url": null,
+    "image_url": "/static/uploads/images/lesson_14_56674c081aae49898977bfd819b05bdd.png",
     "description": "hold your dominant hand up with your palm facing forward and touch the tip of your index finger to your thumb while keeping your middle, ring, and pinky fingers extended straight up. / 주로 사용하는 손을 손바닥이 앞으로 향하게 들어 올리고, 검지 끝을 엄지에 닿게 하면서 중지, 약지, 손가락은 곧게 펴세요",
     "hint": ""
   },
@@ -174,5 +174,11 @@
     "source": "lesson-14-9_experiment.json",
     "evaluation_scope": "Number 9 preliminary single-participant evaluation: 10/10 correct accepted and 0/10 incorrect accepted per hand in 40 saved inputs. Fresh actual-app evaluation pending."
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/7aba42d64d0ed8100a1135041a358dba9b0d462727d06fb4feec60b643eb4522.png",
+      "sha256": "7aba42d64d0ed8100a1135041a358dba9b0d462727d06fb4feec60b643eb4522"
+    }
+  ]
 }

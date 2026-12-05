@@ -11,7 +11,7 @@
     "sign_name": "D",
     "difficulty": "쉬움",
     "video_url": null,
-    "image_url": null,
+    "image_url": "/static/uploads/images/lesson_17_483f91d3e4ef4c1d87f338326e24a13d.png",
     "description": "Curve your fingers and thumb to form a C shape. Straighten your index finger upward, then bring the tips of your middle, ring and little fingers to your thumb tip, keeping a rounded shape. // 손가락과 엄지를 둥글게 굽혀 C 모양을 만드세요. 검지를 위로 펴고, 중지·약지·새끼손가락 끝을 엄지 끝에 모아 둥근 모양을 유지하세요.",
     "hint": ""
   },
@@ -193,5 +193,11 @@
       "construction": "Image-plane thumb-middle fingertip distance divided by image-plane palm length. Provisional limit selected using development inputs; proximity does not prove contact."
     }
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/edd3e65aed4c1fa02ab547c345f9baeda2fbdd98bc98bd15d11e12ede004eb03.png",
+      "sha256": "edd3e65aed4c1fa02ab547c345f9baeda2fbdd98bc98bd15d11e12ede004eb03"
+    }
+  ]
 }

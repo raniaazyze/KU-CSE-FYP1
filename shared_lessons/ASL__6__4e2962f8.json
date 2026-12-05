@@ -11,7 +11,7 @@
     "sign_name": "6",
     "difficulty": "쉬움",
     "video_url": null,
-    "image_url": null,
+    "image_url": "/static/uploads/images/lesson_11_fee69b1757bb4a2095e862657e63422f.png",
     "description": "hold up your dominant hand with your palm facing outward and touch the tip of your thumb to the tip of your pinky finger while keeping your index, middle, and ring fingers extended upward. / 주로 사용하는 손을 손바닥이 바깥쪽을 향하게 들고, 검지, 중지, 약지를 위로 펴 둔 상태에서 엄지 끝을 손가락 끝에 닿게 하세요",
     "hint": ""
   },
@@ -172,7 +172,12 @@
     "reference_hand": "right",
     "capture_count": 5,
     "source": "lesson-11-6_experiment.json (five right-hand reference captures)",
-    "evaluation_scope": "Number 6 development pilot: averaged bend angles plus thumb-pinky tip proximity. Saved-input replay: 7/10 correct accepted per hand; 0/10 incorrect accepted per hand. Correct-pose rejection remains; fresh-data evaluation pending.",
+    "evaluation_scope": "Number 6 revised development candidate: reduced pinky-angle weighting, extended-finger checks and existing thumb-pinky proximity check. Replay accepted 26/26 correct inputs and rejected 20/20 incorrect inputs. Fresh evaluation pending.",
+    "number_6_checks": {
+      "enabled": true,
+      "little_weight": 0.5,
+      "minimum_extended_angle": 155
+    },
     "shape_checks": {
       "enabled": true,
       "version": 4,
@@ -186,8 +191,14 @@
         "thumb_little_tip_gap": 0.15
       },
       "construction": "Maximum thumb-tip (4) to little-finger-tip (20) distance across five references divided by wrist (0) to middle MCP (9) distance, plus provisional 0.15 margin. Image-space proximity does not prove physical contact.",
-      "validation_scope": "Feature selected after inspecting these 40 inputs. Six correct poses still fail angle scoring. No 7/8/9 negatives in this dataset; fresh validation required."
+      "validation_scope": "Development replay includes 40 original experiment inputs and six additional correct inputs. Fresh evaluation, including incorrect numbers 7, 8 and 9, remains pending."
     }
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/09e702deff22a9e90457eb90d2ca434a16fc83d259f044afc8d807f0de263932.png",
+      "sha256": "09e702deff22a9e90457eb90d2ca434a16fc83d259f044afc8d807f0de263932"
+    }
+  ]
 }

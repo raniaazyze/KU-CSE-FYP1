@@ -11,7 +11,7 @@
     "sign_name": "M",
     "difficulty": "쉬움",
     "video_url": null,
-    "image_url": null,
+    "image_url": "/static/uploads/images/lesson_24_058bed4504f147e5ba71e1946cab128e.png",
     "description": "tuck your thumb under your index, middle, and ring fingers so it rests near your pinky, with your palm facing outward.\n\n엄지를 검지, 중지, 약지 밑으로 넣어 손가락 근처에 놓고, 손바닥이 바깥쪽을 향하게 하세요",
     "hint": ""
   },
@@ -179,5 +179,11 @@
     },
     "evaluation_scope": "M preliminary single-participant actual-app evaluation: correct M accepted 5/5 per hand; incorrect N rejected 5/5, S rejected 5/5 and A rejected 2/2 per hand. Broader validation pending."
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/4e6d1c83766e2849d9b15c631a7bc28ae5264d850ea25df1f9d667f9ee2af447.png",
+      "sha256": "4e6d1c83766e2849d9b15c631a7bc28ae5264d850ea25df1f9d667f9ee2af447"
+    }
+  ]
 }

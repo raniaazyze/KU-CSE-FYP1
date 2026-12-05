@@ -11,7 +11,7 @@
     "sign_name": "I",
     "difficulty": "쉬움",
     "video_url": null,
-    "image_url": null,
+    "image_url": "/static/uploads/images/lesson_21_c3113f2c778c4e70be64c9a238007f51.png",
     "description": "make a fist with your dominant hand, extend your pinky finger straight up, and tuck your thumb across your curled index, middle, and ring fingers with your palm facing outward\n\n주로 사용하는 손으로 주먹을 쥐고, 손가락을 곧게 펴서 위로 뻗은 뒤, 엄지를 구부린 검지, 중지, 약지 위로 접어 손바닥이 바깥쪽을 향하게 하세요",
     "hint": ""
   },
@@ -174,5 +174,11 @@
     "source": "lesson-21-I_experiment.json",
     "evaluation_scope": "I preliminary single-participant evaluation: fresh actual-app batch accepted correct I 5/5 per hand and rejected incorrect poses 6/6 per hand. Correct scores ranged from 71 to 75. Broader validation pending."
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/d1855f67d7ecd110706061f1c270bab588a5fe522fd2dd83c2846b7e9295a262.png",
+      "sha256": "d1855f67d7ecd110706061f1c270bab588a5fe522fd2dd83c2846b7e9295a262"
+    }
+  ]
 }

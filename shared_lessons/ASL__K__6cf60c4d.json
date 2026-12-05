@@ -11,7 +11,7 @@
     "sign_name": "K",
     "difficulty": "쉬움",
     "video_url": null,
-    "image_url": null,
+    "image_url": "/static/uploads/images/lesson_22_61c22743f04c4fcb82e86e98f9faa744.png",
     "description": "hold your dominant hand up with your palm facing outward, point your index and middle fingers upward in a V, and tuck your thumb up between them while curling your ring and pinky fingers against your palm. \n\n주로 사용하는 손을 손바닥이 바깥을 향하게 들어 올리고, 검지와 중지를 V자 모양으로 위로 향하게 한 뒤, 엄지를 그 사이에 끼우고 약지와 손가락을 손바닥 쪽으로 말아 올리세요",
     "hint": ""
   },
@@ -181,5 +181,11 @@
       "maximum_curled_angle": 155
     }
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/b7a03efcae086981edbd8d693d88cba3300fc9231a6bf5f40dfc8b197fab67ce.png",
+      "sha256": "b7a03efcae086981edbd8d693d88cba3300fc9231a6bf5f40dfc8b197fab67ce"
+    }
+  ]
 }

@@ -11,7 +11,7 @@
     "sign_name": "E",
     "difficulty": "쉬움",
     "video_url": null,
-    "image_url": null,
+    "image_url": "/static/uploads/images/lesson_18_124dc71478c841a898d0e7c4b9a61446.png",
     "description": "Hold your hand up with your palm facing forward. Fold your thumb across your palm, then curl your four fingers downward so their tips sit just above your thumb. Keep your hand relaxed; the fingertips do not need to touch the thumb. \n\n손바닥이 앞을 향하도록 손을 드세요. 엄지를 손바닥 안쪽으로 접고, 나머지 네 손가락을 아래로 굽혀 손끝이 엄지 바로 위에 오도록 하세요. 손에 힘을 빼고, 손끝과 엄지를 꼭 맞닿게 할 필요는 없습니다.",
     "hint": ""
   },
@@ -214,5 +214,11 @@
     ],
     "evaluation_scope": "E development candidate: original five-capture average plus two five-capture alternative averages and a thumb-position check. Replayed 140 inspected diagnostic inputs: 50 valid E examples accepted and 90 incorrect examples rejected. These inputs were used during development; fresh evaluation pending."
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/fdd5dc8bc9ee258fecc56e03bf332bd5066a8a73e53fae7ab28d1e3c2ae7057f.png",
+      "sha256": "fdd5dc8bc9ee258fecc56e03bf332bd5066a8a73e53fae7ab28d1e3c2ae7057f"
+    }
+  ]
 }

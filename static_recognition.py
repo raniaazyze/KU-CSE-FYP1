@@ -582,6 +582,35 @@ def apply_m_checks(points, comparison, settings):
                         and result["score"] >= comparison["threshold"])
     return result
 
+def apply_number_6_checks(points, comparison, settings):
+    weight = settings.get("little_weight")
+    minimum = settings.get("minimum_extended_angle")
+    if any(isinstance(v, bool) or not isinstance(v, (int, float))
+           or not math.isfinite(v) for v in (weight, minimum)):
+        raise LandmarkError("Invalid number 6 recognition settings.")
+    if not (0 < weight <= 1 and 0 < minimum <= 180):
+        raise LandmarkError("Invalid number 6 recognition limits.")
+    angles = joint_angles(points)
+    checks = {name: angles[i] >= minimum for name, i in
+              (("index_extended", 2), ("middle_extended", 4), ("ring_extended", 6))}
+    errors = dict(comparison["finger_errors"])
+    errors["little"] *= weight
+    distance = max(errors.values())
+    angle_score = round(max(0, 100 - comparison["slope"] * distance))
+    score = angle_score
+    if not all(checks.values()):
+        score = min(score, max(0, math.ceil(comparison["threshold"]) - 1))
+    result = dict(comparison)
+    result.update(
+        unweighted_angle_score=comparison["score"],
+        unweighted_distance=comparison["distance"],
+        weighted_finger_errors=errors, distance=distance,
+        angle_score=angle_score, score=score,
+        number_6_checks=checks, little_weight=weight,
+        passed=all(checks.values()) and score >= comparison["threshold"],
+    )
+    return result
+
 def compare_lesson(user_landmarks, reference_data, lesson_id, sign_name, request_data):
     # This file is required so a missing installation cannot silently use old scoring.
     with PROFILE_PATH.open(encoding='utf-8') as source:
@@ -645,6 +674,14 @@ def compare_lesson(user_landmarks, reference_data, lesson_id, sign_name, request
             result = candidates[selected]
             result["selected_reference_index"] = selected
             result["reference_template_count"] = len(candidates)
+        number_6 = profile.get("number_6_checks", {})
+        if number_6.get("enabled") is True:
+            if sign_name != "6":
+                raise LandmarkError("Number 6 checks require sign name 6.")
+            if profile.get("shape_checks", {}).get("enabled") is not True:
+                raise LandmarkError("Number 6 requires its fingertip proximity checks.")
+            result = apply_number_6_checks(user_landmarks, result, number_6)
+
         number_7 = profile.get("number_7_checks", {})
         if number_7.get("enabled") is True:
             if sign_name != "7":

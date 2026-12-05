@@ -11,7 +11,7 @@
     "sign_name": "H",
     "difficulty": "쉬움",
     "video_url": null,
-    "image_url": null,
+    "image_url": "/static/uploads/images/lesson_20_f763b02e50aa4a7a877fd2a9bb803f21.png",
     "description": "point your index and middle fingers out to the side, held together, and fold your other fingers in with the thumb.\n\n검지와 중지를 옆으로 향하게 하여 붙인 상태에서, 엄지손가락과 함께 나머지 손가락을 접으세요.",
     "hint": ""
   },
@@ -181,5 +181,11 @@
       "maximum_curled_angle": 140
     }
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/02db94e36694e6c4a9766a1023412680346545b9a5dbfc953137305fd70fd9b1.png",
+      "sha256": "02db94e36694e6c4a9766a1023412680346545b9a5dbfc953137305fd70fd9b1"
+    }
+  ]
 }

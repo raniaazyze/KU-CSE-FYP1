@@ -11,7 +11,7 @@
     "sign_name": "C",
     "difficulty": "쉬움",
     "video_url": null,
-    "image_url": null,
+    "image_url": "/static/uploads/images/lesson_16_0a45f86e1d4b4a28b490dea7f5180967.png",
     "description": "Curve your dominant hand into the shape of a capital \"C\" with your palm facing to the side // 주로 사용하는 손을 손바닥이 옆을 향하게 한 채 대문자 'C' 모양으로 구부리세요",
     "hint": ""
   },
@@ -186,5 +186,11 @@
       "construction": "Provisional index and mean four-fingertip opening limits selected using development inputs; not universal ASL validity boundaries."
     }
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/792fdb40c28d34beddbe4a8483b88210d9bb361c25359a12c1232213f2e3663f.png",
+      "sha256": "792fdb40c28d34beddbe4a8483b88210d9bb361c25359a12c1232213f2e3663f"
+    }
+  ]
 }

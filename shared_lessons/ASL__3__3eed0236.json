@@ -11,7 +11,7 @@
     "sign_name": "3",
     "difficulty": "쉬움",
     "video_url": null,
-    "image_url": null,
+    "image_url": "/static/uploads/images/lesson_8_1608f89135974af49f09e15b68a0aa16.png",
     "description": "Extend your thumb, index, and middle fingers upward while curling your ring and pinky fingers into your palm.  / 엄지, 검지, 중지를 위로 뻗고, 약지와 손가락은 손바닥 쪽으로 말아주세요.",
     "hint": ""
   },
@@ -189,5 +189,11 @@
       "validation_scope": "Development replay of the same 40 tests used to inspect the error. Freeze this rule before collecting fresh test inputs."
     }
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/54e176c65f4f9e541f28067ee93f46bb4ae3a5ed9df210a3a8e32c033203f1d5.png",
+      "sha256": "54e176c65f4f9e541f28067ee93f46bb4ae3a5ed9df210a3a8e32c033203f1d5"
+    }
+  ]
 }
