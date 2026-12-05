@@ -1,0 +1,183 @@
+{
+  "format": "fyp-static-lesson",
+  "version": 1,
+  "identity": {
+    "language": "ASL",
+    "category": "지문자",
+    "sign_name": "M"
+  },
+  "category_description": "Basic Fingerspelling",
+  "lesson": {
+    "sign_name": "M",
+    "difficulty": "쉬움",
+    "video_url": null,
+    "image_url": null,
+    "description": "tuck your thumb under your index, middle, and ring fingers so it rests near your pinky, with your palm facing outward.\n\n엄지를 검지, 중지, 약지 밑으로 넣어 손가락 근처에 놓고, 손바닥이 바깥쪽을 향하게 하세요",
+    "hint": ""
+  },
+  "gesture": {
+    "sign_name": "M",
+    "category": "지문자",
+    "hand": "right",
+    "landmarks": [
+      {
+        "id": 0,
+        "x": 0.3668,
+        "y": 0.6898,
+        "z": 0
+      },
+      {
+        "id": 1,
+        "x": 0.4172,
+        "y": 0.6699,
+        "z": -0.0217
+      },
+      {
+        "id": 2,
+        "x": 0.4539,
+        "y": 0.6014,
+        "z": -0.0267
+      },
+      {
+        "id": 3,
+        "x": 0.4293,
+        "y": 0.5407,
+        "z": -0.03
+      },
+      {
+        "id": 4,
+        "x": 0.403,
+        "y": 0.5069,
+        "z": -0.0277
+      },
+      {
+        "id": 5,
+        "x": 0.4613,
+        "y": 0.5427,
+        "z": -0.0028
+      },
+      {
+        "id": 6,
+        "x": 0.4656,
+        "y": 0.4822,
+        "z": -0.0323
+      },
+      {
+        "id": 7,
+        "x": 0.4405,
+        "y": 0.536,
+        "z": -0.0463
+      },
+      {
+        "id": 8,
+        "x": 0.4303,
+        "y": 0.5782,
+        "z": -0.0498
+      },
+      {
+        "id": 9,
+        "x": 0.4236,
+        "y": 0.532,
+        "z": -0.0025
+      },
+      {
+        "id": 10,
+        "x": 0.4316,
+        "y": 0.4654,
+        "z": -0.0368
+      },
+      {
+        "id": 11,
+        "x": 0.4111,
+        "y": 0.534,
+        "z": -0.0442
+      },
+      {
+        "id": 12,
+        "x": 0.4099,
+        "y": 0.5775,
+        "z": -0.0375
+      },
+      {
+        "id": 13,
+        "x": 0.3892,
+        "y": 0.5321,
+        "z": -0.0079
+      },
+      {
+        "id": 14,
+        "x": 0.3933,
+        "y": 0.469,
+        "z": -0.0409
+      },
+      {
+        "id": 15,
+        "x": 0.3839,
+        "y": 0.535,
+        "z": -0.0361
+      },
+      {
+        "id": 16,
+        "x": 0.3882,
+        "y": 0.5721,
+        "z": -0.0215
+      },
+      {
+        "id": 17,
+        "x": 0.3553,
+        "y": 0.5431,
+        "z": -0.0152
+      },
+      {
+        "id": 18,
+        "x": 0.3584,
+        "y": 0.5095,
+        "z": -0.0367
+      },
+      {
+        "id": 19,
+        "x": 0.359,
+        "y": 0.5544,
+        "z": -0.0324
+      },
+      {
+        "id": 20,
+        "x": 0.367,
+        "y": 0.5805,
+        "z": -0.0218
+      }
+    ]
+  },
+  "recognition_profile": {
+    "enabled": true,
+    "sign_name": "M",
+    "method": "angles",
+    "slope": 1,
+    "threshold": 70,
+    "reference": {
+      "angles": [
+        133.0428641777785,
+        156.2634647587832,
+        43.14014874960078,
+        161.84305837362794,
+        34.47659371258858,
+        157.9337448281366,
+        26.966254869266397,
+        156.38524684032225,
+        41.9971285981702,
+        157.29256887266405
+      ],
+      "reference_method": "mean_joint_angles"
+    },
+    "reference_hand": "right",
+    "capture_count": 5,
+    "source": "lesson-24-M_experiment.json",
+    "m_checks": {
+      "enabled": true,
+      "maximum_thumb_ring_pip_offset": 0.03,
+      "minimum_thumb_middle_depth_offset": 0
+    },
+    "evaluation_scope": "M preliminary single-participant actual-app evaluation: correct M accepted 5/5 per hand; incorrect N rejected 5/5, S rejected 5/5 and A rejected 2/2 per hand. Broader validation pending."
+  },
+  "assets": []
+}

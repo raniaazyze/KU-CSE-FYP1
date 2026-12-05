@@ -547,6 +547,41 @@ def apply_l_checks(points, comparison, settings):
     )
     return result
 
+def apply_m_checks(points, comparison, settings):
+    """Development checks for thumb placement in a front-facing M pose."""
+    upper = settings.get("maximum_thumb_ring_pip_offset")
+    lower = settings.get("minimum_thumb_middle_depth_offset")
+    if any(isinstance(v, bool) or not isinstance(v, (int, float))
+           or not math.isfinite(v) for v in (upper, lower)):
+        raise LandmarkError("Invalid M recognition settings.")
+    p = normalize(points)
+    vx, vy = p[9]["x"], p[9]["y"]
+    length_squared = vx * vx + vy * vy
+    if length_squared < 1e-8:
+        raise LandmarkError("Palm direction is unclear. Face your palm toward the camera.")
+    offset = ((p[4]["x"] - p[14]["x"]) * vx
+              + (p[4]["y"] - p[14]["y"]) * vy) / length_squared
+    depth = p[4]["z"] - p[12]["z"]
+    checks = {
+        "thumb_ring_position": offset <= upper,
+        "thumb_behind_middle_tip": depth >= lower,
+    }
+    result = dict(comparison)
+    result.update(
+        angle_score=comparison["score"],
+        m_thumb_ring_pip_offset=offset,
+        m_maximum_thumb_ring_pip_offset=upper,
+        m_thumb_middle_depth_offset=depth,
+        m_minimum_thumb_middle_depth_offset=lower,
+        m_checks=checks,
+    )
+    if not all(checks.values()):
+        result["score"] = min(result["score"], max(
+            0, math.ceil(comparison["threshold"]) - 1))
+    result["passed"] = (comparison["passed"] and all(checks.values())
+                        and result["score"] >= comparison["threshold"])
+    return result
+
 def compare_lesson(user_landmarks, reference_data, lesson_id, sign_name, request_data):
     # This file is required so a missing installation cannot silently use old scoring.
     with PROFILE_PATH.open(encoding='utf-8') as source:
@@ -669,6 +704,12 @@ def compare_lesson(user_landmarks, reference_data, lesson_id, sign_name, request
             if sign_name != "L":
                 raise LandmarkError("L checks require sign name L.")
             result = apply_l_checks(user_landmarks, result, l_check)
+
+        m_check = profile.get("m_checks", {})
+        if m_check.get("enabled") is True:
+            if sign_name != "M":
+                raise LandmarkError("M checks require sign name M.")
+            result = apply_m_checks(user_landmarks, result, m_check)
 
         result.update(reference_source=('configured_single_angles'
                                         if profile['reference'].get('reference_method') == 'single_capture_joint_angles'

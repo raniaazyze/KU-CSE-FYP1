@@ -746,6 +746,37 @@
   "minimum_thumb_angle": 150
 },
   "evaluation_scope": "L preliminary single-participant actual-app evaluation: correct L accepted 5/5 per hand; incorrect poses rejected 8/8 per hand, including V, K, number 3 and index-only with thumb folded. Broader validation pending."
+},
+"24": {
+  "enabled": true,
+  "sign_name": "M",
+  "method": "angles",
+  "slope": 1,
+  "threshold": 70,
+  "reference": {
+    "angles": [
+      133.0428641777785,
+      156.2634647587832,
+      43.14014874960078,
+      161.84305837362794,
+      34.47659371258858,
+      157.9337448281366,
+      26.966254869266397,
+      156.38524684032225,
+      41.9971285981702,
+      157.29256887266405
+    ],
+    "reference_method": "mean_joint_angles"
+  },
+  "reference_hand": "right",
+  "capture_count": 5,
+  "source": "lesson-24-M_experiment.json",
+  "m_checks": {
+  "enabled": true,
+  "maximum_thumb_ring_pip_offset": 0.03,
+  "minimum_thumb_middle_depth_offset": 0
+},
+  "evaluation_scope": "M preliminary single-participant actual-app evaluation: correct M accepted 5/5 per hand; incorrect N rejected 5/5, S rejected 5/5 and A rejected 2/2 per hand. Broader validation pending."
 }
   }
 }
