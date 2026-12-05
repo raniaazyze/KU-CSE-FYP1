@@ -520,6 +520,72 @@
   "upper_limit": 0.26,
   "construction": "Image-plane thumb-middle fingertip distance divided by image-plane palm length. Provisional limit selected using development inputs; proximity does not prove contact."
 }
+},
+"18": {
+  "enabled": true,
+  "sign_name": "E",
+  "method": "angles",
+  "slope": 1,
+  "threshold": 70,
+  "reference": {
+    "angles": [
+      135.83307334805357,
+      110.64698750330481,
+      46.97204804848701,
+      155.24805134407978,
+      32.313813035923566,
+      163.1466059705312,
+      28.937642435789662,
+      161.411469956989,
+      36.29668120863441,
+      153.97375129916094
+    ],
+    "reference_method": "mean_joint_angles"
+  },
+  "reference_hand": "right",
+  "capture_count": 5,
+  "e_thumb_position_check": {
+  "enabled": true,
+  "maximum_offset": -0.03
+},
+  "source": "lesson-18-E_experiment(1).json",
+  "alternative_references": [
+  {
+    "name": "forward_camera_right",
+    "capture_count": 5,
+    "source": "practice-diagnostics-2026-12-05T09-42-22-326Z.json: attempts 1-5",
+    "angles": [
+      131.03013445747064,
+      97.23316026016222,
+      84.47463306232393,
+      122.77629680298307,
+      78.38854959421914,
+      120.93064147098171,
+      92.16078736809936,
+      107.78834358171801,
+      110.63606831038132,
+      100.90949492452373
+    ]
+  },
+  {
+    "name": "forward_camera_left",
+    "capture_count": 5,
+    "source": "practice-diagnostics-2026-12-05T09-42-22-326Z.json: attempts 16-20",
+    "angles": [
+      119.60095075187476,
+      115.95826352781452,
+      68.51472171427702,
+      150.83340184187725,
+      51.60982107491835,
+      153.7999051646775,
+      40.53164205190824,
+      149.94467504006428,
+      88.06039146465204,
+      110.26006733739464
+    ]
+  }
+],
+  "evaluation_scope": "E development candidate: original five-capture average plus two five-capture alternative averages and a thumb-position check. Replayed 140 inspected diagnostic inputs: 50 valid E examples accepted and 90 incorrect examples rejected. These inputs were used during development; fresh evaluation pending."
 }
   }
 }

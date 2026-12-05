@@ -217,6 +217,55 @@ def apply_index_extension_check(points, comparison, settings):
     result["passed"] = comparison["passed"] and extended
     return result
 
+def apply_e_thumb_position_check(points, comparison, settings):
+    """Check thumb placement along the wrist-to-middle-knuckle direction."""
+    maximum = settings.get("maximum_offset")
+
+    if (isinstance(maximum, bool)
+            or not isinstance(maximum, (int, float))
+            or not math.isfinite(maximum)):
+        raise LandmarkError("Invalid E thumb-position setting.")
+
+    points = normalize(points)
+
+    # Use the palm direction instead of the screen's vertical direction.
+    palm_x = points[9]["x"] - points[0]["x"]
+    palm_y = points[9]["y"] - points[0]["y"]
+    palm_squared = palm_x ** 2 + palm_y ** 2
+
+    if palm_squared < 1e-8:
+        raise LandmarkError("Show your palm more clearly to the camera.")
+
+    def position(index):
+        return (
+            (points[index]["x"] - points[0]["x"]) * palm_x
+            + (points[index]["y"] - points[0]["y"]) * palm_y
+        ) / palm_squared
+
+    fingertip_position = sum(
+        position(index) for index in (8, 12, 16, 20)
+    ) / 4
+
+    offset = position(4) - fingertip_position
+    placement_passed = offset <= maximum
+
+    result = dict(comparison)
+    result.update(
+        angle_score=comparison["score"],
+        e_thumb_offset=offset,
+        e_thumb_maximum_offset=maximum,
+        e_thumb_position_passed=placement_passed,
+    )
+
+    if not placement_passed:
+        result["score"] = min(
+            result["score"],
+            max(0, math.ceil(result["threshold"]) - 1),
+        )
+
+    result["passed"] = comparison["passed"] and placement_passed
+    return result
+
 def compare_lesson(user_landmarks, reference_data, lesson_id, sign_name, request_data):
     # This file is required so a missing installation cannot silently use old scoring.
     with PROFILE_PATH.open(encoding='utf-8') as source:
@@ -237,6 +286,49 @@ def compare_lesson(user_landmarks, reference_data, lesson_id, sign_name, request
         # Configured lessons use server-owned settings, even if an old browser sends "original".
         result = compare(user_landmarks, {'angles': angles}, 'angles',
                          profile['slope'], profile['threshold'])
+        alternatives = profile.get("alternative_references", [])
+
+        if not isinstance(alternatives, list):
+            raise LandmarkError("Alternative references must be a list.")
+
+        if alternatives:
+            if sign_name != "E":
+                raise LandmarkError("Invalid E alternative references.")
+
+            candidates = [result]
+
+            for reference in alternatives:
+                if not isinstance(reference, dict):
+                    raise LandmarkError("Invalid alternative reference.")
+                extra_angles = reference.get("angles")
+
+                if (not isinstance(extra_angles, list)
+                        or len(extra_angles) != 10
+                        or any(
+                            isinstance(value, bool)
+                            or not isinstance(value, (int, float))
+                            or not math.isfinite(value)
+                            or not 0 <= value <= 180
+                            for value in extra_angles
+                        )):
+                    raise LandmarkError("Invalid alternative joint angles.")
+
+                candidate = compare(
+                    user_landmarks,
+                    {"angles": extra_angles},
+                    "angles",
+                    profile["slope"],
+                    profile["threshold"],
+                )
+                candidates.append(candidate)
+
+            selected = max(
+                range(len(candidates)),
+                key=lambda index: candidates[index]["score"],
+            )
+            result = candidates[selected]
+            result["selected_reference_index"] = selected
+            result["reference_template_count"] = len(candidates)
         number_7 = profile.get("number_7_checks", {})
         if number_7.get("enabled") is True:
             if sign_name != "7":
@@ -259,6 +351,13 @@ def compare_lesson(user_landmarks, reference_data, lesson_id, sign_name, request
             )
         if profile.get('shape_checks', {}).get('enabled') is True:
             result = apply_shape_checks(user_landmarks, result, profile['shape_checks'])
+        e_check = profile.get("e_thumb_position_check", {})
+        if e_check.get("enabled") is True:
+            if sign_name != "E":
+                raise LandmarkError("E thumb checks require sign name E.")
+            result = apply_e_thumb_position_check(
+                user_landmarks, result, e_check
+            )
         result.update(reference_source=('configured_single_angles'
                                         if profile['reference'].get('reference_method') == 'single_capture_joint_angles'
                                         else 'configured_average_angles'),
