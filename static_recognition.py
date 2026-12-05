@@ -2,8 +2,9 @@
 import json
 import math
 from pathlib import Path
-from gesture_utils import compare, apply_shape_checks, normalize, LandmarkError
-
+from gesture_utils import (
+    compare, apply_shape_checks, normalize, joint_angles, LandmarkError
+)
 PROFILE_PATH = Path(__file__).resolve().parent / 'recognition' / 'static_profiles.json'
 
 def apply_number_7_checks(points, comparison, settings):
@@ -53,29 +54,43 @@ def apply_number_7_checks(points, comparison, settings):
     return result
 
 def apply_tip_contact_check(points, comparison, settings):
-    """Require two fingertips to touch, for example thumb tip and index tip for the letter F.
-
-    Joint angles cannot see whether two tips actually meet, so a hand that bends the right
-    fingers but leaves a gap still matches on angles. The gap is measured in palm-length
-    units, like the other shape checks, and must stay under the profile's upper limit."""
+    """Check fingertip proximity using the profile's coordinate axes."""
     tips = settings.get("landmarks")
     limit = settings.get("upper_limit")
-    if (not isinstance(tips, list) or len(tips) != 2 or tips[0] == tips[1]
-            or any(isinstance(t, bool) or not isinstance(t, int) or not 0 <= t <= 20 for t in tips)
-            or isinstance(limit, bool) or not isinstance(limit, (int, float))
-            or not math.isfinite(limit) or limit <= 0):
+    axes = settings.get("coordinate_axes", ["x", "y", "z"])
+
+    if (not isinstance(tips, list) or len(tips) != 2
+            or tips[0] == tips[1]
+            or any(isinstance(t, bool) or not isinstance(t, int)
+                   or not 0 <= t <= 20 for t in tips)
+            or isinstance(limit, bool)
+            or not isinstance(limit, (int, float))
+            or not math.isfinite(limit) or limit <= 0
+            or axes not in (["x", "y"], ["x", "y", "z"])):
         raise LandmarkError("Invalid tip contact settings.")
 
     normalized = normalize(points)
-    gap = math.sqrt(sum(
-        (normalized[tips[0]][axis] - normalized[tips[1]][axis]) ** 2
-        for axis in ("x", "y", "z")
-    ))
+
+    def distance(a, b):
+        return math.sqrt(sum(
+            (normalized[a][axis] - normalized[b][axis]) ** 2
+            for axis in axes
+        ))
+
+    palm = distance(0, 9)
+    if palm < 1e-6:
+        raise LandmarkError(
+            "Palm measurement is too small. Show your whole hand."
+        )
+
+    gap = distance(tips[0], tips[1]) / palm
     name = settings.get("name") or "tip_gap"
     threshold = comparison["threshold"]
     contact_passed = gap <= limit
-    # 100 when the tips touch, falling to the pass threshold exactly at the limit.
-    shape_score = math.floor(max(0, 100 - (100 - threshold) * gap / limit))
+
+    shape_score = math.floor(max(
+        0, 100 - (100 - threshold) * gap / limit
+    ))
 
     result = dict(comparison)
     result.update(
@@ -86,7 +101,15 @@ def apply_tip_contact_check(points, comparison, settings):
         shape_checks={name: contact_passed},
         score=min(comparison["score"], shape_score),
     )
-    result["passed"] = contact_passed and result["score"] >= threshold
+
+    if "coordinate_axes" in settings:
+        result["contact_coordinate_axes"] = axes
+
+    result["passed"] = (
+        comparison["passed"]
+        and contact_passed
+        and result["score"] >= threshold
+    )
     return result
 
 def apply_tip_opening_check(points, comparison, settings):
@@ -165,6 +188,35 @@ def apply_tip_opening_check(points, comparison, settings):
     )
     return result
 
+def apply_index_extension_check(points, comparison, settings):
+    """Require an extended index finger for the D pilot."""
+    minimum = settings.get("minimum_angle")
+
+    if (isinstance(minimum, bool)
+            or not isinstance(minimum, (int, float))
+            or not math.isfinite(minimum)
+            or not 0 < minimum <= 180):
+        raise LandmarkError("Invalid index extension setting.")
+
+    # Angle at the index PIP joint: landmarks 5, 6 and 7.
+    angle = joint_angles(points)[2]
+    extended = angle >= minimum
+
+    result = dict(comparison)
+    result.update(
+        index_pip_angle=angle,
+        index_minimum_angle=minimum,
+        index_extension_passed=extended,
+    )
+
+    if not extended:
+        result["score"] = min(
+            result["score"], max(0, math.ceil(result["threshold"]) - 1)
+        )
+
+    result["passed"] = comparison["passed"] and extended
+    return result
+
 def compare_lesson(user_landmarks, reference_data, lesson_id, sign_name, request_data):
     # This file is required so a missing installation cannot silently use old scoring.
     with PROFILE_PATH.open(encoding='utf-8') as source:
@@ -191,6 +243,11 @@ def compare_lesson(user_landmarks, reference_data, lesson_id, sign_name, request
                 raise LandmarkError("Number 7 checks require sign name 7.")
             result = apply_number_7_checks(
                 user_landmarks, result, number_7
+            )
+        index_check = profile.get("index_extension_check", {})
+        if index_check.get("enabled") is True:
+            result = apply_index_extension_check(
+                user_landmarks, result, index_check
             )
         tip_contact = profile.get("tip_contact_check", {})
         if tip_contact.get("enabled") is True:

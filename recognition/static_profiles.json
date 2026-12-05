@@ -481,6 +481,45 @@
   "mean_opening_lower_limit": 0.55,
   "construction": "Provisional index and mean four-fingertip opening limits selected using development inputs; not universal ASL validity boundaries."
 }
+},
+"17": {
+  "enabled": true,
+  "sign_name": "D",
+  "method": "angles",
+  "slope": 1,
+  "threshold": 70,
+  "reference": {
+    "angles": [
+      163.75329088778003,
+      146.88022879773115,
+      172.57067291557615,
+      168.15128294700776,
+      95.96334295556426,
+      149.24968524349478,
+      92.20451022539916,
+      152.55039164633712,
+      120.80659392856212,
+      151.49036830670016
+    ],
+    "reference_method": "mean_joint_angles"
+  },
+  "reference_hand": "right",
+  "capture_count": 5,
+  "source": "lesson-17-D_experiment.json",
+  "evaluation_scope": "D development candidate: index extension plus image-plane thumb-middle proximity. Revised using 119 inspected inputs; palm-facing variations remain under review. Fresh evaluation pending.",
+  "index_extension_check": {
+    "enabled": true,
+    "minimum_angle": 155
+  },
+  "tip_contact_check": {
+  "enabled": true,
+  "version": 1,
+  "name": "thumb_middle_tip_gap",
+  "landmarks": [4, 12],
+  "coordinate_axes": ["x", "y"],
+  "upper_limit": 0.26,
+  "construction": "Image-plane thumb-middle fingertip distance divided by image-plane palm length. Provisional limit selected using development inputs; proximity does not prove contact."
+}
 }
   }
 }

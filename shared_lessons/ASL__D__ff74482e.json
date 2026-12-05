@@ -1,0 +1,197 @@
+{
+  "format": "fyp-static-lesson",
+  "version": 1,
+  "identity": {
+    "language": "ASL",
+    "category": "지문자",
+    "sign_name": "D"
+  },
+  "category_description": "Basic Fingerspelling",
+  "lesson": {
+    "sign_name": "D",
+    "difficulty": "쉬움",
+    "video_url": null,
+    "image_url": null,
+    "description": "Curve your fingers and thumb to form a C shape. Straighten your index finger upward, then bring the tips of your middle, ring and little fingers to your thumb tip, keeping a rounded shape. // 손가락과 엄지를 둥글게 굽혀 C 모양을 만드세요. 검지를 위로 펴고, 중지·약지·새끼손가락 끝을 엄지 끝에 모아 둥근 모양을 유지하세요.",
+    "hint": ""
+  },
+  "gesture": {
+    "sign_name": "D",
+    "category": "지문자",
+    "hand": "right",
+    "landmarks": [
+      {
+        "id": 0,
+        "x": 0.3436,
+        "y": 0.6113,
+        "z": 0
+      },
+      {
+        "id": 1,
+        "x": 0.3931,
+        "y": 0.5993,
+        "z": 0.012
+      },
+      {
+        "id": 2,
+        "x": 0.433,
+        "y": 0.5744,
+        "z": 0.0076
+      },
+      {
+        "id": 3,
+        "x": 0.4653,
+        "y": 0.5591,
+        "z": -0.0055
+      },
+      {
+        "id": 4,
+        "x": 0.4836,
+        "y": 0.5238,
+        "z": -0.0196
+      },
+      {
+        "id": 5,
+        "x": 0.4038,
+        "y": 0.4704,
+        "z": 0.0159
+      },
+      {
+        "id": 6,
+        "x": 0.418,
+        "y": 0.4073,
+        "z": 0.008
+      },
+      {
+        "id": 7,
+        "x": 0.4307,
+        "y": 0.3694,
+        "z": 0.0007
+      },
+      {
+        "id": 8,
+        "x": 0.4358,
+        "y": 0.3364,
+        "z": -0.0057
+      },
+      {
+        "id": 9,
+        "x": 0.3895,
+        "y": 0.4639,
+        "z": -0.0036
+      },
+      {
+        "id": 10,
+        "x": 0.445,
+        "y": 0.424,
+        "z": -0.0227
+      },
+      {
+        "id": 11,
+        "x": 0.4772,
+        "y": 0.4639,
+        "z": -0.0329
+      },
+      {
+        "id": 12,
+        "x": 0.4823,
+        "y": 0.5016,
+        "z": -0.0346
+      },
+      {
+        "id": 13,
+        "x": 0.3783,
+        "y": 0.4685,
+        "z": -0.0231
+      },
+      {
+        "id": 14,
+        "x": 0.4367,
+        "y": 0.434,
+        "z": -0.041
+      },
+      {
+        "id": 15,
+        "x": 0.4666,
+        "y": 0.4772,
+        "z": -0.0407
+      },
+      {
+        "id": 16,
+        "x": 0.4716,
+        "y": 0.5158,
+        "z": -0.0354
+      },
+      {
+        "id": 17,
+        "x": 0.3717,
+        "y": 0.4854,
+        "z": -0.0422
+      },
+      {
+        "id": 18,
+        "x": 0.4218,
+        "y": 0.4642,
+        "z": -0.0567
+      },
+      {
+        "id": 19,
+        "x": 0.4523,
+        "y": 0.488,
+        "z": -0.0556
+      },
+      {
+        "id": 20,
+        "x": 0.4642,
+        "y": 0.5154,
+        "z": -0.0508
+      }
+    ]
+  },
+  "recognition_profile": {
+    "enabled": true,
+    "sign_name": "D",
+    "method": "angles",
+    "slope": 1,
+    "threshold": 70,
+    "reference": {
+      "angles": [
+        163.75329088778003,
+        146.88022879773115,
+        172.57067291557615,
+        168.15128294700776,
+        95.96334295556426,
+        149.24968524349478,
+        92.20451022539916,
+        152.55039164633712,
+        120.80659392856212,
+        151.49036830670016
+      ],
+      "reference_method": "mean_joint_angles"
+    },
+    "reference_hand": "right",
+    "capture_count": 5,
+    "source": "lesson-17-D_experiment.json",
+    "evaluation_scope": "D development candidate: index extension plus image-plane thumb-middle proximity. Revised using 119 inspected inputs; palm-facing variations remain under review. Fresh evaluation pending.",
+    "index_extension_check": {
+      "enabled": true,
+      "minimum_angle": 155
+    },
+    "tip_contact_check": {
+      "enabled": true,
+      "version": 1,
+      "name": "thumb_middle_tip_gap",
+      "landmarks": [
+        4,
+        12
+      ],
+      "coordinate_axes": [
+        "x",
+        "y"
+      ],
+      "upper_limit": 0.26,
+      "construction": "Image-plane thumb-middle fingertip distance divided by image-plane palm length. Provisional limit selected using development inputs; proximity does not prove contact."
+    }
+  },
+  "assets": []
+}
