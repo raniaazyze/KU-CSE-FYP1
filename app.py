@@ -272,6 +272,20 @@ def get_lessons(category_id):
                     and str(row[2]).strip().isdecimal() for row in rows):
         rows = sorted(rows, key=lambda row: (int(str(row[2]).strip()), row[0]))
 
+    elif rows and all(
+        len(str(row[2]).strip()) == 1
+        and str(row[2]).strip().isascii()
+        and str(row[2]).strip().isalpha()
+        for row in rows
+    ):
+        rows = sorted(
+            rows,
+            key=lambda row: (
+                str(row[2]).strip().casefold(),
+                row[0],
+            ),
+        )
+
     return app.response_class(
         response=json.dumps([{
             'lesson_id': r[0],

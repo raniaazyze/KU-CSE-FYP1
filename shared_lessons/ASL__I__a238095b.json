@@ -1,0 +1,178 @@
+{
+  "format": "fyp-static-lesson",
+  "version": 1,
+  "identity": {
+    "language": "ASL",
+    "category": "지문자",
+    "sign_name": "I"
+  },
+  "category_description": "Basic Fingerspelling",
+  "lesson": {
+    "sign_name": "I",
+    "difficulty": "쉬움",
+    "video_url": null,
+    "image_url": null,
+    "description": "make a fist with your dominant hand, extend your pinky finger straight up, and tuck your thumb across your curled index, middle, and ring fingers with your palm facing outward\n\n주로 사용하는 손으로 주먹을 쥐고, 손가락을 곧게 펴서 위로 뻗은 뒤, 엄지를 구부린 검지, 중지, 약지 위로 접어 손바닥이 바깥쪽을 향하게 하세요",
+    "hint": ""
+  },
+  "gesture": {
+    "sign_name": "I",
+    "category": "지문자",
+    "hand": "right",
+    "landmarks": [
+      {
+        "id": 0,
+        "x": 0.3402,
+        "y": 0.7584,
+        "z": 0
+      },
+      {
+        "id": 1,
+        "x": 0.391,
+        "y": 0.7613,
+        "z": -0.0278
+      },
+      {
+        "id": 2,
+        "x": 0.4447,
+        "y": 0.7077,
+        "z": -0.036
+      },
+      {
+        "id": 3,
+        "x": 0.47,
+        "y": 0.6376,
+        "z": -0.0445
+      },
+      {
+        "id": 4,
+        "x": 0.4467,
+        "y": 0.5875,
+        "z": -0.0477
+      },
+      {
+        "id": 5,
+        "x": 0.4535,
+        "y": 0.6315,
+        "z": -0.0007
+      },
+      {
+        "id": 6,
+        "x": 0.4733,
+        "y": 0.5773,
+        "z": -0.0271
+      },
+      {
+        "id": 7,
+        "x": 0.4501,
+        "y": 0.6218,
+        "z": -0.0392
+      },
+      {
+        "id": 8,
+        "x": 0.4337,
+        "y": 0.6579,
+        "z": -0.0394
+      },
+      {
+        "id": 9,
+        "x": 0.4255,
+        "y": 0.6103,
+        "z": 0.0038
+      },
+      {
+        "id": 10,
+        "x": 0.4353,
+        "y": 0.5658,
+        "z": -0.0323
+      },
+      {
+        "id": 11,
+        "x": 0.4134,
+        "y": 0.6291,
+        "z": -0.0449
+      },
+      {
+        "id": 12,
+        "x": 0.402,
+        "y": 0.6693,
+        "z": -0.0409
+      },
+      {
+        "id": 13,
+        "x": 0.3966,
+        "y": 0.5957,
+        "z": 0.002
+      },
+      {
+        "id": 14,
+        "x": 0.4067,
+        "y": 0.55,
+        "z": -0.0327
+      },
+      {
+        "id": 15,
+        "x": 0.3936,
+        "y": 0.6135,
+        "z": -0.0369
+      },
+      {
+        "id": 16,
+        "x": 0.3828,
+        "y": 0.6623,
+        "z": -0.0261
+      },
+      {
+        "id": 17,
+        "x": 0.3683,
+        "y": 0.5835,
+        "z": -0.0019
+      },
+      {
+        "id": 18,
+        "x": 0.3793,
+        "y": 0.5214,
+        "z": -0.0165
+      },
+      {
+        "id": 19,
+        "x": 0.3833,
+        "y": 0.4793,
+        "z": -0.0204
+      },
+      {
+        "id": 20,
+        "x": 0.3891,
+        "y": 0.4384,
+        "z": -0.0176
+      }
+    ]
+  },
+  "recognition_profile": {
+    "enabled": true,
+    "sign_name": "I",
+    "method": "angles",
+    "slope": 1,
+    "threshold": 70,
+    "reference": {
+      "angles": [
+        152.12663099716593,
+        152.1437143472399,
+        33.711893896024115,
+        165.99114299247876,
+        26.74294272891033,
+        139.88295744667224,
+        24.691142852377887,
+        169.96700244281288,
+        173.97039001071158,
+        176.45433759466323
+      ],
+      "reference_method": "mean_joint_angles"
+    },
+    "reference_hand": "right",
+    "capture_count": 5,
+    "source": "lesson-21-I_experiment.json",
+    "evaluation_scope": "I preliminary single-participant evaluation: fresh actual-app batch accepted correct I 5/5 per hand and rejected incorrect poses 6/6 per hand. Correct scores ranged from 71 to 75. Broader validation pending."
+  },
+  "assets": []
+}

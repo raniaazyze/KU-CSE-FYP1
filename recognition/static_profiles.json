@@ -654,6 +654,32 @@
   "curled_finger_weight": 0.5,
   "maximum_curled_angle": 140
 }
+},
+"21": {
+  "enabled": true,
+  "sign_name": "I",
+  "method": "angles",
+  "slope": 1,
+  "threshold": 70,
+  "reference": {
+    "angles": [
+      152.12663099716593,
+      152.1437143472399,
+      33.711893896024115,
+      165.99114299247876,
+      26.74294272891033,
+      139.88295744667224,
+      24.691142852377887,
+      169.96700244281288,
+      173.97039001071158,
+      176.45433759466323
+    ],
+    "reference_method": "mean_joint_angles"
+  },
+  "reference_hand": "right",
+  "capture_count": 5,
+  "source": "lesson-21-I_experiment.json",
+  "evaluation_scope": "I preliminary single-participant evaluation: fresh actual-app batch accepted correct I 5/5 per hand and rejected incorrect poses 6/6 per hand. Correct scores ranged from 71 to 75. Broader validation pending."
 }
   }
 }
