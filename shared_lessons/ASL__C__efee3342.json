@@ -1,0 +1,196 @@
+{
+  "format": "fyp-static-lesson",
+  "version": 1,
+  "identity": {
+    "language": "ASL",
+    "category": "지문자",
+    "sign_name": "C"
+  },
+  "category_description": "Basic Fingerspelling",
+  "lesson": {
+    "sign_name": "C",
+    "difficulty": "쉬움",
+    "video_url": null,
+    "image_url": "/static/uploads/images/lesson_16_0a45f86e1d4b4a28b490dea7f5180967.png",
+    "description": "Curve your dominant hand into the shape of a capital \"C\" with your palm facing to the side // 주로 사용하는 손을 손바닥이 옆을 향하게 한 채 대문자 'C' 모양으로 구부리세요",
+    "hint": ""
+  },
+  "gesture": {
+    "sign_name": "C",
+    "category": "지문자",
+    "hand": "right",
+    "landmarks": [
+      {
+        "id": 0,
+        "x": 0.3452,
+        "y": 0.6244,
+        "z": 0
+      },
+      {
+        "id": 1,
+        "x": 0.4175,
+        "y": 0.6065,
+        "z": 0.0528
+      },
+      {
+        "id": 2,
+        "x": 0.4589,
+        "y": 0.584,
+        "z": 0.0733
+      },
+      {
+        "id": 3,
+        "x": 0.4945,
+        "y": 0.5744,
+        "z": 0.0746
+      },
+      {
+        "id": 4,
+        "x": 0.5299,
+        "y": 0.5624,
+        "z": 0.0732
+      },
+      {
+        "id": 5,
+        "x": 0.4297,
+        "y": 0.4757,
+        "z": 0.1072
+      },
+      {
+        "id": 6,
+        "x": 0.4605,
+        "y": 0.4342,
+        "z": 0.1207
+      },
+      {
+        "id": 7,
+        "x": 0.493,
+        "y": 0.4341,
+        "z": 0.1163
+      },
+      {
+        "id": 8,
+        "x": 0.5164,
+        "y": 0.4451,
+        "z": 0.1094
+      },
+      {
+        "id": 9,
+        "x": 0.4196,
+        "y": 0.4646,
+        "z": 0.0675
+      },
+      {
+        "id": 10,
+        "x": 0.4564,
+        "y": 0.4067,
+        "z": 0.0727
+      },
+      {
+        "id": 11,
+        "x": 0.4955,
+        "y": 0.4159,
+        "z": 0.0569
+      },
+      {
+        "id": 12,
+        "x": 0.5213,
+        "y": 0.4471,
+        "z": 0.0455
+      },
+      {
+        "id": 13,
+        "x": 0.4101,
+        "y": 0.458,
+        "z": 0.0263
+      },
+      {
+        "id": 14,
+        "x": 0.4493,
+        "y": 0.3996,
+        "z": 0.0282
+      },
+      {
+        "id": 15,
+        "x": 0.4937,
+        "y": 0.4143,
+        "z": 0.019
+      },
+      {
+        "id": 16,
+        "x": 0.5219,
+        "y": 0.4425,
+        "z": 0.0116
+      },
+      {
+        "id": 17,
+        "x": 0.4069,
+        "y": 0.4628,
+        "z": -0.0128
+      },
+      {
+        "id": 18,
+        "x": 0.4518,
+        "y": 0.4279,
+        "z": -0.0159
+      },
+      {
+        "id": 19,
+        "x": 0.4887,
+        "y": 0.4349,
+        "z": -0.0192
+      },
+      {
+        "id": 20,
+        "x": 0.5164,
+        "y": 0.4527,
+        "z": -0.0221
+      }
+    ]
+  },
+  "recognition_profile": {
+    "enabled": true,
+    "sign_name": "C",
+    "method": "angles",
+    "slope": 1,
+    "threshold": 70,
+    "reference": {
+      "angles": [
+        159.2263002719791,
+        175.64795283725502,
+        142.18115919243428,
+        153.20583297820136,
+        121.36563257081707,
+        143.7770785299903,
+        121.75849137042341,
+        148.191812575291,
+        139.33377031728665,
+        157.269663056238
+      ],
+      "reference_method": "mean_joint_angles"
+    },
+    "reference_hand": "right",
+    "capture_count": 5,
+    "source": "lesson-16-C_experiment.json",
+    "evaluation_scope": "C development candidate: opening checks revised using 80 inspected inputs. Replay accepted all 40 correct inputs and rejected all 40 labelled incorrect inputs. Fresh evaluation of the revised checks pending.",
+    "tip_opening_check": {
+      "enabled": true,
+      "version": 1,
+      "name": "thumb_index_opening_gap",
+      "landmarks": [
+        4,
+        8
+      ],
+      "lower_limit": 0.42,
+      "mean_opening_lower_limit": 0.55,
+      "construction": "Provisional index and mean four-fingertip opening limits selected using development inputs; not universal ASL validity boundaries."
+    }
+  },
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/792fdb40c28d34beddbe4a8483b88210d9bb361c25359a12c1232213f2e3663f.png",
+      "sha256": "792fdb40c28d34beddbe4a8483b88210d9bb361c25359a12c1232213f2e3663f"
+    }
+  ]
+}

@@ -11,7 +11,7 @@
     "sign_name": "5",
     "difficulty": "쉬움",
     "video_url": null,
-    "image_url": null,
+    "image_url": "/static/uploads/images/lesson_10_980e3eab2c204b4dbe11853172bc23ea.png",
     "description": "hold up your dominant hand with all four fingers and your thumb extended and spread wide. / 주로 사용하는 손을 네 손가락을 모두 펴고 엄지를 쭉 뻗어 넓게 펼치세요",
     "hint": ""
   },
@@ -189,5 +189,11 @@
       "validation_scope": "Feature chosen after inspecting 44 inputs. Development replay only; correct left-hand inputs approach the limit. Freeze before fresh evaluation."
     }
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/9cfd85e3760ee821e5c7c9282fd6e16617670af2ab655ac4920797040a85fd8c.png",
+      "sha256": "9cfd85e3760ee821e5c7c9282fd6e16617670af2ab655ac4920797040a85fd8c"
+    }
+  ]
 }

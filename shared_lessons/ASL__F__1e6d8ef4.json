@@ -11,8 +11,8 @@
     "sign_name": "F",
     "difficulty": "쉬움",
     "video_url": null,
-    "image_url": null,
-    "description": "touch the tip of your index finger to the tip of your thumb to form a circle while holding your middle, ring, and pinky fingers straight up and spread apart, with your palm facing outward",
+    "image_url": "/static/uploads/images/lesson_15_c1e4c75fef33497cbca3ba234b7ed53a.png",
+    "description": "touch the tip of your index finger to the tip of your thumb to form a circle while holding your middle, ring, and pinky fingers straight up and spread apart, with your palm facing outward.\n\n검지 끝을 엄지 끝에 대어 원을 만들고, 중지, 약지, 손가락은 곧게 세워서 벌린 상태로 손바닥이 바깥쪽을 향하게 하세요",
     "hint": ""
   },
   "gesture": {
@@ -188,5 +188,11 @@
       "validation_scope": "Limit built from the five references only; fresh-data evaluation pending."
     }
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/d0ee2e5956ed33f250bc931ab236bb75be531bc947239c1fbe9afb00f55007ca.png",
+      "sha256": "d0ee2e5956ed33f250bc931ab236bb75be531bc947239c1fbe9afb00f55007ca"
+    }
+  ]
 }

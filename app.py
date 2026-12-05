@@ -9,6 +9,7 @@ matplotlib.use('Agg')  # Prevents macOS GUI thread crashes with MediaPipe
 from datetime import date, timedelta
 import json
 import threading
+from uuid import uuid4
 
 # Third-Party Imports
 import bcrypt
@@ -271,6 +272,20 @@ def get_lessons(category_id):
     if rows and all(str(row[2]).strip().isascii()
                     and str(row[2]).strip().isdecimal() for row in rows):
         rows = sorted(rows, key=lambda row: (int(str(row[2]).strip()), row[0]))
+
+    elif rows and all(
+        len(str(row[2]).strip()) == 1
+        and str(row[2]).strip().isascii()
+        and str(row[2]).strip().isalpha()
+        for row in rows
+    ):
+        rows = sorted(
+            rows,
+            key=lambda row: (
+                str(row[2]).strip().casefold(),
+                row[0],
+            ),
+        )
 
     return app.response_class(
         response=json.dumps([{
@@ -729,21 +744,37 @@ def upload_media():
     else:
         return jsonify({'error': '지원하지 않는 파일 형식 / Unsupported file type'}), 400
     
-    os.makedirs(folder, exist_ok=True)
-    filename = secure_filename(f"lesson_{lesson_id}_{file.filename}")
-    filepath = os.path.join(folder, filename)
-    file.save(filepath)
-    
-    # Update lesson in DB with media path
-    url = f"/{folder}/{filename}"
+    if not lesson_id or not lesson_id.isdecimal():
+        return jsonify({'error': 'Valid lesson_id is required'}), 400
     cur = mysql.connection.cursor()
-    if media_type == 'video':
-        cur.execute("UPDATE LESSONS SET video_url = %s WHERE lesson_id = %s", (url, lesson_id))
-    else:
-        cur.execute("UPDATE LESSONS SET image_url = %s WHERE lesson_id = %s", (url, lesson_id))
-    mysql.connection.commit()
-    cur.close()
-    
+    cur.execute("SELECT lesson_id FROM LESSONS WHERE lesson_id = %s", (lesson_id,))
+    if not cur.fetchone():
+        cur.close()
+        return jsonify({'error': 'Lesson not found'}), 404
+
+    # Absolute storage path works even when Flask is started from another folder.
+    absolute_folder = os.path.join(app.root_path, folder)
+    os.makedirs(absolute_folder, exist_ok=True)
+    filename = secure_filename(f"lesson_{lesson_id}_{uuid4().hex}.{ext}")
+    filepath = os.path.join(absolute_folder, filename)
+    url = f"/{folder}/{filename}"
+    try:
+        file.save(filepath)
+        # A lesson displays one demo: replacing a video with an image must clear it.
+        if media_type == 'video':
+            cur.execute("UPDATE LESSONS SET video_url = %s, image_url = NULL WHERE lesson_id = %s", (url, lesson_id))
+        else:
+            cur.execute("UPDATE LESSONS SET image_url = %s, video_url = NULL WHERE lesson_id = %s", (url, lesson_id))
+        mysql.connection.commit()
+    except Exception:
+        mysql.connection.rollback()
+        if os.path.exists(filepath):
+            os.remove(filepath)
+        app.logger.exception("Demo media upload failed")
+        return jsonify({'error': 'Media upload failed. Please try again.'}), 500
+    finally:
+        cur.close()
+
     return app.response_class(
         response=json.dumps({
             'message': '업로드 완료 / Upload successful',

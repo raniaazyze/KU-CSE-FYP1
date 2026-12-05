@@ -11,7 +11,7 @@
     "sign_name": "7",
     "difficulty": "쉬움",
     "video_url": null,
-    "image_url": null,
+    "image_url": "/static/uploads/images/lesson_12_63469b5f6202468f9ddfcbf8967a773c.png",
     "description": "hold up your dominant hand with your palm facing outward and touch the tip of your thumb to the tip of your ring finger while keeping your index, middle, and pinky fingers extended upward. / 주로 사용하는 손을 손바닥이 바깥쪽을 향하게 들고, 검지, 중지, 손가락을 위로 펴면서 엄지 끝을 약지 끝에 닿게 하세요",
     "hint": ""
   },
@@ -179,5 +179,11 @@
       "thumb_ring_gap_limit": 0.55
     }
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/03f623a4dcd5205b4f9cc244a3d4dee24c69dfab8df73d2bbd2da159696ab804.png",
+      "sha256": "03f623a4dcd5205b4f9cc244a3d4dee24c69dfab8df73d2bbd2da159696ab804"
+    }
+  ]
 }

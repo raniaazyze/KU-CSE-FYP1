@@ -1650,8 +1650,8 @@
             style="width:100%;height:100%;object-fit:cover;display:none;border-radius:var(--radius-lg);">
           </video>
           <!-- Image (hidden by default) -->
-          <img id="demo-image"
-            style="width:100%;height:100%;object-fit:cover;display:none;border-radius:var(--radius-lg);" />
+          <img id="demo-image" alt="Sign demonstration"
+            style="width:100%;height:100%;object-fit:contain;display:none;border-radius:var(--radius-lg);" />
           <!-- Emoji fallback -->
           <div id="demo-emoji-container" style="display:flex;flex-direction:column;align-items:center;">
             <div class="demo-emoji" id="learn-emoji">👋</div>
@@ -1831,7 +1831,7 @@
           <div class="field-label">힌트 / Hint</div>
           <input class="field-input" type="text" placeholder="틀렸을 때 표시할 힌트 / Hint shown on failure" id="add-hint" />
           <div class="field-label">시연 이미지/영상 업로드 / Demo Media</div>
-          <input type="file" id="add-media-file" accept="video/*,image/*" class="field-input"
+          <input type="file" id="add-media-file" onchange="previewDemoMedia('add')" accept=".jpg,.jpeg,.png,.gif,.mp4,.mov,.avi,.webm" class="field-input"
             style="padding:8px;cursor:pointer;" />
           <div style="font-size:11px;color:var(--text-dim);margin-top:-10px;margin-bottom:14px;">
             MP4, MOV, JPG, PNG · 최대 30MB
@@ -1841,7 +1841,7 @@
               style="width:100%;border-radius:var(--radius-sm);max-height:200px;display:none;">
             </video>
             <img id="add-image-preview"
-              style="width:100%;border-radius:var(--radius-sm);max-height:200px;object-fit:cover;display:none;" />
+              style="width:100%;border-radius:var(--radius-sm);max-height:200px;object-fit:contain;display:none;" />
           </div>
           <div class="field-label">기준 랜드마크 캡처 / Capture Reference Landmark</div>
 
@@ -1945,10 +1945,14 @@
             <div class="field-label">힌트 / Hint</div>
             <input class="field-input" type="text" id="edit-hint" />
             <div class="field-label">시연 미디어 교체 / Replace Demo Media</div>
-            <div
-              style="background:var(--navy);border:1.5px dashed var(--teal-border);border-radius:var(--radius-sm);padding:16px;text-align:center;margin-bottom:14px;cursor:pointer;"
-              onclick="showToast('파일 업로드 / File upload', 'info')">
-              <div style="font-size:12px;color:var(--text-dim);">📁 새 파일 업로드 / Upload new file (optional)</div>
+            <input type="file" id="edit-media-file" accept=".jpg,.jpeg,.png,.gif,.mp4,.mov,.avi,.webm"
+              class="field-input" onchange="previewDemoMedia('edit')" />
+            <div style="font-size:11px;color:var(--text-dim);margin-bottom:14px;">
+              선택 후 변경 사항 저장 / Choose a file, then save changes. JPG, PNG, GIF, MP4, MOV, AVI, WEBM · 최대 30MB
+            </div>
+            <div id="edit-media-preview" style="display:none;margin-bottom:14px;">
+              <video id="edit-video-preview" controls style="width:100%;max-height:240px;object-fit:contain;display:none;"></video>
+              <img id="edit-image-preview" alt="Demo preview" style="width:100%;max-height:240px;object-fit:contain;display:none;" />
             </div>
             <div class="field-label">랜드마크 재캡처 / Re-capture Landmark</div>
 
@@ -2378,6 +2382,11 @@
       const emojiContainer = document.getElementById('demo-emoji-container');
       const learnEmoji = document.getElementById('learn-emoji');
 
+      // Stop the previous lesson's media before switching.
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      image.removeAttribute('src');
       // Reset all
       video.style.display = 'none';
       image.style.display = 'none';
@@ -3489,6 +3498,65 @@
       }
     }
 
+    const demoPreviewUrls = {};
+
+    function validateDemoMedia(file) {
+      const extension = file.name.split('.').pop().toLowerCase();
+      if (!['jpg', 'jpeg', 'png', 'gif', 'mp4', 'mov', 'avi', 'webm'].includes(extension)) {
+        throw new Error('JPG, PNG, GIF 또는 지원되는 영상 파일을 선택하세요 / Choose a supported image or video.');
+      }
+      if (file.size > 30 * 1024 * 1024) {
+        throw new Error('파일은 30MB 이하여야 합니다 / File must be 30MB or smaller.');
+      }
+    }
+
+    function showDemoPreview(prefix, url, isVideo) {
+      const video = document.getElementById(`${prefix}-video-preview`);
+      const image = document.getElementById(`${prefix}-image-preview`);
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      image.removeAttribute('src');
+      video.style.display = url && isVideo ? 'block' : 'none';
+      image.style.display = url && !isVideo ? 'block' : 'none';
+      if (url) (isVideo ? video : image).src = url;
+      document.getElementById(`${prefix}-media-preview`).style.display = url ? 'block' : 'none';
+    }
+
+    function resetDemoMedia(prefix, lesson = {}) {
+      document.getElementById(`${prefix}-media-file`).value = '';
+      if (demoPreviewUrls[prefix]) URL.revokeObjectURL(demoPreviewUrls[prefix]);
+      delete demoPreviewUrls[prefix];
+      showDemoPreview(prefix, lesson.video_url || lesson.image_url || '', !!lesson.video_url);
+    }
+
+    function previewDemoMedia(prefix) {
+      const input = document.getElementById(`${prefix}-media-file`);
+      const file = input.files[0];
+      if (!file) { resetDemoMedia(prefix, prefix === 'edit' ? editingSignKey || {} : {}); return; }
+      try {
+        validateDemoMedia(file);
+        if (demoPreviewUrls[prefix]) URL.revokeObjectURL(demoPreviewUrls[prefix]);
+        demoPreviewUrls[prefix] = URL.createObjectURL(file);
+        const isVideo = /\.(mp4|mov|avi|webm)$/i.test(file.name);
+        showDemoPreview(prefix, demoPreviewUrls[prefix], isVideo);
+      } catch (error) {
+        resetDemoMedia(prefix, prefix === 'edit' ? editingSignKey || {} : {});
+        showToast(error.message, 'error');
+      }
+    }
+
+    async function uploadDemoMedia(lessonId, file) {
+      validateDemoMedia(file);
+      const body = new FormData();
+      body.append('lesson_id', lessonId);
+      body.append('file', file);
+      const response = await fetch(`${API}/upload/media`, { method: 'POST', body });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || '미디어 업로드 실패 / Media upload failed.');
+      return data;
+    }
+
     async function doAddSign() {
       const name = document.getElementById('add-name').value.trim();
       const cat = document.getElementById('add-category').value;
@@ -3540,6 +3608,18 @@
           })
         });
 
+        const mediaFile = document.getElementById('add-media-file').files[0];
+        if (mediaFile) {
+          try { await uploadDemoMedia(lessonId, mediaFile); }
+          catch (error) {
+            resetDemoMedia('add');
+            capturedLandmarkData = null;
+            showToast(`레슨은 생성됨 / Lesson created. ${error.message} Edit this lesson to retry the media upload.`, 'error');
+            goTo('admin');
+            return;
+          }
+        }
+        resetDemoMedia('add');
         showToast('새 수어 추가 완료! / Sign added with landmark!', 'success');
 
         // Reset form
@@ -3589,6 +3669,8 @@
 
     function selectEditLesson(lesson) {
       editingSignKey = lesson;
+      resetDemoMedia('edit', lesson);
+      editCapturedLandmark = null;
       document.getElementById('edit-emoji-preview').textContent = '🤲';
       document.getElementById('edit-form-title').textContent = lesson.sign_name;
       document.getElementById('edit-form-cat').textContent = lesson.cat_name;
@@ -3624,6 +3706,19 @@
         if (!res.ok) {
           showToast(data.error || '수정 실패 / Failed to update', 'error');
           return;
+        }
+
+        const mediaFile = document.getElementById('edit-media-file').files[0];
+        if (mediaFile) {
+          try {
+            const media = await uploadDemoMedia(editingSignKey.lesson_id, mediaFile);
+            editingSignKey.video_url = media.type === 'video' ? media.url : '';
+            editingSignKey.image_url = media.type === 'image' ? media.url : '';
+            resetDemoMedia('edit', editingSignKey);
+          } catch (error) {
+            showToast(`레슨 정보는 저장됨 / Lesson details saved. ${error.message} Select the file and save again.`, 'error');
+            return;
+          }
         }
 
         // Step 2 — Update landmark if re-captured

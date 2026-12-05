@@ -11,7 +11,7 @@
     "sign_name": "4",
     "difficulty": "쉬움",
     "video_url": null,
-    "image_url": null,
+    "image_url": "/static/uploads/images/lesson_9_5cf8958c9c044075977cfcab6e84b8bd.png",
     "description": "Extend all four fingers upward and spread them apart with your thumb tucked into your palm. / 네 손가락을 모두 위로 뻗고 엄지를 손바닥 안쪽으로 접은 채 벌리세요",
     "hint": ""
   },
@@ -194,5 +194,11 @@
       "validation_scope": "Features selected after inspecting the 40 number 4 tests; saved-input replay is development evidence, not fresh validation."
     }
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/d8cb07e465eb1802c61571330c01020e4af079394ec6edc87991ef6f94ed2829.png",
+      "sha256": "d8cb07e465eb1802c61571330c01020e4af079394ec6edc87991ef6f94ed2829"
+    }
+  ]
 }
