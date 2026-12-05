@@ -506,6 +506,47 @@ def apply_k_checks(points, comparison, settings):
     )
     return result
 
+def apply_l_checks(points, comparison, settings):
+    """Allow folded-finger variation while preserving the L hand shape."""
+    names = ("curled_finger_weight", "minimum_index_angle",
+             "maximum_curled_angle", "minimum_thumb_angle")
+    values = [settings.get(name) for name in names]
+    if any(isinstance(v, bool) or not isinstance(v, (int, float))
+           or not math.isfinite(v) for v in values):
+        raise LandmarkError("Invalid L recognition settings.")
+    weight, minimum_index, maximum_curled, minimum_thumb = values
+    if not (0 < weight <= 1 and 0 < maximum_curled < minimum_index <= 180
+            and 0 < minimum_thumb <= 180):
+        raise LandmarkError("Invalid L recognition limits.")
+
+    angles = joint_angles(points)
+    checks = {
+        "index_extended": angles[2] >= minimum_index,
+        "thumb_extended": angles[0] >= minimum_thumb,
+        "middle_curled": angles[4] <= maximum_curled,
+        "ring_curled": angles[6] <= maximum_curled,
+        "little_curled": angles[8] <= maximum_curled,
+    }
+    errors = dict(comparison["finger_errors"])
+    for finger in ("middle", "ring", "little"):
+        errors[finger] *= weight
+    distance = max(errors.values())
+    score = round(max(0, 100 - comparison["slope"] * distance))
+    if not all(checks.values()):
+        score = min(score, max(0, math.ceil(comparison["threshold"]) - 1))
+    result = dict(comparison)
+    result.update(
+        unweighted_angle_score=comparison["score"],
+        unweighted_distance=comparison["distance"],
+        weighted_finger_errors=errors,
+        distance=distance, angle_score=round(max(
+            0, 100 - comparison["slope"] * distance)),
+        l_checks=checks, l_curled_finger_weight=weight,
+        score=score,
+        passed=all(checks.values()) and score >= comparison["threshold"],
+    )
+    return result
+
 def compare_lesson(user_landmarks, reference_data, lesson_id, sign_name, request_data):
     # This file is required so a missing installation cannot silently use old scoring.
     with PROFILE_PATH.open(encoding='utf-8') as source:
@@ -622,6 +663,12 @@ def compare_lesson(user_landmarks, reference_data, lesson_id, sign_name, request
             result = apply_k_checks(
                 user_landmarks, result, k_check
             )
+
+        l_check = profile.get("l_checks", {})
+        if l_check.get("enabled") is True:
+            if sign_name != "L":
+                raise LandmarkError("L checks require sign name L.")
+            result = apply_l_checks(user_landmarks, result, l_check)
 
         result.update(reference_source=('configured_single_angles'
                                         if profile['reference'].get('reference_method') == 'single_capture_joint_angles'

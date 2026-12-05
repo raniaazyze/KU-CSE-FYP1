@@ -713,6 +713,39 @@
     "minimum_index_angle": 160,
     "maximum_curled_angle": 155
   }
+},
+"23": {
+  "enabled": true,
+  "sign_name": "L",
+  "method": "angles",
+  "slope": 1,
+  "threshold": 70,
+  "reference": {
+    "angles": [
+      176.8569389260813,
+      153.10420837491384,
+      174.68823247122754,
+      177.0618904561541,
+      54.05541878742654,
+      161.69147331559054,
+      54.77815890002855,
+      154.20249505470514,
+      48.46775661555364,
+      151.48934867181543
+    ],
+    "reference_method": "mean_joint_angles"
+  },
+  "reference_hand": "right",
+  "capture_count": 5,
+  "source": "lesson-23-L_experiment.json",
+  "l_checks": {
+  "enabled": true,
+  "curled_finger_weight": 0.5,
+  "minimum_index_angle": 160,
+  "maximum_curled_angle": 140,
+  "minimum_thumb_angle": 150
+},
+  "evaluation_scope": "L preliminary single-participant actual-app evaluation: correct L accepted 5/5 per hand; incorrect poses rejected 8/8 per hand, including V, K, number 3 and index-only with thumb folded. Broader validation pending."
 }
   }
 }
