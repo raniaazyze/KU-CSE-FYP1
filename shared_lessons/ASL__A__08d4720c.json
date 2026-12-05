@@ -1,0 +1,184 @@
+{
+  "format": "fyp-static-lesson",
+  "version": 1,
+  "identity": {
+    "language": "ASL",
+    "category": "지문자",
+    "sign_name": "A"
+  },
+  "category_description": "Basic Fingerspelling",
+  "lesson": {
+    "sign_name": "A",
+    "difficulty": "쉬움",
+    "video_url": null,
+    "image_url": "/static/uploads/images/lesson_1_7bb647448ec44540abef23b42fda30c8.png",
+    "description": "손을 주먹 쥐고 엄지를 옆으로 세웁니다.",
+    "hint": "엄지가 옆을 향해야 해요"
+  },
+  "gesture": {
+    "sign_name": "A",
+    "category": "지문자",
+    "hand": "right",
+    "landmarks": [
+      {
+        "id": 0,
+        "x": 0.7054,
+        "y": 0.4806,
+        "z": -0.0
+      },
+      {
+        "id": 1,
+        "x": 0.6465,
+        "y": 0.4587,
+        "z": -0.0176
+      },
+      {
+        "id": 2,
+        "x": 0.6065,
+        "y": 0.3897,
+        "z": -0.021
+      },
+      {
+        "id": 3,
+        "x": 0.5918,
+        "y": 0.3189,
+        "z": -0.0259
+      },
+      {
+        "id": 4,
+        "x": 0.5908,
+        "y": 0.2671,
+        "z": -0.0253
+      },
+      {
+        "id": 5,
+        "x": 0.6335,
+        "y": 0.3297,
+        "z": 0.0089
+      },
+      {
+        "id": 6,
+        "x": 0.622,
+        "y": 0.2845,
+        "z": -0.0181
+      },
+      {
+        "id": 7,
+        "x": 0.6332,
+        "y": 0.3443,
+        "z": -0.0292
+      },
+      {
+        "id": 8,
+        "x": 0.642,
+        "y": 0.365,
+        "z": -0.0323
+      },
+      {
+        "id": 9,
+        "x": 0.67,
+        "y": 0.3234,
+        "z": 0.0077
+      },
+      {
+        "id": 10,
+        "x": 0.6603,
+        "y": 0.2906,
+        "z": -0.0188
+      },
+      {
+        "id": 11,
+        "x": 0.6651,
+        "y": 0.3618,
+        "z": -0.0202
+      },
+      {
+        "id": 12,
+        "x": 0.6707,
+        "y": 0.3686,
+        "z": -0.0137
+      },
+      {
+        "id": 13,
+        "x": 0.7065,
+        "y": 0.3253,
+        "z": -0.0002
+      },
+      {
+        "id": 14,
+        "x": 0.6989,
+        "y": 0.2882,
+        "z": -0.0289
+      },
+      {
+        "id": 15,
+        "x": 0.6971,
+        "y": 0.3564,
+        "z": -0.0158
+      },
+      {
+        "id": 16,
+        "x": 0.7005,
+        "y": 0.3694,
+        "z": 0.0013
+      },
+      {
+        "id": 17,
+        "x": 0.7429,
+        "y": 0.3322,
+        "z": -0.0102
+      },
+      {
+        "id": 18,
+        "x": 0.7359,
+        "y": 0.3023,
+        "z": -0.0244
+      },
+      {
+        "id": 19,
+        "x": 0.7279,
+        "y": 0.3485,
+        "z": -0.013
+      },
+      {
+        "id": 20,
+        "x": 0.7287,
+        "y": 0.3627,
+        "z": 0.0003
+      }
+    ]
+  },
+  "recognition_profile": {
+    "enabled": true,
+    "sign_name": "A",
+    "method": "angles",
+    "slope": 1,
+    "threshold": 70,
+    "reference": {
+      "angles": [
+        156.17893495721881,
+        169.21190730649687,
+        30.02048679542321,
+        143.15462134313037,
+        32.752861379875824,
+        71.83278025375925,
+        31.139623905034842,
+        91.85362658503911,
+        46.568959032532796,
+        99.14113869936673
+      ],
+      "reference_method": "mean_joint_angles"
+    },
+    "reference_hand": "right",
+    "capture_count": 5,
+    "source": "Five reference captures from A_reference_experiment_nov10_67attempts.json",
+    "evaluation_scope": "Right-hand A pilot; left-hand performance remains limited."
+  },
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/a092eec1f4654af2e916efbea579395b73cf183b3aaac8c624623a9deb4e0ebe.png",
+      "sha256": "a092eec1f4654af2e916efbea579395b73cf183b3aaac8c624623a9deb4e0ebe"
+    }
+  ]
+}

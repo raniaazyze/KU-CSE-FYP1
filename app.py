@@ -9,6 +9,7 @@ matplotlib.use('Agg')  # Prevents macOS GUI thread crashes with MediaPipe
 from datetime import date, timedelta
 import json
 import threading
+from uuid import uuid4
 
 # Third-Party Imports
 import bcrypt
@@ -22,6 +23,8 @@ from werkzeug.utils import secure_filename
 
 # Local Module Imports
 from gesture_utils import compare, average, validate, compare_sequence, LandmarkError
+
+from static_recognition import compare_lesson
 
 import config
 
@@ -257,12 +260,33 @@ def get_categories():
     cur.close()
     return jsonify([{'category_id': r[0], 'name': r[1], 'description': r[2]} for r in rows])
 
+
 @app.route('/api/lessons/<int:category_id>', methods=['GET'])
 def get_lessons(category_id):
     cur = mysql.connection.cursor()
     cur.execute("SELECT * FROM LESSONS WHERE category_id = %s", (category_id,))
     rows = cur.fetchall()
     cur.close()
+
+    # Order numeric lessons by their names, without changing lesson IDs.
+    if rows and all(str(row[2]).strip().isascii()
+                    and str(row[2]).strip().isdecimal() for row in rows):
+        rows = sorted(rows, key=lambda row: (int(str(row[2]).strip()), row[0]))
+
+    elif rows and all(
+        len(str(row[2]).strip()) == 1
+        and str(row[2]).strip().isascii()
+        and str(row[2]).strip().isalpha()
+        for row in rows
+    ):
+        rows = sorted(
+            rows,
+            key=lambda row: (
+                str(row[2]).strip().casefold(),
+                row[0],
+            ),
+        )
+
     return app.response_class(
         response=json.dumps([{
             'lesson_id': r[0],
@@ -320,13 +344,35 @@ def delete_lesson(lesson_id):
 # -- og --
 @app.route('/api/progress', methods=['POST'])
 def save_progress():
-    data = request.get_json()
-    print("Received progress payload:", data)
+    data = get_json_body()
+    missing = require_fields(data, ['user_id', 'lesson_id', 'score', 'status'])
+    if missing:
+        return error_response(f'{missing} is required')
+    score = data['score']
+    if (isinstance(score, bool) or not isinstance(score, (int, float))
+            or not np.isfinite(score) or not 0 <= score <= 100):
+        return error_response('Score must be a finite number between 0 and 100.')
     cur = mysql.connection.cursor()
-    cur.execute("INSERT INTO USER_PROGRESS (user_id, lesson_id, score, status) VALUES (%s,%s,%s,%s)",
-                (data['user_id'], data['lesson_id'], data['score'], data['status']))
-    mysql.connection.commit()
-    cur.close()
+    try:
+        # Keep the existing best-score behavior, including schemas without a unique pair key.
+        cur.execute("SELECT 1 FROM USER_PROGRESS WHERE user_id = %s AND lesson_id = %s",
+                    (data['user_id'], data['lesson_id']))
+        if cur.fetchone():
+            cur.execute("""UPDATE USER_PROGRESS
+                           SET score = GREATEST(COALESCE(score, 0), %s),
+                               status = %s, attempted_at = CURRENT_TIMESTAMP
+                           WHERE user_id = %s AND lesson_id = %s""",
+                        (score, data['status'], data['user_id'], data['lesson_id']))
+        else:
+            cur.execute("INSERT INTO USER_PROGRESS (user_id, lesson_id, score, status) VALUES (%s,%s,%s,%s)",
+                        (data['user_id'], data['lesson_id'], score, data['status']))
+        mysql.connection.commit()
+    except Exception:
+        mysql.connection.rollback()
+        app.logger.exception('Progress save failed')
+        return error_response('Progress could not be saved. Please try again.', 500)
+    finally:
+        cur.close()
     return jsonify({'message': '진행도 저장 / Progress saved'}), 201
 
 
@@ -660,7 +706,7 @@ def analyze_gesture():
 
         # Get reference landmarks from DB
         cur = mysql.connection.cursor()
-        cur.execute("SELECT landmark_json FROM GESTURE_DATA WHERE lesson_id = %s", (lesson_id,))
+        cur.execute("SELECT G.landmark_json, L.sign_name FROM GESTURE_DATA G JOIN LESSONS L ON L.lesson_id = G.lesson_id WHERE G.lesson_id = %s", (lesson_id,))
         row = cur.fetchone()
         cur.close()
 
@@ -677,27 +723,22 @@ def analyze_gesture():
 
         # Parse reference landmarks
         ref_data = json.loads(row[0])
-        ref_landmarks = ref_data['landmarks']
-
-        # Optional experimental method. Existing clients still use original scoring.
-        # angles: threshold 70 confirmed by Rania's same-angle recapture + 27-test
-        # held-out run on 2026-10-07 (8/9 correct accepted, 0/18 wrong accepted).
-        method = data.get('method', 'original')
-        default_slope = {'original': 300, 'normalized': 30, 'angles': 1}.get(method, 300)
-        default_threshold = {'original': 70, 'normalized': 70, 'angles': 70}.get(method, 70)
+        # A uses its configured average angles; other lessons retain their existing scoring.
         try:
-            comparison = compare(user_landmarks, ref_landmarks, method,
-                data.get('slope', default_slope),
-                data.get('threshold', default_threshold))
+            comparison = compare_lesson(user_landmarks, ref_data, lesson_id, row[1], data)
         except LandmarkError as error:
             return jsonify({'detected': True, 'scorable': False, 'score': None,
-                            'passed': False, 'method': method, 'message': str(error)}), 422
+                            'passed': False, 'message': str(error),
+                            **({'diagnostic_landmarks': user_landmarks}
+                               if data.get('diagnostic') is True else {})}), 422
         score = comparison['score']
 
         return app.response_class(
             response=json.dumps({
                 'detected': True,
                 **comparison,
+                **({'diagnostic_landmarks': user_landmarks}
+                   if data.get('diagnostic') is True else {}),
                 'scorable': True,
                 'message': '정답! / Correct!' if comparison['passed'] else '다시 시도 / Try Again'
             }, ensure_ascii=False),
@@ -732,21 +773,37 @@ def upload_media():
     else:
         return jsonify({'error': '지원하지 않는 파일 형식 / Unsupported file type'}), 400
     
-    os.makedirs(folder, exist_ok=True)
-    filename = secure_filename(f"lesson_{lesson_id}_{file.filename}")
-    filepath = os.path.join(folder, filename)
-    file.save(filepath)
-    
-    # Update lesson in DB with media path
-    url = f"/{folder}/{filename}"
+    if not lesson_id or not lesson_id.isdecimal():
+        return jsonify({'error': 'Valid lesson_id is required'}), 400
     cur = mysql.connection.cursor()
-    if media_type == 'video':
-        cur.execute("UPDATE LESSONS SET video_url = %s WHERE lesson_id = %s", (url, lesson_id))
-    else:
-        cur.execute("UPDATE LESSONS SET image_url = %s WHERE lesson_id = %s", (url, lesson_id))
-    mysql.connection.commit()
-    cur.close()
-    
+    cur.execute("SELECT lesson_id FROM LESSONS WHERE lesson_id = %s", (lesson_id,))
+    if not cur.fetchone():
+        cur.close()
+        return jsonify({'error': 'Lesson not found'}), 404
+
+    # Absolute storage path works even when Flask is started from another folder.
+    absolute_folder = os.path.join(app.root_path, folder)
+    os.makedirs(absolute_folder, exist_ok=True)
+    filename = secure_filename(f"lesson_{lesson_id}_{uuid4().hex}.{ext}")
+    filepath = os.path.join(absolute_folder, filename)
+    url = f"/{folder}/{filename}"
+    try:
+        file.save(filepath)
+        # A lesson displays one demo: replacing a video with an image must clear it.
+        if media_type == 'video':
+            cur.execute("UPDATE LESSONS SET video_url = %s, image_url = NULL WHERE lesson_id = %s", (url, lesson_id))
+        else:
+            cur.execute("UPDATE LESSONS SET image_url = %s, video_url = NULL WHERE lesson_id = %s", (url, lesson_id))
+        mysql.connection.commit()
+    except Exception:
+        mysql.connection.rollback()
+        if os.path.exists(filepath):
+            os.remove(filepath)
+        app.logger.exception("Demo media upload failed")
+        return jsonify({'error': 'Media upload failed. Please try again.'}), 500
+    finally:
+        cur.close()
+
     return app.response_class(
         response=json.dumps({
             'message': '업로드 완료 / Upload successful',

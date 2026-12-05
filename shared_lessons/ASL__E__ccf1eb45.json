@@ -1,0 +1,224 @@
+{
+  "format": "fyp-static-lesson",
+  "version": 1,
+  "identity": {
+    "language": "ASL",
+    "category": "지문자",
+    "sign_name": "E"
+  },
+  "category_description": "Basic Fingerspelling",
+  "lesson": {
+    "sign_name": "E",
+    "difficulty": "쉬움",
+    "video_url": null,
+    "image_url": "/static/uploads/images/lesson_18_124dc71478c841a898d0e7c4b9a61446.png",
+    "description": "Hold your hand up with your palm facing forward. Fold your thumb across your palm, then curl your four fingers downward so their tips sit just above your thumb. Keep your hand relaxed; the fingertips do not need to touch the thumb. \n\n손바닥이 앞을 향하도록 손을 드세요. 엄지를 손바닥 안쪽으로 접고, 나머지 네 손가락을 아래로 굽혀 손끝이 엄지 바로 위에 오도록 하세요. 손에 힘을 빼고, 손끝과 엄지를 꼭 맞닿게 할 필요는 없습니다.",
+    "hint": ""
+  },
+  "gesture": {
+    "sign_name": "E",
+    "category": "지문자",
+    "hand": "right",
+    "landmarks": [
+      {
+        "id": 0,
+        "x": 0.3165,
+        "y": 0.7355,
+        "z": 0
+      },
+      {
+        "id": 1,
+        "x": 0.3825,
+        "y": 0.741,
+        "z": -0.028
+      },
+      {
+        "id": 2,
+        "x": 0.4438,
+        "y": 0.6997,
+        "z": -0.0386
+      },
+      {
+        "id": 3,
+        "x": 0.4528,
+        "y": 0.6257,
+        "z": -0.0479
+      },
+      {
+        "id": 4,
+        "x": 0.4095,
+        "y": 0.6006,
+        "z": -0.0529
+      },
+      {
+        "id": 5,
+        "x": 0.4339,
+        "y": 0.5668,
+        "z": -0.013
+      },
+      {
+        "id": 6,
+        "x": 0.4568,
+        "y": 0.4746,
+        "z": -0.0387
+      },
+      {
+        "id": 7,
+        "x": 0.4441,
+        "y": 0.519,
+        "z": -0.0567
+      },
+      {
+        "id": 8,
+        "x": 0.428,
+        "y": 0.5673,
+        "z": -0.065
+      },
+      {
+        "id": 9,
+        "x": 0.4003,
+        "y": 0.5466,
+        "z": -0.0094
+      },
+      {
+        "id": 10,
+        "x": 0.4227,
+        "y": 0.4448,
+        "z": -0.0322
+      },
+      {
+        "id": 11,
+        "x": 0.4089,
+        "y": 0.5062,
+        "z": -0.0399
+      },
+      {
+        "id": 12,
+        "x": 0.402,
+        "y": 0.5507,
+        "z": -0.0392
+      },
+      {
+        "id": 13,
+        "x": 0.3663,
+        "y": 0.5369,
+        "z": -0.0105
+      },
+      {
+        "id": 14,
+        "x": 0.3852,
+        "y": 0.4409,
+        "z": -0.0291
+      },
+      {
+        "id": 15,
+        "x": 0.3807,
+        "y": 0.4907,
+        "z": -0.025
+      },
+      {
+        "id": 16,
+        "x": 0.3733,
+        "y": 0.5429,
+        "z": -0.0162
+      },
+      {
+        "id": 17,
+        "x": 0.3293,
+        "y": 0.5434,
+        "z": -0.015
+      },
+      {
+        "id": 18,
+        "x": 0.3489,
+        "y": 0.4713,
+        "z": -0.026
+      },
+      {
+        "id": 19,
+        "x": 0.3535,
+        "y": 0.4995,
+        "z": -0.021
+      },
+      {
+        "id": 20,
+        "x": 0.3475,
+        "y": 0.5442,
+        "z": -0.0138
+      }
+    ]
+  },
+  "recognition_profile": {
+    "enabled": true,
+    "sign_name": "E",
+    "method": "angles",
+    "slope": 1,
+    "threshold": 70,
+    "reference": {
+      "angles": [
+        135.83307334805357,
+        110.64698750330481,
+        46.97204804848701,
+        155.24805134407978,
+        32.313813035923566,
+        163.1466059705312,
+        28.937642435789662,
+        161.411469956989,
+        36.29668120863441,
+        153.97375129916094
+      ],
+      "reference_method": "mean_joint_angles"
+    },
+    "reference_hand": "right",
+    "capture_count": 5,
+    "e_thumb_position_check": {
+      "enabled": true,
+      "maximum_offset": -0.03
+    },
+    "source": "lesson-18-E_experiment(1).json",
+    "alternative_references": [
+      {
+        "name": "forward_camera_right",
+        "capture_count": 5,
+        "source": "practice-diagnostics-2026-12-05T09-42-22-326Z.json: attempts 1-5",
+        "angles": [
+          131.03013445747064,
+          97.23316026016222,
+          84.47463306232393,
+          122.77629680298307,
+          78.38854959421914,
+          120.93064147098171,
+          92.16078736809936,
+          107.78834358171801,
+          110.63606831038132,
+          100.90949492452373
+        ]
+      },
+      {
+        "name": "forward_camera_left",
+        "capture_count": 5,
+        "source": "practice-diagnostics-2026-12-05T09-42-22-326Z.json: attempts 16-20",
+        "angles": [
+          119.60095075187476,
+          115.95826352781452,
+          68.51472171427702,
+          150.83340184187725,
+          51.60982107491835,
+          153.7999051646775,
+          40.53164205190824,
+          149.94467504006428,
+          88.06039146465204,
+          110.26006733739464
+        ]
+      }
+    ],
+    "evaluation_scope": "E development candidate: original five-capture average plus two five-capture alternative averages and a thumb-position check. Replayed 140 inspected diagnostic inputs: 50 valid E examples accepted and 90 incorrect examples rejected. These inputs were used during development; fresh evaluation pending."
+  },
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/fdd5dc8bc9ee258fecc56e03bf332bd5066a8a73e53fae7ab28d1e3c2ae7057f.png",
+      "sha256": "fdd5dc8bc9ee258fecc56e03bf332bd5066a8a73e53fae7ab28d1e3c2ae7057f"
+    }
+  ]
+}
