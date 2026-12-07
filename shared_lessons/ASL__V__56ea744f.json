@@ -1,0 +1,193 @@
+{
+  "format": "fyp-static-lesson",
+  "version": 1,
+  "identity": {
+    "language": "ASL",
+    "category": "지문자",
+    "sign_name": "V"
+  },
+  "category_description": "Basic Fingerspelling",
+  "lesson": {
+    "sign_name": "V",
+    "difficulty": "쉬움",
+    "video_url": null,
+    "image_url": null,
+    "description": "Hold your hand up and extend your index and middle fingers straight up, spread apart in a \"V\" shape. Curl your ring and little fingers and hold them down with your thumb.\n\n손을 들어 검지와 중지를 \"V\" 모양으로 벌려 위로 곧게 펴고, 약지와 새끼손가락은 접어 엄지로 눌러 줍니다.",
+    "hint": ""
+  },
+  "gesture": {
+    "sign_name": "V",
+    "category": "지문자",
+    "hand": "right",
+    "landmarks": [
+      {
+        "id": 0,
+        "x": 0.6617,
+        "y": 0.7385,
+        "z": 0
+      },
+      {
+        "id": 1,
+        "x": 0.608,
+        "y": 0.7091,
+        "z": -0.0353
+      },
+      {
+        "id": 2,
+        "x": 0.5816,
+        "y": 0.6438,
+        "z": -0.0628
+      },
+      {
+        "id": 3,
+        "x": 0.6269,
+        "y": 0.6262,
+        "z": -0.0912
+      },
+      {
+        "id": 4,
+        "x": 0.6722,
+        "y": 0.622,
+        "z": -0.1193
+      },
+      {
+        "id": 5,
+        "x": 0.603,
+        "y": 0.4838,
+        "z": -0.0512
+      },
+      {
+        "id": 6,
+        "x": 0.5753,
+        "y": 0.3802,
+        "z": -0.0876
+      },
+      {
+        "id": 7,
+        "x": 0.5609,
+        "y": 0.3118,
+        "z": -0.1123
+      },
+      {
+        "id": 8,
+        "x": 0.5473,
+        "y": 0.2516,
+        "z": -0.1295
+      },
+      {
+        "id": 9,
+        "x": 0.6552,
+        "y": 0.4863,
+        "z": -0.0608
+      },
+      {
+        "id": 10,
+        "x": 0.6735,
+        "y": 0.3574,
+        "z": -0.0978
+      },
+      {
+        "id": 11,
+        "x": 0.682,
+        "y": 0.2797,
+        "z": -0.1205
+      },
+      {
+        "id": 12,
+        "x": 0.689,
+        "y": 0.2079,
+        "z": -0.1322
+      },
+      {
+        "id": 13,
+        "x": 0.6993,
+        "y": 0.521,
+        "z": -0.0733
+      },
+      {
+        "id": 14,
+        "x": 0.7039,
+        "y": 0.4832,
+        "z": -0.1164
+      },
+      {
+        "id": 15,
+        "x": 0.6778,
+        "y": 0.5701,
+        "z": -0.1155
+      },
+      {
+        "id": 16,
+        "x": 0.664,
+        "y": 0.6205,
+        "z": -0.1029
+      },
+      {
+        "id": 17,
+        "x": 0.7376,
+        "y": 0.5715,
+        "z": -0.0892
+      },
+      {
+        "id": 18,
+        "x": 0.7339,
+        "y": 0.5394,
+        "z": -0.1185
+      },
+      {
+        "id": 19,
+        "x": 0.7104,
+        "y": 0.5986,
+        "z": -0.1076
+      },
+      {
+        "id": 20,
+        "x": 0.6958,
+        "y": 0.6346,
+        "z": -0.0925
+      }
+    ]
+  },
+  "recognition_profile": {
+    "enabled": true,
+    "sign_name": "V",
+    "method": "angles",
+    "slope": 1,
+    "threshold": 70,
+    "reference": {
+      "angles": [
+        115.17813860041795,
+        139.02635300568278,
+        177.51669470872062,
+        174.48785015776173,
+        175.8860054147696,
+        172.97681907112064,
+        99.68269980618,
+        166.6151052181281,
+        145.08820143444606,
+        166.31095837820277
+      ],
+      "reference_method": "mean_joint_angles"
+    },
+    "reference_hand": "left",
+    "capture_count": 5,
+    "source": "Five reference captures from lesson-32-V_experiment.json",
+    "evaluation_scope": "Left-hand V profile from five captures; not yet validated against look-alike wrong poses.",
+    "shape_checks": {
+      "enabled": true,
+      "version": 3,
+      "lower_limits": {
+        "index_middle_gap": 0.407438664983653
+      },
+      "reference_extrema": {
+        "index_middle_gap_min": 0.497438664983653
+      },
+      "additive_margins": {
+        "index_middle_gap_lower": 0.09
+      },
+      "construction": "Smallest index-middle and middle-ring fingertip gap across the five references minus a provisional margin, in wrist-to-middle-MCP (palm) units.",
+      "validation_scope": "Limits built from the five references only; fresh-data evaluation pending."
+    }
+  },
+  "assets": []
+}

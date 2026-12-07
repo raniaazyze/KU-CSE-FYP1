@@ -1,0 +1,184 @@
+{
+  "format": "fyp-static-lesson",
+  "version": 1,
+  "identity": {
+    "language": "ASL",
+    "category": "지문자",
+    "sign_name": "Y"
+  },
+  "category_description": "Basic Fingerspelling",
+  "lesson": {
+    "sign_name": "Y",
+    "difficulty": "쉬움",
+    "video_url": null,
+    "image_url": "/static/uploads/images/lesson_30_a1a5394f37c5417c856cc633fbb666a8.png",
+    "description": "Extend your thumb and little finger outward, and curl your index, middle and ring fingers into your palm.\n\n엄지와 새끼손가락을 바깥쪽으로 펴고, 검지, 중지, 약지는 손바닥 안으로 말아 줍니다.",
+    "hint": ""
+  },
+  "gesture": {
+    "sign_name": "Y",
+    "category": "지문자",
+    "hand": "right",
+    "landmarks": [
+      {
+        "id": 0,
+        "x": 0.6333,
+        "y": 0.7173,
+        "z": 0
+      },
+      {
+        "id": 1,
+        "x": 0.5626,
+        "y": 0.6758,
+        "z": -0.0192
+      },
+      {
+        "id": 2,
+        "x": 0.5086,
+        "y": 0.586,
+        "z": -0.0294
+      },
+      {
+        "id": 3,
+        "x": 0.4725,
+        "y": 0.5224,
+        "z": -0.0427
+      },
+      {
+        "id": 4,
+        "x": 0.4382,
+        "y": 0.4791,
+        "z": -0.0514
+      },
+      {
+        "id": 5,
+        "x": 0.5685,
+        "y": 0.5024,
+        "z": -0.0056
+      },
+      {
+        "id": 6,
+        "x": 0.559,
+        "y": 0.4735,
+        "z": -0.0416
+      },
+      {
+        "id": 7,
+        "x": 0.5675,
+        "y": 0.543,
+        "z": -0.0613
+      },
+      {
+        "id": 8,
+        "x": 0.5762,
+        "y": 0.5973,
+        "z": -0.0677
+      },
+      {
+        "id": 9,
+        "x": 0.6131,
+        "y": 0.5012,
+        "z": -0.0109
+      },
+      {
+        "id": 10,
+        "x": 0.6041,
+        "y": 0.4704,
+        "z": -0.0566
+      },
+      {
+        "id": 11,
+        "x": 0.6049,
+        "y": 0.5508,
+        "z": -0.0735
+      },
+      {
+        "id": 12,
+        "x": 0.609,
+        "y": 0.6116,
+        "z": -0.0748
+      },
+      {
+        "id": 13,
+        "x": 0.6569,
+        "y": 0.5095,
+        "z": -0.022
+      },
+      {
+        "id": 14,
+        "x": 0.6524,
+        "y": 0.481,
+        "z": -0.0691
+      },
+      {
+        "id": 15,
+        "x": 0.6443,
+        "y": 0.5621,
+        "z": -0.0721
+      },
+      {
+        "id": 16,
+        "x": 0.6394,
+        "y": 0.6217,
+        "z": -0.0601
+      },
+      {
+        "id": 17,
+        "x": 0.6972,
+        "y": 0.5249,
+        "z": -0.0342
+      },
+      {
+        "id": 18,
+        "x": 0.7167,
+        "y": 0.4517,
+        "z": -0.0617
+      },
+      {
+        "id": 19,
+        "x": 0.7349,
+        "y": 0.4068,
+        "z": -0.0668
+      },
+      {
+        "id": 20,
+        "x": 0.7486,
+        "y": 0.3616,
+        "z": -0.0642
+      }
+    ]
+  },
+  "recognition_profile": {
+    "enabled": true,
+    "sign_name": "Y",
+    "method": "angles",
+    "slope": 1,
+    "threshold": 70,
+    "reference": {
+      "angles": [
+        176.3540598753929,
+        167.483534958125,
+        77.44292156012739,
+        167.66366306536037,
+        78.30888965425817,
+        169.23592928185104,
+        55.462509126290456,
+        168.00159031719846,
+        171.03000989953648,
+        170.17686221801387
+      ],
+      "reference_method": "mean_joint_angles"
+    },
+    "reference_hand": "left",
+    "capture_count": 5,
+    "source": "Five reference captures from lesson-30-Y_experiment.json",
+    "evaluation_scope": "Left-hand Y profile from five captures; not yet validated against look-alike wrong poses."
+  },
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/c93351d8ea455545d9a7296fa2e39b95cb7dd91c37ed81c776e8b6a3a6280e9d.png",
+      "sha256": "c93351d8ea455545d9a7296fa2e39b95cb7dd91c37ed81c776e8b6a3a6280e9d"
+    }
+  ]
+}

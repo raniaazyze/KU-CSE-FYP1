@@ -1,0 +1,192 @@
+{
+  "format": "fyp-static-lesson",
+  "version": 1,
+  "identity": {
+    "language": "ASL",
+    "category": "지문자",
+    "sign_name": "S"
+  },
+  "category_description": "Basic Fingerspelling",
+  "lesson": {
+    "sign_name": "S",
+    "difficulty": "쉬움",
+    "video_url": null,
+    "image_url": null,
+    "description": "Make a fist and fold your thumb across the front of your curled fingers.\n\n주먹을 쥐고, 엄지를 구부린 손가락들의 앞쪽으로 가로질러 놓습니다.",
+    "hint": ""
+  },
+  "gesture": {
+    "sign_name": "S",
+    "category": "지문자",
+    "hand": "right",
+    "landmarks": [
+      {
+        "id": 0,
+        "x": 0.6658,
+        "y": 0.6012,
+        "z": 0
+      },
+      {
+        "id": 1,
+        "x": 0.5995,
+        "y": 0.5511,
+        "z": -0.0295
+      },
+      {
+        "id": 2,
+        "x": 0.5714,
+        "y": 0.4415,
+        "z": -0.0443
+      },
+      {
+        "id": 3,
+        "x": 0.6251,
+        "y": 0.3723,
+        "z": -0.0592
+      },
+      {
+        "id": 4,
+        "x": 0.6861,
+        "y": 0.351,
+        "z": -0.0675
+      },
+      {
+        "id": 5,
+        "x": 0.5956,
+        "y": 0.3525,
+        "z": -0.0138
+      },
+      {
+        "id": 6,
+        "x": 0.5818,
+        "y": 0.29,
+        "z": -0.0579
+      },
+      {
+        "id": 7,
+        "x": 0.5789,
+        "y": 0.3666,
+        "z": -0.0792
+      },
+      {
+        "id": 8,
+        "x": 0.5883,
+        "y": 0.4002,
+        "z": -0.0891
+      },
+      {
+        "id": 9,
+        "x": 0.6453,
+        "y": 0.3522,
+        "z": -0.0196
+      },
+      {
+        "id": 10,
+        "x": 0.637,
+        "y": 0.2884,
+        "z": -0.0641
+      },
+      {
+        "id": 11,
+        "x": 0.6231,
+        "y": 0.3778,
+        "z": -0.07
+      },
+      {
+        "id": 12,
+        "x": 0.6292,
+        "y": 0.3967,
+        "z": -0.0632
+      },
+      {
+        "id": 13,
+        "x": 0.6926,
+        "y": 0.3718,
+        "z": -0.0336
+      },
+      {
+        "id": 14,
+        "x": 0.6915,
+        "y": 0.3441,
+        "z": -0.0735
+      },
+      {
+        "id": 15,
+        "x": 0.6641,
+        "y": 0.4307,
+        "z": -0.0607
+      },
+      {
+        "id": 16,
+        "x": 0.6621,
+        "y": 0.4393,
+        "z": -0.0425
+      },
+      {
+        "id": 17,
+        "x": 0.7397,
+        "y": 0.403,
+        "z": -0.0517
+      },
+      {
+        "id": 18,
+        "x": 0.7262,
+        "y": 0.3954,
+        "z": -0.0703
+      },
+      {
+        "id": 19,
+        "x": 0.7012,
+        "y": 0.453,
+        "z": -0.0586
+      },
+      {
+        "id": 20,
+        "x": 0.6981,
+        "y": 0.4612,
+        "z": -0.0456
+      }
+    ]
+  },
+  "recognition_profile": {
+    "enabled": true,
+    "sign_name": "S",
+    "method": "angles",
+    "slope": 1,
+    "threshold": 60.0,
+    "reference": {
+      "angles": [
+        140.70128972354087,
+        133.4531407127137,
+        75.68134518241878,
+        129.04034727474013,
+        75.64501776850207,
+        100.34210162798107,
+        91.75335321813711,
+        98.41043837510037,
+        104.87247906788136,
+        100.97282028801983
+      ],
+      "reference_method": "mean_joint_angles"
+    },
+    "reference_hand": "left",
+    "capture_count": 5,
+    "source": "Five reference captures from lesson-35-S_experiment.json",
+    "evaluation_scope": "Left-hand S profile from five captures; not yet validated against look-alike wrong poses.",
+    "tip_contact_check": {
+      "enabled": true,
+      "version": 1,
+      "name": "thumb_middle_tip_gap",
+      "landmarks": [
+        4,
+        12
+      ],
+      "upper_limit": 0.39612978168292345,
+      "reference_maxima": 0.2961297816829235,
+      "additive_margin": 0.1,
+      "construction": "Largest thumb-middle tip gap across the five references plus a provisional margin, in palm-length units.",
+      "validation_scope": "Limit built from the five references only; fresh-data evaluation pending."
+    }
+  },
+  "assets": []
+}

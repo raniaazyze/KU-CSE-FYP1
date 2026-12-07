@@ -1,0 +1,196 @@
+{
+  "format": "fyp-static-lesson",
+  "version": 1,
+  "identity": {
+    "language": "ASL",
+    "category": "지문자",
+    "sign_name": "W"
+  },
+  "category_description": "Basic Fingerspelling",
+  "lesson": {
+    "sign_name": "W",
+    "difficulty": "쉬움",
+    "video_url": null,
+    "image_url": null,
+    "description": "Hold your hand up and extend your index, middle and ring fingers upward, spread apart. Hold your little finger down with your thumb.\n\n손을 들어 검지, 중지, 약지를 벌려 위로 펴고, 새끼손가락은 엄지로 눌러 줍니다.",
+    "hint": ""
+  },
+  "gesture": {
+    "sign_name": "W",
+    "category": "지문자",
+    "hand": "right",
+    "landmarks": [
+      {
+        "id": 0,
+        "x": 0.5977,
+        "y": 0.8938,
+        "z": 0
+      },
+      {
+        "id": 1,
+        "x": 0.5439,
+        "y": 0.8601,
+        "z": -0.0322
+      },
+      {
+        "id": 2,
+        "x": 0.5107,
+        "y": 0.7848,
+        "z": -0.0482
+      },
+      {
+        "id": 3,
+        "x": 0.5497,
+        "y": 0.7501,
+        "z": -0.0601
+      },
+      {
+        "id": 4,
+        "x": 0.5978,
+        "y": 0.7362,
+        "z": -0.0746
+      },
+      {
+        "id": 5,
+        "x": 0.5354,
+        "y": 0.6353,
+        "z": -0.0391
+      },
+      {
+        "id": 6,
+        "x": 0.5172,
+        "y": 0.5401,
+        "z": -0.0573
+      },
+      {
+        "id": 7,
+        "x": 0.51,
+        "y": 0.4784,
+        "z": -0.0725
+      },
+      {
+        "id": 8,
+        "x": 0.5011,
+        "y": 0.4198,
+        "z": -0.0876
+      },
+      {
+        "id": 9,
+        "x": 0.586,
+        "y": 0.6255,
+        "z": -0.047
+      },
+      {
+        "id": 10,
+        "x": 0.5973,
+        "y": 0.5101,
+        "z": -0.0638
+      },
+      {
+        "id": 11,
+        "x": 0.6064,
+        "y": 0.4401,
+        "z": -0.0807
+      },
+      {
+        "id": 12,
+        "x": 0.6091,
+        "y": 0.3762,
+        "z": -0.0954
+      },
+      {
+        "id": 13,
+        "x": 0.6269,
+        "y": 0.6485,
+        "z": -0.0587
+      },
+      {
+        "id": 14,
+        "x": 0.6493,
+        "y": 0.5577,
+        "z": -0.0891
+      },
+      {
+        "id": 15,
+        "x": 0.6624,
+        "y": 0.4928,
+        "z": -0.1165
+      },
+      {
+        "id": 16,
+        "x": 0.6713,
+        "y": 0.4327,
+        "z": -0.1371
+      },
+      {
+        "id": 17,
+        "x": 0.6598,
+        "y": 0.6935,
+        "z": -0.0721
+      },
+      {
+        "id": 18,
+        "x": 0.6442,
+        "y": 0.6595,
+        "z": -0.1072
+      },
+      {
+        "id": 19,
+        "x": 0.6232,
+        "y": 0.7059,
+        "z": -0.1188
+      },
+      {
+        "id": 20,
+        "x": 0.6066,
+        "y": 0.7494,
+        "z": -0.1275
+      }
+    ]
+  },
+  "recognition_profile": {
+    "enabled": true,
+    "sign_name": "W",
+    "method": "angles",
+    "slope": 1,
+    "threshold": 70,
+    "reference": {
+      "angles": [
+        118.06334035281186,
+        151.74231543417892,
+        174.33278632020028,
+        178.7635105970036,
+        173.45715859399832,
+        176.93739602210127,
+        172.78088511144682,
+        174.9032450655971,
+        64.62098066967347,
+        170.4861677038159
+      ],
+      "reference_method": "mean_joint_angles"
+    },
+    "reference_hand": "left",
+    "capture_count": 5,
+    "source": "Five reference captures from lesson-31-W_experiment.json",
+    "evaluation_scope": "Left-hand W profile from five captures; not yet validated against look-alike wrong poses.",
+    "shape_checks": {
+      "enabled": true,
+      "version": 3,
+      "lower_limits": {
+        "index_middle_gap": 0.31325590924042845,
+        "middle_ring_gap": 0.2405590954063426
+      },
+      "reference_extrema": {
+        "index_middle_gap_min": 0.4032559092404285,
+        "middle_ring_gap_min": 0.3305590954063426
+      },
+      "additive_margins": {
+        "index_middle_gap_lower": 0.09,
+        "middle_ring_gap_lower": 0.09
+      },
+      "construction": "Smallest index-middle and middle-ring fingertip gap across the five references minus a provisional margin, in wrist-to-middle-MCP (palm) units.",
+      "validation_scope": "Limits built from the five references only; fresh-data evaluation pending."
+    }
+  },
+  "assets": []
+}

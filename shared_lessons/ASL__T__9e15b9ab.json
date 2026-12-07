@@ -1,0 +1,192 @@
+{
+  "format": "fyp-static-lesson",
+  "version": 1,
+  "identity": {
+    "language": "ASL",
+    "category": "지문자",
+    "sign_name": "T"
+  },
+  "category_description": "Basic Fingerspelling",
+  "lesson": {
+    "sign_name": "T",
+    "difficulty": "어려움",
+    "video_url": null,
+    "image_url": null,
+    "description": "Make a fist and tuck your thumb between your index and middle fingers, so the thumb tip shows between them.\n\n주먹을 쥐고, 엄지를 검지와 중지 사이에 끼워 엄지 끝이 두 손가락 사이로 보이도록 합니다.",
+    "hint": ""
+  },
+  "gesture": {
+    "sign_name": "T",
+    "category": "지문자",
+    "hand": "right",
+    "landmarks": [
+      {
+        "id": 0,
+        "x": 0.6184,
+        "y": 0.7278,
+        "z": 0
+      },
+      {
+        "id": 1,
+        "x": 0.5531,
+        "y": 0.6828,
+        "z": -0.0225
+      },
+      {
+        "id": 2,
+        "x": 0.5206,
+        "y": 0.5768,
+        "z": -0.036
+      },
+      {
+        "id": 3,
+        "x": 0.5329,
+        "y": 0.4897,
+        "z": -0.0514
+      },
+      {
+        "id": 4,
+        "x": 0.5536,
+        "y": 0.4181,
+        "z": -0.0629
+      },
+      {
+        "id": 5,
+        "x": 0.5614,
+        "y": 0.4659,
+        "z": -0.0054
+      },
+      {
+        "id": 6,
+        "x": 0.5344,
+        "y": 0.4213,
+        "z": -0.05
+      },
+      {
+        "id": 7,
+        "x": 0.5258,
+        "y": 0.4741,
+        "z": -0.078
+      },
+      {
+        "id": 8,
+        "x": 0.5257,
+        "y": 0.5338,
+        "z": -0.0888
+      },
+      {
+        "id": 9,
+        "x": 0.6089,
+        "y": 0.4608,
+        "z": -0.01
+      },
+      {
+        "id": 10,
+        "x": 0.5842,
+        "y": 0.4583,
+        "z": -0.0562
+      },
+      {
+        "id": 11,
+        "x": 0.5735,
+        "y": 0.5551,
+        "z": -0.0689
+      },
+      {
+        "id": 12,
+        "x": 0.5706,
+        "y": 0.6231,
+        "z": -0.0658
+      },
+      {
+        "id": 13,
+        "x": 0.6536,
+        "y": 0.4779,
+        "z": -0.0218
+      },
+      {
+        "id": 14,
+        "x": 0.6236,
+        "y": 0.4883,
+        "z": -0.0648
+      },
+      {
+        "id": 15,
+        "x": 0.607,
+        "y": 0.5811,
+        "z": -0.0569
+      },
+      {
+        "id": 16,
+        "x": 0.6005,
+        "y": 0.6391,
+        "z": -0.0394
+      },
+      {
+        "id": 17,
+        "x": 0.6954,
+        "y": 0.5087,
+        "z": -0.0361
+      },
+      {
+        "id": 18,
+        "x": 0.6637,
+        "y": 0.5094,
+        "z": -0.0594
+      },
+      {
+        "id": 19,
+        "x": 0.6434,
+        "y": 0.5749,
+        "z": -0.049
+      },
+      {
+        "id": 20,
+        "x": 0.636,
+        "y": 0.6132,
+        "z": -0.0336
+      }
+    ]
+  },
+  "recognition_profile": {
+    "enabled": true,
+    "sign_name": "T",
+    "method": "angles",
+    "slope": 1,
+    "threshold": 60.0,
+    "reference": {
+      "angles": [
+        159.38504549731115,
+        172.94046879990248,
+        94.21134014234033,
+        143.82425013774338,
+        82.30779728192978,
+        162.5661580128906,
+        96.97930518156186,
+        157.36187999479338,
+        96.19373585635473,
+        149.69927180123142
+      ],
+      "reference_method": "mean_joint_angles"
+    },
+    "reference_hand": "left",
+    "capture_count": 5,
+    "source": "Five reference captures from lesson-38-T_experiment.json",
+    "evaluation_scope": "Left-hand T profile from five captures; not yet validated against look-alike wrong poses.",
+    "tip_contact_check": {
+      "enabled": true,
+      "version": 1,
+      "name": "thumb_middle_tip_gap",
+      "landmarks": [
+        4,
+        12
+      ],
+      "lower_limit": 0.44972180545212304,
+      "reference_minima": 0.699721805452123,
+      "additive_margin": 0.25,
+      "construction": "Smallest thumb-middle tip gap across the five references minus a provisional margin, in palm-length units (the tips must stay apart).",
+      "validation_scope": "Limit built from the five references only; fresh-data evaluation pending."
+    }
+  },
+  "assets": []
+}

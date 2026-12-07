@@ -53,19 +53,86 @@ def apply_number_7_checks(points, comparison, settings):
     )
     return result
 
+def finger_cross_ratio(points, tips=(8, 12), bases=(5, 9)):
+    """How far two fingertips have swapped sides relative to their knuckles.
+
+    Offsets are measured across the palm (perpendicular to the wrist-to-middle-knuckle
+    direction). The tip separation is divided by the knuckle separation, so the value is
+    about +1 when the fingers are side by side in knuckle order (uncrossed), near 0 when
+    the tips meet, and negative when they have crossed over. The sign convention cancels
+    out for left and right hands. Hand size cancels too. No camera-view correction.
+    """
+    p = normalize(points)
+    vx, vy = p[9]["x"], p[9]["y"]
+    length_squared = vx * vx + vy * vy
+    if length_squared < 1e-8:
+        raise LandmarkError("Palm direction is unclear. Face your palm toward the camera.")
+
+    def lateral(index):
+        return (p[index]["x"] * -vy + p[index]["y"] * vx) / length_squared
+
+    base_separation = lateral(bases[0]) - lateral(bases[1])
+    if abs(base_separation) < 0.05:
+        raise LandmarkError("Finger bases are too close to measure. Face your palm toward the camera.")
+    return (lateral(tips[0]) - lateral(tips[1])) / base_separation
+
+
+def apply_finger_cross_check(points, comparison, settings):
+    """Require the crossing ratio to stay within limits: at most maximum_ratio (crossed, for R)
+    and/or at least minimum_ratio (uncrossed, for U and V)."""
+    maximum = settings.get("maximum_ratio")
+    minimum = settings.get("minimum_ratio")
+    tips = settings.get("tip_landmarks", [8, 12])
+    bases = settings.get("base_landmarks", [5, 9])
+    for pair in (tips, bases):
+        if (not isinstance(pair, list) or len(pair) != 2 or pair[0] == pair[1]
+                or any(isinstance(i, bool) or not isinstance(i, int) or not 0 <= i <= 20
+                       for i in pair)):
+            raise LandmarkError("Invalid finger cross settings.")
+    limits = [v for v in (maximum, minimum) if v is not None]
+    if (not limits or any(isinstance(v, bool) or not isinstance(v, (int, float))
+                          or not math.isfinite(v) for v in limits)
+            or (maximum is not None and minimum is not None and minimum > maximum)):
+        raise LandmarkError("Invalid finger cross settings.")
+
+    ratio = finger_cross_ratio(points, tips, bases)
+    crossed = ((maximum is None or ratio <= maximum)
+               and (minimum is None or ratio >= minimum))
+    result = dict(comparison)
+    result.update(
+        angle_score=comparison["score"],
+        cross_ratio=ratio,
+        cross_check_passed=crossed,
+    )
+    if maximum is not None:
+        result["cross_maximum_ratio"] = maximum
+    if minimum is not None:
+        result["cross_minimum_ratio"] = minimum
+    if not crossed:
+        result["score"] = min(result["score"], max(0, math.ceil(result["threshold"]) - 1))
+    result["passed"] = comparison["passed"] and crossed
+    return result
+
+
 def apply_tip_contact_check(points, comparison, settings):
     """Check fingertip proximity using the profile's coordinate axes."""
     tips = settings.get("landmarks")
     limit = settings.get("upper_limit")
+    lower = settings.get("lower_limit")
     axes = settings.get("coordinate_axes", ["x", "y", "z"])
+
+    def valid_limit(value):
+        return (not isinstance(value, bool) and isinstance(value, (int, float))
+                and math.isfinite(value) and value > 0)
 
     if (not isinstance(tips, list) or len(tips) != 2
             or tips[0] == tips[1]
             or any(isinstance(t, bool) or not isinstance(t, int)
                    or not 0 <= t <= 20 for t in tips)
-            or isinstance(limit, bool)
-            or not isinstance(limit, (int, float))
-            or not math.isfinite(limit) or limit <= 0
+            or (limit is None and lower is None)
+            or (limit is not None and not valid_limit(limit))
+            or (lower is not None and not valid_limit(lower))
+            or (limit is not None and lower is not None and lower > limit)
             or axes not in (["x", "y"], ["x", "y", "z"])):
         raise LandmarkError("Invalid tip contact settings.")
 
@@ -86,10 +153,17 @@ def apply_tip_contact_check(points, comparison, settings):
     gap = distance(tips[0], tips[1]) / palm
     name = settings.get("name") or "tip_gap"
     threshold = comparison["threshold"]
-    contact_passed = gap <= limit
+    contact_passed = ((limit is None or gap <= limit)
+                      and (lower is None or gap >= lower))
 
+    # At a limit the supplementary score equals the threshold; beyond it, lower.
+    ratios = []
+    if limit is not None:
+        ratios.append(gap / limit)
+    if lower is not None:
+        ratios.append(lower / max(gap, 1e-12))
     shape_score = math.floor(max(
-        0, 100 - (100 - threshold) * gap / limit
+        0, 100 - (100 - threshold) * max(ratios)
     ))
 
     result = dict(comparison)
@@ -97,10 +171,13 @@ def apply_tip_contact_check(points, comparison, settings):
         angle_score=comparison["score"],
         shape_score=shape_score,
         shape_features={name: gap},
-        shape_upper_limits={name: limit},
         shape_checks={name: contact_passed},
         score=min(comparison["score"], shape_score),
     )
+    if limit is not None:
+        result["shape_upper_limits"] = {name: limit}
+    if lower is not None:
+        result["shape_lower_limits"] = {name: lower}
 
     if "coordinate_axes" in settings:
         result["contact_coordinate_axes"] = axes
@@ -704,6 +781,9 @@ def compare_lesson(user_landmarks, reference_data, lesson_id, sign_name, request
             )
         if profile.get('shape_checks', {}).get('enabled') is True:
             result = apply_shape_checks(user_landmarks, result, profile['shape_checks'])
+        cross_check = profile.get("finger_cross_check", {})
+        if cross_check.get("enabled") is True:
+            result = apply_finger_cross_check(user_landmarks, result, cross_check)
         e_check = profile.get("e_thumb_position_check", {})
         if e_check.get("enabled") is True:
             if sign_name != "E":

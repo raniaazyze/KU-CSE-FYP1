@@ -1,0 +1,195 @@
+{
+  "format": "fyp-static-lesson",
+  "version": 1,
+  "identity": {
+    "language": "ASL",
+    "category": "지문자",
+    "sign_name": "R"
+  },
+  "category_description": "Basic Fingerspelling",
+  "lesson": {
+    "sign_name": "R",
+    "difficulty": "보통",
+    "video_url": null,
+    "image_url": null,
+    "description": "Hold your hand up, extend your index and middle fingers upward and cross the middle finger over the index finger. Curl your ring and little fingers and hold them with your thumb.\n\n손을 들어 검지와 중지를 위로 펴고, 중지를 검지 위로 교차시킵니다. 약지와 새끼손가락은 접어 엄지로 눌러 줍니다.",
+    "hint": ""
+  },
+  "gesture": {
+    "sign_name": "R",
+    "category": "지문자",
+    "hand": "right",
+    "landmarks": [
+      {
+        "id": 0,
+        "x": 0.5168,
+        "y": 0.726,
+        "z": 0
+      },
+      {
+        "id": 1,
+        "x": 0.4727,
+        "y": 0.7164,
+        "z": -0.0298
+      },
+      {
+        "id": 2,
+        "x": 0.4342,
+        "y": 0.6702,
+        "z": -0.0565
+      },
+      {
+        "id": 3,
+        "x": 0.4575,
+        "y": 0.6355,
+        "z": -0.0841
+      },
+      {
+        "id": 4,
+        "x": 0.5074,
+        "y": 0.6134,
+        "z": -0.1123
+      },
+      {
+        "id": 5,
+        "x": 0.4546,
+        "y": 0.5232,
+        "z": -0.0487
+      },
+      {
+        "id": 6,
+        "x": 0.4567,
+        "y": 0.4377,
+        "z": -0.0849
+      },
+      {
+        "id": 7,
+        "x": 0.4616,
+        "y": 0.3794,
+        "z": -0.1112
+      },
+      {
+        "id": 8,
+        "x": 0.4679,
+        "y": 0.328,
+        "z": -0.1287
+      },
+      {
+        "id": 9,
+        "x": 0.494,
+        "y": 0.5172,
+        "z": -0.0597
+      },
+      {
+        "id": 10,
+        "x": 0.4823,
+        "y": 0.4058,
+        "z": -0.0956
+      },
+      {
+        "id": 11,
+        "x": 0.4699,
+        "y": 0.3394,
+        "z": -0.1181
+      },
+      {
+        "id": 12,
+        "x": 0.4599,
+        "y": 0.2772,
+        "z": -0.1298
+      },
+      {
+        "id": 13,
+        "x": 0.5348,
+        "y": 0.5377,
+        "z": -0.0731
+      },
+      {
+        "id": 14,
+        "x": 0.5172,
+        "y": 0.5021,
+        "z": -0.1151
+      },
+      {
+        "id": 15,
+        "x": 0.4948,
+        "y": 0.5735,
+        "z": -0.1198
+      },
+      {
+        "id": 16,
+        "x": 0.4827,
+        "y": 0.6226,
+        "z": -0.112
+      },
+      {
+        "id": 17,
+        "x": 0.5695,
+        "y": 0.5791,
+        "z": -0.0889
+      },
+      {
+        "id": 18,
+        "x": 0.5463,
+        "y": 0.5621,
+        "z": -0.1184
+      },
+      {
+        "id": 19,
+        "x": 0.5245,
+        "y": 0.6079,
+        "z": -0.114
+      },
+      {
+        "id": 20,
+        "x": 0.5155,
+        "y": 0.6405,
+        "z": -0.1042
+      }
+    ]
+  },
+  "recognition_profile": {
+    "enabled": true,
+    "sign_name": "R",
+    "method": "angles",
+    "slope": 1,
+    "threshold": 70,
+    "reference": {
+      "angles": [
+        135.23607407673975,
+        150.6314231226452,
+        176.05381342165933,
+        173.44096337954667,
+        176.1198423031223,
+        171.67015592349657,
+        48.03285216066649,
+        167.00526676810847,
+        75.47744227026124,
+        167.090020966183
+      ],
+      "reference_method": "mean_joint_angles"
+    },
+    "reference_hand": "left",
+    "capture_count": 5,
+    "source": "Five reference captures from lesson-37-R_experiment.json",
+    "evaluation_scope": "Left-hand R profile from five captures; not yet validated against look-alike wrong poses.",
+    "finger_cross_check": {
+      "enabled": true,
+      "version": 1,
+      "tip_landmarks": [
+        8,
+        12
+      ],
+      "base_landmarks": [
+        5,
+        9
+      ],
+      "maximum_ratio": 0.5562918572636034,
+      "reference_maxima": 0.3762918572636034,
+      "additive_margin": 0.18,
+      "construction": "Index/middle fingertip separation divided by knuckle separation, measured across the palm: largest value across the five references plus a provisional margin. About +1 uncrossed, about 0 when the tips meet, negative when crossed.",
+      "validation_scope": "Limit built from the five references only; checked on development tests, fresh-data evaluation pending."
+    }
+  },
+  "assets": []
+}

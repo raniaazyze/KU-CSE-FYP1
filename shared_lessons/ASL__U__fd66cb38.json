@@ -1,0 +1,210 @@
+{
+  "format": "fyp-static-lesson",
+  "version": 1,
+  "identity": {
+    "language": "ASL",
+    "category": "지문자",
+    "sign_name": "U"
+  },
+  "category_description": "Basic Fingerspelling",
+  "lesson": {
+    "sign_name": "U",
+    "difficulty": "쉬움",
+    "video_url": null,
+    "image_url": null,
+    "description": "Hold your hand up and extend your index and middle fingers straight up, pressed together. Curl your ring and little fingers and hold them down with your thumb.\n\n손을 들어 검지와 중지를 붙인 채 위로 곧게 펴고, 약지와 새끼손가락은 접어 엄지로 눌러 줍니다.",
+    "hint": ""
+  },
+  "gesture": {
+    "sign_name": "U",
+    "category": "지문자",
+    "hand": "right",
+    "landmarks": [
+      {
+        "id": 0,
+        "x": 0.5376,
+        "y": 0.7273,
+        "z": 0
+      },
+      {
+        "id": 1,
+        "x": 0.4715,
+        "y": 0.699,
+        "z": -0.0318
+      },
+      {
+        "id": 2,
+        "x": 0.4231,
+        "y": 0.6219,
+        "z": -0.0558
+      },
+      {
+        "id": 3,
+        "x": 0.4586,
+        "y": 0.5779,
+        "z": -0.0813
+      },
+      {
+        "id": 4,
+        "x": 0.5226,
+        "y": 0.5813,
+        "z": -0.1077
+      },
+      {
+        "id": 5,
+        "x": 0.4615,
+        "y": 0.4539,
+        "z": -0.0486
+      },
+      {
+        "id": 6,
+        "x": 0.4646,
+        "y": 0.3496,
+        "z": -0.0828
+      },
+      {
+        "id": 7,
+        "x": 0.4681,
+        "y": 0.282,
+        "z": -0.1086
+      },
+      {
+        "id": 8,
+        "x": 0.4748,
+        "y": 0.222,
+        "z": -0.1281
+      },
+      {
+        "id": 9,
+        "x": 0.5095,
+        "y": 0.453,
+        "z": -0.0604
+      },
+      {
+        "id": 10,
+        "x": 0.5081,
+        "y": 0.3312,
+        "z": -0.0957
+      },
+      {
+        "id": 11,
+        "x": 0.5034,
+        "y": 0.2578,
+        "z": -0.1193
+      },
+      {
+        "id": 12,
+        "x": 0.5052,
+        "y": 0.1872,
+        "z": -0.1348
+      },
+      {
+        "id": 13,
+        "x": 0.5558,
+        "y": 0.4858,
+        "z": -0.0749
+      },
+      {
+        "id": 14,
+        "x": 0.5613,
+        "y": 0.4407,
+        "z": -0.1167
+      },
+      {
+        "id": 15,
+        "x": 0.5311,
+        "y": 0.5172,
+        "z": -0.1247
+      },
+      {
+        "id": 16,
+        "x": 0.5151,
+        "y": 0.572,
+        "z": -0.1212
+      },
+      {
+        "id": 17,
+        "x": 0.5928,
+        "y": 0.5415,
+        "z": -0.0926
+      },
+      {
+        "id": 18,
+        "x": 0.5841,
+        "y": 0.5167,
+        "z": -0.1239
+      },
+      {
+        "id": 19,
+        "x": 0.5562,
+        "y": 0.5619,
+        "z": -0.1249
+      },
+      {
+        "id": 20,
+        "x": 0.5421,
+        "y": 0.5966,
+        "z": -0.1208
+      }
+    ]
+  },
+  "recognition_profile": {
+    "enabled": true,
+    "sign_name": "U",
+    "method": "angles",
+    "slope": 1,
+    "threshold": 70,
+    "reference": {
+      "angles": [
+        137.30304963632597,
+        136.81226539814318,
+        178.43741741673483,
+        174.19049077376818,
+        176.65707472710247,
+        173.88898590517363,
+        65.12357730115946,
+        165.3852142181161,
+        95.82341900675358,
+        166.02988457848093
+      ],
+      "reference_method": "mean_joint_angles"
+    },
+    "reference_hand": "left",
+    "capture_count": 5,
+    "source": "Five reference captures from lesson-33-U_experiment.json",
+    "evaluation_scope": "Left-hand U profile from five captures; not yet validated against look-alike wrong poses.",
+    "finger_cross_check": {
+      "enabled": true,
+      "version": 1,
+      "tip_landmarks": [
+        8,
+        12
+      ],
+      "base_landmarks": [
+        5,
+        9
+      ],
+      "additive_margin": 0.15,
+      "validation_scope": "Limit built from the five references only; checked on development tests, fresh-data evaluation pending.",
+      "minimum_ratio": 0.5671162106729638,
+      "reference_minima": 0.7171162106729638,
+      "construction": "Index/middle fingertip separation divided by knuckle separation, measured across the palm. About +1 uncrossed, about 0 when the tips meet, negative when crossed. Smallest value across the five references minus a provisional margin."
+    },
+    "shape_checks": {
+      "enabled": true,
+      "version": 3,
+      "validation_scope": "Limits built from the five references only; fresh-data evaluation pending.",
+      "upper_limits": {
+        "index_middle_gap": 0.3537222679995956
+      },
+      "reference_maxima": {
+        "index_middle_gap_max": 0.2537222679995956
+      },
+      "additive_margins_upper": {
+        "index_middle_gap_upper": 0.1
+      },
+      "construction_upper": "Largest index-middle fingertip gap across the five references plus a provisional margin, in palm units (keeps the two fingers together)."
+    }
+  },
+  "assets": []
+}

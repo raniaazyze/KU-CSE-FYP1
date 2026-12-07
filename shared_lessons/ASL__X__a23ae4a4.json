@@ -1,0 +1,192 @@
+{
+  "format": "fyp-static-lesson",
+  "version": 1,
+  "identity": {
+    "language": "ASL",
+    "category": "지문자",
+    "sign_name": "X"
+  },
+  "category_description": "Basic Fingerspelling",
+  "lesson": {
+    "sign_name": "X",
+    "difficulty": "보통",
+    "video_url": null,
+    "image_url": null,
+    "description": "Make a fist and raise your index finger, bending it into a hook at the middle joint. Keep your thumb across your other fingers.\n\n주먹을 쥔 상태에서 검지만 세워 가운데 관절을 갈고리처럼 구부립니다. 엄지는 나머지 손가락 위에 놓습니다.",
+    "hint": ""
+  },
+  "gesture": {
+    "sign_name": "X",
+    "category": "지문자",
+    "hand": "right",
+    "landmarks": [
+      {
+        "id": 0,
+        "x": 0.5507,
+        "y": 0.6159,
+        "z": 0
+      },
+      {
+        "id": 1,
+        "x": 0.5079,
+        "y": 0.5865,
+        "z": -0.0069
+      },
+      {
+        "id": 2,
+        "x": 0.4805,
+        "y": 0.5325,
+        "z": -0.0232
+      },
+      {
+        "id": 3,
+        "x": 0.4684,
+        "y": 0.4837,
+        "z": -0.043
+      },
+      {
+        "id": 4,
+        "x": 0.4784,
+        "y": 0.4535,
+        "z": -0.0601
+      },
+      {
+        "id": 5,
+        "x": 0.5691,
+        "y": 0.4237,
+        "z": -0.0114
+      },
+      {
+        "id": 6,
+        "x": 0.5615,
+        "y": 0.3575,
+        "z": -0.0397
+      },
+      {
+        "id": 7,
+        "x": 0.5299,
+        "y": 0.3346,
+        "z": -0.0523
+      },
+      {
+        "id": 8,
+        "x": 0.5018,
+        "y": 0.3376,
+        "z": -0.0586
+      },
+      {
+        "id": 9,
+        "x": 0.5953,
+        "y": 0.4311,
+        "z": -0.0229
+      },
+      {
+        "id": 10,
+        "x": 0.5198,
+        "y": 0.419,
+        "z": -0.0511
+      },
+      {
+        "id": 11,
+        "x": 0.5136,
+        "y": 0.4839,
+        "z": -0.0462
+      },
+      {
+        "id": 12,
+        "x": 0.5336,
+        "y": 0.4988,
+        "z": -0.0373
+      },
+      {
+        "id": 13,
+        "x": 0.6095,
+        "y": 0.4529,
+        "z": -0.0383
+      },
+      {
+        "id": 14,
+        "x": 0.5274,
+        "y": 0.4603,
+        "z": -0.0636
+      },
+      {
+        "id": 15,
+        "x": 0.5266,
+        "y": 0.5199,
+        "z": -0.0433
+      },
+      {
+        "id": 16,
+        "x": 0.5452,
+        "y": 0.5306,
+        "z": -0.0257
+      },
+      {
+        "id": 17,
+        "x": 0.6121,
+        "y": 0.4862,
+        "z": -0.0559
+      },
+      {
+        "id": 18,
+        "x": 0.5427,
+        "y": 0.4973,
+        "z": -0.0767
+      },
+      {
+        "id": 19,
+        "x": 0.5419,
+        "y": 0.5381,
+        "z": -0.0674
+      },
+      {
+        "id": 20,
+        "x": 0.5608,
+        "y": 0.548,
+        "z": -0.0557
+      }
+    ]
+  },
+  "recognition_profile": {
+    "enabled": true,
+    "sign_name": "X",
+    "method": "angles",
+    "slope": 1,
+    "threshold": 70,
+    "reference": {
+      "angles": [
+        166.61009369825123,
+        160.94909505831387,
+        132.46714175152624,
+        145.73127547120703,
+        98.81739659196452,
+        130.04600813080359,
+        96.35917533858057,
+        114.28906525926092,
+        97.91803751589141,
+        105.94774224879897
+      ],
+      "reference_method": "mean_joint_angles"
+    },
+    "reference_hand": "left",
+    "capture_count": 5,
+    "source": "Five reference captures from lesson-34-X_experiment.json",
+    "evaluation_scope": "Left-hand X profile from five captures; not yet validated against look-alike wrong poses.",
+    "tip_contact_check": {
+      "enabled": true,
+      "version": 1,
+      "name": "wrist_index_tip_tip_gap",
+      "landmarks": [
+        0,
+        8
+      ],
+      "lower_limit": 0.9610803106857541,
+      "reference_minima": 1.121080310685754,
+      "additive_margin": 0.16,
+      "construction": "Smallest wrist-index-tip tip gap across the five references minus a provisional margin, in palm-length units (the tips must stay apart).",
+      "validation_scope": "Limit built from the five references only; fresh-data evaluation pending."
+    }
+  },
+  "assets": []
+}

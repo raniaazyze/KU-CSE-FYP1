@@ -30,6 +30,44 @@ def comparison(score=100, threshold=70):
 SETTINGS = {'enabled': True, 'name': 'thumb_index_tip_gap', 'landmarks': [4, 8], 'upper_limit': 0.3}
 
 
+LOWER = {'enabled': True, 'name': 'thumb_index_tip_gap', 'landmarks': [4, 8], 'lower_limit': 0.3}
+
+
+class TipApartCheck(unittest.TestCase):
+    """Lower limit: the two tips must stay apart (for signs such as T)."""
+
+    def test_gap_above_the_lower_limit_passes(self):
+        r = sr.apply_tip_contact_check(hand(0.6), comparison(), LOWER)
+        self.assertTrue(r['passed'])
+        self.assertNotIn('shape_upper_limits', r)
+        self.assertEqual(r['shape_lower_limits'], {'thumb_index_tip_gap': 0.3})
+
+    def test_gap_at_the_lower_limit_scores_exactly_the_threshold(self):
+        r = sr.apply_tip_contact_check(hand(0.3), comparison(), LOWER)
+        self.assertEqual(r['shape_score'], 70)
+        self.assertTrue(r['passed'])
+
+    def test_gap_below_the_lower_limit_fails(self):
+        r = sr.apply_tip_contact_check(hand(0.1), comparison(), LOWER)
+        self.assertFalse(r['shape_checks']['thumb_index_tip_gap'])
+        self.assertLess(r['shape_score'], 70)
+        self.assertFalse(r['passed'])
+
+    def test_lower_and_upper_together_form_a_band(self):
+        band = dict(LOWER, upper_limit=0.8)
+        self.assertTrue(sr.apply_tip_contact_check(hand(0.5), comparison(), band)['passed'])
+        self.assertFalse(sr.apply_tip_contact_check(hand(0.9), comparison(), band)['passed'])
+        self.assertFalse(sr.apply_tip_contact_check(hand(0.1), comparison(), band)['passed'])
+
+    def test_invalid_limits_are_rejected(self):
+        for bad in ({'lower_limit': 0}, {'lower_limit': True}, {'lower_limit': 0.5, 'upper_limit': 0.2},
+                    {'lower_limit': None}):
+            settings = {'enabled': True, 'landmarks': [4, 8]}
+            settings.update(bad)
+            with self.assertRaises(gu.LandmarkError):
+                sr.apply_tip_contact_check(hand(0.5), comparison(), settings)
+
+
 class TipContactCheck(unittest.TestCase):
     def test_touching_tips_pass_with_full_shape_score(self):
         r = sr.apply_tip_contact_check(hand(0.0), comparison(), SETTINGS)
