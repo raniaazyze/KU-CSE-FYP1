@@ -1330,6 +1330,275 @@
     #screen-admin-add-sign .back-btn, #screen-admin-edit-sign .back-btn { display: flex; width: 100%; justify-content: flex-start; max-width: 760px; margin-left: auto; margin-right: auto; }
     .field-label { font-size: 12px; font-weight: 700; letter-spacing: 0.02em; text-transform: none; color: var(--text-mid); }
 
+
+    /* ═══════════ EXACT REDESIGN (matches the design boards) ═══════════ */
+    :root {
+      --tile-teal-bg: #E3F7F3; --tile-teal-fg: #0F766E;
+      --tile-blue-bg: #EAF1FF; --tile-blue-fg: #2F5FD0;
+      --tile-amber-bg: #FFF4D6; --tile-amber-fg: #7A4B00;
+      --tile-red-bg: #FDE8EA; --tile-red-fg: #C93C42;
+      --tile-green-bg: #DDF5E6; --tile-green-fg: #0B6B3A;
+      --bar-track: #DCE5EE; --bar-ok: #22C55E; --bar-bad: #E5484D;
+      --panel-dark: #17232F; --cta: #FFC93C; --pill-border: #D5DEE8;
+      --card-shadow: 0 1px 2px rgba(18,38,63,0.06), 0 8px 24px rgba(18,38,63,0.06);
+    }
+    body.dark-mode {
+      --tile-teal-bg: rgba(45,212,191,0.14); --tile-teal-fg: #2DD4BF;
+      --tile-blue-bg: rgba(96,142,255,0.16); --tile-blue-fg: #8DB0FF;
+      --tile-amber-bg: rgba(251,191,36,0.14); --tile-amber-fg: #FBBF24;
+      --tile-red-bg: rgba(248,113,113,0.15); --tile-red-fg: #F87171;
+      --tile-green-bg: rgba(52,211,153,0.14); --tile-green-fg: #34D399;
+      --bar-track: rgba(255,255,255,0.10); --bar-ok: #34D399; --bar-bad: #F87171;
+      --panel-dark: #0A1220; --pill-border: rgba(255,255,255,0.18);
+      --card-shadow: 0 1px 2px rgba(0,0,0,0.35), 0 10px 26px -12px rgba(0,0,0,0.6);
+    }
+    .ico { width: 1em; height: 1em; flex-shrink: 0; vertical-align: -0.15em; }
+    .screen .content { max-width: 1360px; padding: 28px 32px 56px; }
+
+    /* ── header ── */
+    .topnav { padding: 12px 32px; gap: 12px; flex-wrap: wrap; background: var(--navy-mid); box-shadow: 0 1px 0 var(--border-faint); }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: var(--sans); font-weight: 900; font-size: 18px; color: var(--text-bright); letter-spacing: 0; }
+    .logo::before { content: ''; width: 40px; height: 40px; border-radius: 14px; flex-shrink: 0;
+      background: var(--teal-solid, #0F766E) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V3.5a1.5 1.5 0 0 1 3 0V11M14 11V5a1.5 1.5 0 0 1 3 0v8M17 12.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L4 15a1.5 1.5 0 0 1 2.4-1.8L8 15'/%3E%3C/svg%3E") center / 22px no-repeat; }
+    .logo span { background: #12263F; color: #fff !important; border-radius: 999px; font-size: 11px !important; font-weight: 900; letter-spacing: 0.08em; padding: 4px 10px; margin-left: 4px !important; }
+    body.dark-mode .logo span { background: var(--tile-teal-bg); color: var(--tile-teal-fg) !important; }
+    .nav-links { gap: 4px; flex-wrap: wrap; }
+    .nav-btn { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 22px; font-size: 14px; font-weight: 700; color: var(--text-mid); }
+    .nav-btn .ico { font-size: 18px; }
+    .nav-btn.active { background: var(--tile-teal-bg); color: var(--tile-teal-fg); font-weight: 900; }
+    .nav-btn:hover { background: var(--tile-teal-bg); color: var(--tile-teal-fg); }
+    .topnav-right { display: flex; align-items: center; gap: 12px; }
+    .lang-pill { display: flex; border: 1px solid var(--pill-border); border-radius: 22px; overflow: hidden; font-size: 13px; font-weight: 700; }
+    .lang-pill button { border: none; background: transparent; color: var(--text-mid); padding: 9px 13px; font: inherit; cursor: pointer; }
+    .lang-pill button.on { background: #0F766E; color: #fff; }
+    body.dark-mode .lang-pill button.on { background: var(--teal); color: #0B1626; }
+    .avatar-btn, .avatar-btn[style] { width: 40px; height: 40px; border-radius: 50%; background: var(--tile-teal-bg) !important; border: none !important; color: var(--tile-teal-fg) !important; font-weight: 900; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+    .theme-toggle { width: 40px; height: 40px; }
+
+    /* ── page headings ── */
+    .page-head { margin-bottom: 24px; }
+    .page-head h1, h1.page-title { font-size: 34px; font-weight: 900; color: var(--text-bright); margin: 0; letter-spacing: -0.01em; line-height: 1.2; }
+    .page-sub { color: var(--text-mid); font-size: 16px; margin-top: 4px; }
+    .panel { background: var(--navy-mid); border-radius: 24px; padding: 24px; box-shadow: var(--card-shadow); }
+    .panel-title { font-size: 20px; font-weight: 900; color: var(--text-bright); margin: 0 0 16px; }
+    .link-btn { display: inline-flex; align-items: center; gap: 8px; background: none; border: none; color: var(--teal); font: inherit; font-weight: 900; font-size: 15px; cursor: pointer; padding: 8px 0; }
+    .link-btn.quiet { color: var(--text-mid); font-weight: 700; font-size: 14px; }
+    .cta-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 26px; border: none; background: #0F766E; color: #fff; font: inherit; font-weight: 900; font-size: 16px; cursor: pointer; box-shadow: 0 10px 22px -10px rgba(15,118,110,0.7); }
+    body.dark-mode .cta-btn { background: var(--teal); color: #0B1626; }
+    .cta-btn.yellow { background: var(--cta); color: #12263F; box-shadow: none; }
+    .tile { display: flex; align-items: center; justify-content: center; font-weight: 900; border-radius: 16px; flex-shrink: 0; }
+    .tile-teal { background: var(--tile-teal-bg); color: var(--tile-teal-fg); }
+    .tile-blue { background: var(--tile-blue-bg); color: var(--tile-blue-fg); }
+    .tile-amber { background: var(--tile-amber-bg); color: var(--tile-amber-fg); }
+    .tile-red { background: var(--tile-red-bg); color: var(--tile-red-fg); }
+    .tile-green { background: var(--tile-green-bg); color: var(--tile-green-fg); }
+    .tag { display: inline-block; font-size: 12px; font-weight: 700; background: var(--tile-amber-bg); color: var(--tile-amber-fg); border-radius: 12px; padding: 4px 11px; }
+
+    /* ── stat cards ── */
+    .stat-row { gap: 20px; margin-bottom: 24px; }
+    .stat-card { display: flex; align-items: center; gap: 16px; text-align: left; padding: 22px; border-radius: 24px; border: none; box-shadow: var(--card-shadow); }
+    .stat-card .stat-icon { margin: 0; width: 56px; height: 56px; border-radius: 18px; font-size: 26px; }
+    .stat-val { font-size: 34px; line-height: 1.05; font-weight: 900; color: var(--text-bright); }
+    .stat-lbl { font-size: 14px; color: var(--text-mid); margin-top: 2px; }
+    .stat-card .stat-more { margin-left: auto; color: var(--teal); font-weight: 900; font-size: 14px; display: flex; align-items: center; gap: 4px; }
+
+    /* ── dashboard ── */
+    .continue-card { display: flex; align-items: center; gap: 20px; background: #0F766E; color: #fff; border-radius: 24px; padding: 22px 26px; margin-bottom: 24px; box-shadow: var(--card-shadow); }
+    body.dark-mode .continue-card { background: #0E5F59; }
+    .continue-card .tile { width: 84px; height: 84px; border-radius: 22px; background: #fff; color: #0F766E; font-size: 44px; }
+    .continue-card .c-info { flex: 1; min-width: 0; }
+    .continue-card .c-eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; opacity: 0.85; }
+    .continue-card .c-title { font-size: 26px; font-weight: 900; margin: 2px 0; }
+    .continue-card .c-sub { font-size: 14px; opacity: 0.9; }
+    .cat-row { padding: 12px 0; cursor: pointer; }
+    .cat-row-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .cat-row-name { font-size: 16px; font-weight: 900; color: var(--text-bright); }
+    .cat-row-name small { font-size: 13px; font-weight: 400; color: var(--text-mid); margin-left: 6px; }
+    .cat-row-pct { font-size: 15px; font-weight: 900; color: var(--teal); }
+    .cat-row-pct.none { color: var(--text-mid); font-weight: 700; }
+    .bar-bg { background: var(--bar-track); height: 12px; border-radius: 99px; margin-top: 0; }
+    .bar-fill { height: 12px; border-radius: 99px; background: var(--teal); }
+    .bar-fill.blue { background: var(--tile-blue-fg); }
+    .bar-fill.ok { background: var(--bar-ok); }
+    .bar-fill.bad { background: var(--bar-bad); }
+    #dashboard-category-list, #progress-list { display: block !important; }
+
+    /* ── lessons: category cards ── */
+    .cat-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .cat-card { display: flex; flex-direction: column; gap: 18px; border: none; border-radius: 24px; padding: 22px; box-shadow: var(--card-shadow); }
+    .cat-card:hover { transform: translateY(-3px); }
+    .cat-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .cat-top .tile { width: 68px; height: 68px; border-radius: 22px; font-size: 30px; }
+    .cat-card .cat-name { font-size: 22px; font-weight: 900; margin: 0; }
+    .cat-card .cat-sub { font-size: 14px; color: var(--text-mid); margin: 2px 0 0; }
+    .cat-cta { margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 25px; font-weight: 900; font-size: 15px; background: #0F766E; color: #fff; border: 2px solid #0F766E; }
+    body.dark-mode .cat-cta { background: var(--teal); color: #0B1626; border-color: var(--teal); }
+    .cat-cta.outline { background: transparent; color: var(--teal); border-color: var(--teal); }
+    body.dark-mode .cat-cta.outline { background: transparent; color: var(--teal); }
+    .ring text { fill: var(--text-bright); }
+
+    /* ── signs ── */
+    .signs-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+    .signs-head h1 { font-size: 34px; font-weight: 900; margin: 0; color: var(--text-bright); }
+    .signs-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .seg { display: flex; background: var(--navy-light); border-radius: 22px; padding: 3px; }
+    .seg button { border: none; background: transparent; color: var(--text-mid); font: inherit; font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 19px; cursor: pointer; }
+    .seg button.on { background: var(--navy-mid); color: var(--teal); box-shadow: var(--shadow); }
+    .search-box { display: flex; align-items: center; gap: 8px; background: var(--navy-mid); border: 1.5px solid var(--pill-border); border-radius: 24px; padding: 0 16px; min-height: 46px; color: var(--text-mid); }
+    .search-box input { border: none; outline: none; background: transparent; font: inherit; font-size: 14px; color: var(--text-bright); width: 150px; }
+    #signs-progress { margin-bottom: 22px; }
+    .sign-list { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .sign-item { gap: 16px; border: none; border-radius: 22px; padding: 16px 18px; box-shadow: var(--card-shadow); }
+    .sign-thumb { width: 56px; height: 56px; border-radius: 18px; background: var(--tile-teal-bg); color: var(--tile-teal-fg); font-size: 26px; font-weight: 900; }
+    .sign-name { font-size: 18px; font-weight: 900; }
+    .sign-diff { font-size: 13px; color: var(--text-mid); }
+    .sign-status-badge { font-family: var(--sans); font-weight: 700; border-radius: 14px; padding: 5px 12px; font-size: 12px; }
+    .sign-status-badge.done { background: var(--tile-green-bg); color: var(--tile-green-fg); border: none; }
+    .sign-status-badge.todo { background: var(--navy-light); color: var(--text-mid); border: none; }
+    .status-dot { display: none; }
+    .kind-chip { display: inline-block; margin-top: 4px; font-size: 11px; font-weight: 700; background: var(--tile-amber-bg); color: var(--tile-amber-fg); border-radius: 10px; padding: 2px 9px; }
+
+    /* ── learn ── */
+    .page-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+    .page-top .back-btn { margin: 0; }
+    .page-top .sign-nav { margin: 0; gap: 10px; }
+    .learn-head { display: flex; align-items: center; gap: 20px; margin-bottom: 22px; flex-wrap: wrap; }
+    .learn-head .tile { width: 84px; height: 84px; border-radius: 26px; font-size: 44px; }
+    .learn-head .learn-title { font-size: 40px; font-weight: 900; line-height: 1.05; }
+    .learn-head .learn-meta { margin: 4px 0 0; font-size: 15px; color: var(--text-mid); }
+    .learn-grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 24px; }
+    .demo-frame { background: var(--panel-dark); border: none; border-radius: 28px; aspect-ratio: 16 / 10; box-shadow: var(--card-shadow); color: #fff; }
+    .demo-frame .mode-badge { background: #fff; color: #0F766E; border: none; font-family: var(--sans); font-weight: 700; font-size: 12px; padding: 6px 12px; border-radius: 14px; top: 16px; left: 16px; }
+    .demo-play { width: 84px; height: 84px; border-radius: 50%; background: #fff; color: #0F766E; display: flex; align-items: center; justify-content: center; font-size: 36px; }
+    .demo-emoji { display: none; }
+    .demo-label { color: #fff; font-family: var(--sans); font-size: 14px; letter-spacing: 0; margin-top: 18px; }
+    .howto h3, .tip-card h3 { margin: 0 0 14px; font-size: 17px; font-weight: 900; color: var(--text-bright); }
+    .step { display: flex; gap: 14px; margin-bottom: 16px; }
+    .step:last-child { margin-bottom: 0; }
+    .step-n { width: 30px; height: 30px; border-radius: 50%; background: #0F766E; color: #fff; font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    body.dark-mode .step-n { background: var(--teal); color: #0B1626; }
+    .step-t { font-size: 15px; color: var(--text-bright); line-height: 1.55; }
+    .tip-card { display: flex; gap: 14px; background: var(--tile-amber-bg); border-radius: 24px; padding: 22px; margin-top: 16px; }
+    .tip-card .ico { font-size: 22px; color: var(--tile-amber-fg); margin-top: 2px; }
+    .tip-card h3 { color: var(--tile-amber-fg); margin-bottom: 6px; }
+    .tip-card p { margin: 0; color: var(--text-bright); line-height: 1.6; font-size: 15px; }
+    .learn-grid .cta-btn { width: 100%; margin-top: 16px; min-height: 60px; font-size: 18px; border-radius: 30px; }
+    .btn-practice { display: none; }
+
+    /* ── progress ── */
+    .done-row { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-top: 1px solid var(--border-faint); }
+    .done-row .tile { width: 46px; height: 46px; border-radius: 14px; font-size: 18px; }
+    .done-row .d-name { min-width: 150px; flex: 0 0 28%; font-size: 15px; color: var(--text-bright); }
+    .done-row .d-bar { flex: 1; }
+    .done-row .d-bar .bar-bg { height: 12px; }
+    .done-row .d-pct { width: 56px; text-align: right; font-weight: 900; font-size: 16px; }
+    .d-pct.good { color: var(--tile-green-fg); } .d-pct.bad { color: var(--tile-red-fg); }
+
+    /* ── login / signup ── */
+    #screen-login, #screen-signup { flex-direction: row; min-height: 100vh; background: var(--navy); }
+    #screen-login.active, #screen-signup.active { display: flex; flex-direction: row; align-items: stretch; justify-content: flex-start; }
+    .auth-left { flex: 0 0 55%; background: #0F766E; color: #fff; display: flex; flex-direction: column; justify-content: center; padding: 56px; gap: 22px; }
+    body.dark-mode .auth-left { background: #0B4F4A; }
+    .auth-brand { display: flex; align-items: center; gap: 16px; }
+    .auth-brand .tile { width: 64px; height: 64px; border-radius: 20px; background: #fff; color: #0F766E; font-size: 32px; }
+    .auth-brand b { font-size: 28px; font-weight: 900; display: block; }
+    .auth-brand span { font-size: 15px; opacity: 0.9; }
+    .auth-left h2 { font-size: 34px; font-weight: 900; margin: 8px 0 0; }
+    .auth-left h3 { font-size: 20px; font-weight: 700; margin: 0; opacity: 0.95; }
+    .auth-feat { display: flex; gap: 14px; align-items: flex-start; }
+    .auth-feat .tile { width: 48px; height: 48px; border-radius: 14px; background: rgba(255,255,255,0.18); color: #fff; font-size: 22px; }
+    .auth-feat b { display: block; font-size: 16px; } .auth-feat span { font-size: 14px; opacity: 0.9; line-height: 1.5; }
+    .auth-abc { display: flex; gap: 12px; margin-top: 6px; }
+    .auth-abc .tile { width: 52px; height: 52px; border-radius: 16px; background: #fff; color: #0F766E; font-size: 24px; }
+    .auth-abc .tile.y { background: var(--cta); color: #12263F; }
+    .auth-right { flex: 1; display: flex; align-items: center; justify-content: center; padding: 32px; position: relative; }
+    .auth-card { width: 100%; max-width: 484px; background: var(--navy-mid); border-radius: 28px; padding: 32px; box-shadow: var(--card-shadow); }
+    .auth-card .lang-chips { display: flex; justify-content: flex-end; margin-bottom: 18px; }
+    .auth-card h1 { font-size: 28px; font-weight: 900; margin: 0 0 20px; color: var(--text-bright); }
+    .auth-card .login-card { background: transparent; border: none; box-shadow: none; padding: 0; }
+    .role-toggle { background: var(--navy-light); border-radius: 18px; padding: 4px; display: flex; gap: 4px; margin-bottom: 20px; }
+    .role-btn { flex: 1; text-align: center; border: none; border-radius: 15px; padding: 10px; font-size: 13px; font-weight: 700; color: var(--text-mid); background: transparent; }
+    .role-btn.selected { background: var(--navy-mid); color: var(--teal); box-shadow: var(--shadow); }
+    .auth-card .field-label { font-size: 14px; font-weight: 900; color: var(--text-bright); margin-bottom: 8px; }
+    .auth-card .field-input { height: 52px; border-radius: 16px; border: 2px solid var(--pill-border); background: var(--navy); padding: 0 16px; font-size: 15px; }
+    .auth-card .btn-primary { height: 56px; border-radius: 28px; background: #0F766E; color: #fff; font-size: 16px; font-weight: 900; box-shadow: none; }
+    body.dark-mode .auth-card .btn-primary { background: var(--teal); color: #0B1626; }
+    .auth-card .login-switch { font-size: 14px; color: var(--text-mid); margin-top: 18px; }
+    .auth-card .login-switch span { font-weight: 900; color: var(--teal); }
+    .auth-right .theme-fab { top: 16px; right: 16px; }
+    @media (max-width: 900px) { .auth-left { display: none; } .auth-right { padding: 16px; } }
+
+    /* ── admin ── */
+    .admin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .admin-card { display: flex; align-items: center; gap: 16px; padding: 20px; border-radius: 24px; border: 2px solid transparent; }
+    .admin-card .admin-card-icon { margin: 0; width: 56px; height: 56px; font-size: 24px; flex-shrink: 0; }
+    .admin-card-title { font-size: 17px; font-weight: 900; }
+    .admin-card-sub { font-size: 14px; color: var(--text-mid); }
+    .admin-card.danger:hover { border-color: var(--tile-red-bg); }
+
+    /* ── practice ── */
+    .practice-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; }
+    .practice-cam { max-width: none; aspect-ratio: 4 / 3; margin: 0 0 18px; }
+    .practice-cam video { background: var(--panel-dark); border: none; border-radius: 28px; box-shadow: var(--card-shadow); }
+    .practice-cam #landmark-canvas { border-radius: 28px; }
+    .cam-chip { background: #fff; color: #0B6B3A; border: none; font-weight: 700; font-size: 13px; padding: 8px 14px; box-shadow: none; }
+    .rec-pill { display: none; position: absolute; top: 14px; right: 14px; z-index: 11; background: #E5484D; color: #fff; font-weight: 900; font-size: 13px; padding: 8px 14px; border-radius: 999px; align-items: center; gap: 8px; }
+    .rec-pill.on { display: flex; }
+    .rec-pill::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #fff; }
+    .guide { position: absolute; inset: 11% 20%; pointer-events: none; z-index: 5; }
+    .guide i { position: absolute; width: 22%; height: 22%; border: 5px solid var(--cta); }
+    .guide i:nth-child(1) { top: 0; left: 0; border-right: none; border-bottom: none; border-top-left-radius: 22px; }
+    .guide i:nth-child(2) { top: 0; right: 0; border-left: none; border-bottom: none; border-top-right-radius: 22px; }
+    .guide i:nth-child(3) { bottom: 0; left: 0; border-right: none; border-top: none; border-bottom-left-radius: 22px; }
+    .guide i:nth-child(4) { bottom: 0; right: 0; border-left: none; border-top: none; border-bottom-right-radius: 22px; }
+    .practice-controls { display: flex; align-items: center; justify-content: center; gap: 22px; }
+    .practice-controls .btn-sec { flex: 0 0 auto; min-height: 52px; padding: 0 22px; border-radius: 26px; background: var(--navy-mid); border: 1px solid var(--pill-border); color: var(--text-bright); font-weight: 700; font-size: 15px; }
+    .btn-shutter { width: 76px; height: 76px; border-radius: 50%; border: none; background: #0F766E; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 32px; box-shadow: 0 0 0 7px var(--tile-teal-bg), 0 12px 24px -8px rgba(15,118,110,0.6); }
+    body.dark-mode .btn-shutter { background: var(--teal); color: #0B1626; }
+    .capture-hint { text-align: center; color: var(--text-mid); font-size: 14px; margin-top: 12px; }
+    .practice-col .panel { padding: 22px; margin-bottom: 16px; }
+    .sign-card { display: flex; align-items: center; gap: 16px; }
+    .sign-card .tile { width: 72px; height: 72px; border-radius: 22px; font-size: 38px; }
+    .sign-card .sc-eyebrow { font-size: 13px; color: var(--text-mid); }
+    .sign-card .sc-name { font-size: 26px; font-weight: 900; color: var(--text-bright); }
+    .practice-col .howto { margin-top: 18px; }
+    .status-card { display: flex; gap: 14px; align-items: flex-start; }
+    .status-card .tile { width: 52px; height: 52px; border-radius: 16px; font-size: 24px; }
+    .status-card .hand-status { font-size: 15px; font-weight: 700; color: var(--text-bright); }
+    .hint-box { background: transparent; border: none; padding: 0; margin: 8px 0 0; }
+    .hint-text { color: var(--tile-amber-fg); }
+    .vfb-banner { border: none; background: var(--navy-mid); border-radius: 24px; padding: 22px; box-shadow: var(--card-shadow); display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; }
+    .vfb-banner.success { background: var(--tile-green-bg); }
+    .vfb-banner.fail { background: var(--tile-red-bg); }
+    .vfb-icon-big { display: none; }
+    .vfb-headline { font-size: 18px; font-weight: 900; }
+    .vfb-score { font-size: 38px; font-weight: 900; font-family: var(--sans); text-align: right; }
+    .vfb-stars { grid-column: 2; text-align: right; color: var(--cta); font-size: 22px; letter-spacing: 2px; }
+    .vfb-sub { grid-column: 1 / -1; font-size: 14px; color: var(--text-mid); }
+    .attempt-row { background: var(--navy-mid); border-radius: 24px; padding: 18px 22px; box-shadow: var(--card-shadow); margin-bottom: 0; }
+    .attempt-label { font-size: 16px; font-weight: 900; color: var(--text-bright); }
+    .attempt-dots { gap: 10px; }
+    .attempt-dot { width: 22px; height: 22px; background: transparent; border: 2px solid var(--pill-border); }
+    .attempt-dot.pass { background: var(--bar-ok); border-color: var(--bar-ok); }
+    .attempt-dot.fail { background: var(--bar-bad); border-color: var(--bar-bad); }
+    .practice-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+    .practice-top .back-btn { margin: 0; }
+    .practice-top .sign-nav { margin: 0; }
+
+    /* progress/lessons pages: admin lists reuse sign-item */
+    #screen-admin-users .sign-item, #screen-admin-lessons-list .sign-item, #screen-admin-all-progress .sign-item { box-shadow: var(--card-shadow); }
+
+    @media (max-width: 900px) {
+      .learn-grid, .practice-grid { grid-template-columns: 1fr; }
+      .topnav { padding: 10px 14px; }
+      .nav-btn { padding: 0 12px; min-height: 40px; font-size: 13px; }
+      .screen .content { padding: 18px 14px 40px; }
+      .page-head h1, .signs-head h1 { font-size: 26px; }
+      .continue-card { flex-wrap: wrap; }
+      .done-row .d-name { flex: 1 1 100%; min-width: 0; }
+      .admin-grid { grid-template-columns: 1fr; }
+    }
+
     /* ── MOBILE RESPONSIVE ── */
     @media (max-width: 600px) {
 
@@ -1459,27 +1728,30 @@
 
     <!-- ══ LOGIN ══ -->
     <div id="screen-login" class="screen active">
-      <div style="flex:1; display:flex; align-items:center; justify-content:center; padding:20px;">
-        <div class="login-wrap">
-          <div class="login-hero">
-            <span class="hero-icon">🤟</span>
-            <h1>수어 학습 플랫폼</h1>
-            <p>Sign Language Learning Platform</p>
-          </div>
+      <div class="auth-left">
+        <div class="auth-brand"><div class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V3.5a1.5 1.5 0 0 1 3 0V11M14 11V5a1.5 1.5 0 0 1 3 0v8M17 12.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L4 15a1.5 1.5 0 0 1 2.4-1.8L8 15"/></svg></div><div><b data-no-i18n>수어 학습 플랫폼</b><span>Sign Language Learning Platform</span></div></div>
+        <h2>같이 배워요! / Let's learn together!</h2>
+        <h3>수어를 함께 배워 봐요. / Let's learn sign language together.</h3>
+        <div class="auth-feat"><div class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></div><div><b>보고 배워요 / Watch and learn</b><span>각 수어의 영상과 이미지 / A video or image for every sign</span></div></div>
+        <div class="auth-feat"><div class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><div><b>따라 해 봐요 / Try it yourself</b><span>웹캠이 내 손 모양을 확인해요 / Your webcam checks your hand shape</span></div></div>
+        <div class="auth-feat"><div class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg></div><div><b>매일 조금씩 / A little each day</b><span>점수와 연속 학습일 기록 / Scores and daily streak</span></div></div>
+        <div class="auth-abc"><div class="tile">A</div><div class="tile y">B</div><div class="tile">C</div></div>
+      </div>
+      <div class="auth-right">
+        <div class="auth-card">
+          <h1>로그인 / Login</h1>
           <div class="login-card">
             <div class="role-toggle">
-              <div class="role-btn selected" id="role-user" onclick="selectRole('user')">👤 학습자 / Learner</div>
-              <div class="role-btn" id="role-admin" onclick="selectRole('admin')">🛡 관리자 / Admin</div>
+              <div class="role-btn selected" id="role-user" onclick="selectRole('user')">학습자 / Learner</div>
+              <div class="role-btn" id="role-admin" onclick="selectRole('admin')">관리자 / Admin</div>
             </div>
             <div class="field-label">이메일 또는 이름 / Email or Name</div>
             <input class="field-input" type="email" placeholder="your@email.com" id="login-email" />
             <div class="field-label">비밀번호 / Password</div>
             <input class="field-input" type="password" placeholder="••••••••" id="login-pw"
               onkeydown="if(event.key==='Enter')doLogin()" />
-            <button class="btn-primary" onclick="doLogin()">
-              <span>로그인</span><span>/ Login</span>
-            </button>
-            <div class="login-switch">계정 없음? <span onclick="goTo('signup')">회원가입 / Register</span></div>
+            <button class="btn-primary" onclick="doLogin()">로그인 / Login</button>
+            <div class="login-switch">계정이 없나요? / No account? <span onclick="goTo('signup')">회원가입 / Register</span></div>
           </div>
         </div>
       </div>
@@ -1487,20 +1759,28 @@
 
     <!-- ══ SIGNUP ══ -->
     <div id="screen-signup" class="screen">
-      <div class="content">
-        <div class="login-wrap" style="max-width:380px; width:100%;">
+      <div class="auth-left">
+        <div class="auth-brand"><div class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V3.5a1.5 1.5 0 0 1 3 0V11M14 11V5a1.5 1.5 0 0 1 3 0v8M17 12.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L4 15a1.5 1.5 0 0 1 2.4-1.8L8 15"/></svg></div><div><b data-no-i18n>수어 학습 플랫폼</b><span>Sign Language Learning Platform</span></div></div>
+        <h2>같이 배워요! / Let's learn together!</h2>
+        <h3>수어를 함께 배워 봐요. / Let's learn sign language together.</h3>
+        <div class="auth-feat"><div class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></div><div><b>보고 배워요 / Watch and learn</b><span>각 수어의 영상과 이미지 / A video or image for every sign</span></div></div>
+        <div class="auth-feat"><div class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><div><b>따라 해 봐요 / Try it yourself</b><span>웹캠이 내 손 모양을 확인해요 / Your webcam checks your hand shape</span></div></div>
+        <div class="auth-feat"><div class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg></div><div><b>매일 조금씩 / A little each day</b><span>점수와 연속 학습일 기록 / Scores and daily streak</span></div></div>
+        <div class="auth-abc"><div class="tile">A</div><div class="tile y">B</div><div class="tile">C</div></div>
+      </div>
+      <div class="auth-right">
+        <div class="auth-card">
+          <button class="back-btn" onclick="goTo('login')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> 로그인으로 / Back to Login</button>
+          <h1>회원가입 / Register</h1>
           <div class="login-card">
-            <button class="back-btn" onclick="goTo('login')">← 로그인으로 / Back to Login</button>
-            <h2 style="font-size:18px;font-weight:900;color:var(--text-bright);margin-bottom:4px;">회원가입</h2>
-            <p style="font-size:12px;color:var(--text-dim);margin-bottom:20px;">Join the platform</p>
             <div class="field-label">이름 / Name</div>
             <input class="field-input" type="text" placeholder="홍길동" id="signup-name" />
             <div class="field-label">이메일 / Email</div>
             <input class="field-input" type="email" placeholder="your@email.com" id="signup-email" />
             <div class="field-label">비밀번호 / Password</div>
             <input class="field-input" type="password" placeholder="••••••••" id="signup-pw" />
-            <div style="font-size:11px;color:var(--text-dim);margin-top:-10px;margin-bottom:14px;">
-              ⚠️ 최소 8자, 대문자 1개, 특수문자 1개 포함 / Min 8 chars, 1 uppercase, 1 special character
+            <div style="font-size:12px;color:var(--text-mid);margin-top:-8px;margin-bottom:16px;">
+              최소 8자, 대문자 1개, 특수문자 1개 포함 / Min 8 chars, 1 uppercase, 1 special character
             </div>
             <div class="field-label">비밀번호 확인 / Confirm</div>
             <input class="field-input" type="password" placeholder="••••••••" id="signup-confirm" />
@@ -1513,226 +1793,161 @@
     <!-- ══ DASHBOARD (USER) ══ -->
     <div id="screen-dashboard" class="screen">
       <div class="topnav">
-        <div class="logo" onclick="goTo('dashboard')" style="cursor:pointer;">수어 플랫폼</div>
-        <div class="nav-links">
-          <button class="nav-btn active" onclick="goTo('dashboard')"><span class="nav-icon">🏠</span>홈</button>
-          <button class="nav-btn" onclick="goTo('lessons')"><span class="nav-icon">📚</span>레슨</button>
-          <button class="nav-btn" onclick="goTo('progress')"><span class="nav-icon">📊</span>진행도</button>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <button class="theme-toggle" onclick="toggleTheme()"></button>
-          <div class="avatar-btn" id="dash-avatar" onclick="goTo('dashboard')">유</div>
-        </div>
+        <div class="logo" onclick="goTo('dashboard')" style="cursor:pointer;" data-no-i18n>수어 플랫폼</div>
+        <div class="nav-links"><button class="nav-btn active" onclick="goTo('dashboard')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>홈 / Home</button><button class="nav-btn" onclick="goTo('lessons')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>레슨 / Lessons</button><button class="nav-btn" onclick="goTo('progress')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>진행도 / Progress</button></div>
+        <div class="topnav-right"><div class="avatar-btn" id="dash-avatar" onclick="goTo('dashboard')">유</div></div>
       </div>
       <div class="content">
-        <div class="greeting-block">
-          <div class="greeting" id="dash-greeting">안녕하세요! 👋</div>
-          <div class="greeting-sub" id="dash-greeting-sub">오늘도 수어를 연습해볼까요? / Ready to practice today?</div>
+        <div class="page-head">
+          <h1 id="dash-greeting" data-no-i18n>안녕하세요! / Hello!</h1>
+          <div class="page-sub" id="dash-greeting-sub" data-no-i18n>오늘도 수어를 연습해볼까요? / Ready to practice today?</div>
         </div>
         <div class="stat-row">
           <div class="stat-card">
-            <div class="stat-icon">🤟</div>
-            <div class="stat-val" id="stat-completed">—</div>
-            <div class="stat-lbl">학습한 수어<br>Signs Learned</div>
+            <div class="stat-icon tile tile-teal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V3.5a1.5 1.5 0 0 1 3 0V11M14 11V5a1.5 1.5 0 0 1 3 0v8M17 12.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L4 15a1.5 1.5 0 0 1 2.4-1.8L8 15"/></svg></div>
+            <div><div class="stat-val" id="stat-completed">—</div><div class="stat-lbl">학습한 수어 / Signs learned</div></div>
           </div>
           <div class="stat-card">
-            <div class="stat-icon">🎯</div>
-            <div class="stat-val" id="stat-avg">—</div>
-            <div class="stat-lbl">평균 점수<br>Avg Score</div>
+            <div class="stat-icon tile tile-blue"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
+            <div><div class="stat-val" id="stat-avg">—</div><div class="stat-lbl">평균 점수 / Avg score</div></div>
           </div>
           <div class="stat-card">
-            <div class="stat-icon">🔥</div>
-            <div class="stat-val" id="stat-streak">—</div>
-            <div class="stat-lbl">연속 학습일<br>Day Streak</div>
+            <div class="stat-icon tile tile-amber"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg></div>
+            <div><div class="stat-val" id="stat-streak">—</div><div class="stat-lbl">연속 학습일 / Day streak</div></div>
           </div>
         </div>
-        <div class="section-title">카테고리별 진행도 / Progress by Category</div>
-        <div id="dashboard-category-list">
-          <div style="color:var(--text-dim);font-size:12px;text-align:center;padding:20px;">
-            로딩 중... / Loading...
+        <div id="dash-continue"></div>
+        <div class="panel">
+          <h2 class="panel-title">카테고리별 진행도 / Progress by Category</h2>
+          <div id="dashboard-category-list">
+            <div style="color:var(--text-dim);font-size:13px;text-align:center;padding:20px;">로딩 중... / Loading...</div>
           </div>
+          <button class="link-btn" onclick="goTo('lessons')">모든 레슨 보기 / View all lessons <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
-        <button class="btn-all" onclick="goTo('lessons')">모든 레슨 보기 / View All Lessons →</button>
-        <button class="btn-all" style="margin-top:8px;border-color:rgba(231,76,60,0.4);color:#E74C3C;"
-          onclick="doLogout()">🚪 로그아웃 / Logout</button>
+        <div style="margin-top:20px;"><button class="link-btn quiet" onclick="doLogout()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></svg> 로그아웃 / Logout</button></div>
       </div>
     </div>
 
     <!-- ══ ADMIN DASHBOARD ══ -->
     <div id="screen-admin" class="screen">
       <div class="topnav">
-        <div class="logo" onclick="goTo('admin')" style="cursor:pointer;">수어 플랫폼 <span
-            style="font-size:10px;color:var(--yellow);margin-left:4px;">ADMIN</span></div>
-        <div class="nav-links">
-          <button class="nav-btn active">🛡 관리자</button>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <button class="theme-toggle" onclick="toggleTheme()"></button>
-          <div class="avatar-btn"
-            style="background:rgba(255,215,0,0.15);border-color:rgba(255,215,0,0.4);color:var(--yellow);">A</div>
-        </div>
+        <div class="logo" onclick="goTo('admin')" style="cursor:pointer;" data-no-i18n>수어 플랫폼 <span>ADMIN</span></div>
+        <div class="nav-links"><button class="nav-btn active" onclick="goTo('admin')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>대시보드 / Dashboard</button><button class="nav-btn" onclick="goTo('admin-lessons-list')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>레슨 관리 / Lessons</button><button class="nav-btn" onclick="goTo('admin-users')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>사용자 / Users</button></div>
+        <div class="topnav-right"><div class="avatar-btn">A</div></div>
       </div>
       <div class="content">
-        <div class="greeting-block">
-          <div class="greeting">관리자 대시보드 🛡</div>
-          <div class="greeting-sub">Admin Dashboard / 시스템 관리</div>
+        <div class="page-head">
+          <h1>관리자 대시보드 / Admin Dashboard</h1>
+          <div class="page-sub">시스템 관리 / System management</div>
         </div>
         <div class="stat-row">
           <div class="stat-card" onclick="goTo('admin-users')" style="cursor:pointer;">
-            <div class="stat-icon">👥</div>
-            <div class="stat-val" id="admin-stat-users">—</div>
-            <div class="stat-lbl">총 사용자<br>Total Users</div>
-            <div style="font-size:9px;color:var(--teal);margin-top:4px;">↗ 보기</div>
+            <div class="stat-icon tile tile-teal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+            <div><div class="stat-val" id="admin-stat-users">—</div><div class="stat-lbl">총 사용자 / Total users</div></div><div class="stat-more">보기 / View <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></div>
           </div>
           <div class="stat-card" onclick="goTo('admin-lessons-list')" style="cursor:pointer;">
-            <div class="stat-icon">📝</div>
-            <div class="stat-val" id="admin-stat-lessons">—</div>
-            <div class="stat-lbl">총 레슨<br>Total Lessons</div>
-            <div style="font-size:9px;color:var(--teal);margin-top:4px;">↗ 보기</div>
+            <div class="stat-icon tile tile-amber"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg></div>
+            <div><div class="stat-val" id="admin-stat-lessons">—</div><div class="stat-lbl">총 레슨 / Total lessons</div></div><div class="stat-more">보기 / View <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></div>
           </div>
           <div class="stat-card" onclick="goTo('admin-all-progress')" style="cursor:pointer;">
-            <div class="stat-icon">📈</div>
-            <div class="stat-val" id="admin-stat-completion">—</div>
-            <div class="stat-lbl">완료율<br>Completion</div>
-            <div style="font-size:9px;color:var(--teal);margin-top:4px;">↗ 보기</div>
+            <div class="stat-icon tile tile-green"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+            <div><div class="stat-val" id="admin-stat-completion">—</div><div class="stat-lbl">완료율 / Completion</div></div><div class="stat-more">보기 / View <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></div>
           </div>
         </div>
-        <div class="section-title">관리 메뉴 / Management</div>
+        <h2 class="panel-title" style="margin-top:8px;">관리 메뉴 / Management</h2>
         <div class="admin-grid">
           <div class="admin-card" onclick="goTo('admin-add-sign')">
-            <div class="admin-card-icon">➕</div>
-            <div class="admin-card-title">새 수어 추가</div>
-            <div class="admin-card-sub">Add New Sign/Lesson</div>
+            <div class="admin-card-icon tile tile-teal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div>
+            <div><div class="admin-card-title">새 수어 추가 / Add new sign / lesson</div></div>
           </div>
           <div class="admin-card" onclick="goTo('admin-edit-sign')">
-            <div class="admin-card-icon">✏️</div>
-            <div class="admin-card-title">수어/레슨 수정</div>
-            <div class="admin-card-sub">Edit Sign/Lesson</div>
-          </div>
-          <div class="admin-card" onclick="goTo('admin-delete-sign')">
-            <div class="admin-card-icon">🗑</div>
-            <div class="admin-card-title">수어/레슨 삭제</div>
-            <div class="admin-card-sub">Delete Sign/Lesson</div>
+            <div class="admin-card-icon tile tile-amber"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg></div>
+            <div><div class="admin-card-title">수어 수정 / Edit sign / lesson</div></div>
           </div>
           <div class="admin-card" onclick="goTo('admin-all-progress')">
-            <div class="admin-card-icon">📊</div>
-            <div class="admin-card-title">사용자 진행 현황</div>
-            <div class="admin-card-sub">View All Progress</div>
+            <div class="admin-card-icon tile tile-blue"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+            <div><div class="admin-card-title">사용자 진행 현황 / View all progress</div></div>
+          </div>
+          <div class="admin-card danger" onclick="goTo('admin-delete-sign')">
+            <div class="admin-card-icon tile tile-red"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></div>
+            <div><div class="admin-card-title">수어 삭제 / Delete sign / lesson</div></div>
           </div>
         </div>
-        <button class="btn-all" onclick="doLogout()" style="border-color:rgba(231,76,60,0.4);color:#E74C3C;">🚪 로그아웃 /
-          Logout</button>
+        <div style="margin-top:28px;"><button class="link-btn quiet" onclick="doLogout()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></svg> 로그아웃 / Logout</button></div>
       </div>
     </div>
 
     <!-- ══ PROGRESS SCREEN ══ -->
     <div id="screen-progress" class="screen">
       <div class="topnav">
-        <div class="logo" onclick="goTo('dashboard')" style="cursor:pointer;">수어 플랫폼</div>
-        <div class="nav-links">
-          <button class="nav-btn" onclick="goTo('dashboard')"><span class="nav-icon">🏠</span>홈</button>
-          <button class="nav-btn" onclick="goTo('lessons')"><span class="nav-icon">📚</span>레슨</button>
-          <button class="nav-btn active" onclick="goTo('progress')"><span class="nav-icon">📊</span>진행도</button>
-        </div>
-        <div class="avatar-btn">유</div>
+        <div class="logo" onclick="goTo('dashboard')" style="cursor:pointer;" data-no-i18n>수어 플랫폼</div>
+        <div class="nav-links"><button class="nav-btn" onclick="goTo('dashboard')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>홈 / Home</button><button class="nav-btn" onclick="goTo('lessons')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>레슨 / Lessons</button><button class="nav-btn active" onclick="goTo('progress')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>진행도 / Progress</button></div>
+        <div class="topnav-right"><div class="avatar-btn">유</div></div>
       </div>
       <div class="content">
-        <div class="section-title">나의 학습 현황 / My Learning Stats</div>
-        <div class="stat-row" style="margin-bottom:20px;">
+        <div class="page-head"><h1>나의 학습 현황 / My Learning Stats</h1></div>
+        <div class="stat-row">
           <div class="stat-card">
-            <div class="stat-icon">✅</div>
-            <div class="stat-val" id="prog-completed">—</div>
-            <div class="stat-lbl">완료 수어<br>Completed</div>
+            <div class="stat-icon tile tile-green"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
+            <div><div class="stat-val" id="prog-completed">—</div><div class="stat-lbl">완료 수어 / Completed</div></div>
           </div>
           <div class="stat-card">
-            <div class="stat-icon">⏳</div>
-            <div class="stat-val" id="prog-remaining">—</div>
-            <div class="stat-lbl">남은 수어<br>Remaining</div>
+            <div class="stat-icon tile tile-blue"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg></div>
+            <div><div class="stat-val" id="prog-remaining">—</div><div class="stat-lbl">남은 수어 / Remaining</div></div>
           </div>
           <div class="stat-card">
-            <div class="stat-icon">⭐</div>
-            <div class="stat-val" id="prog-avg">—</div>
-            <div class="stat-lbl">평균 점수<br>Avg Score</div>
+            <div class="stat-icon tile tile-amber"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
+            <div><div class="stat-val" id="prog-avg">—</div><div class="stat-lbl">평균 점수 / Avg Score</div></div>
           </div>
         </div>
-        <div class="section-title">완료한 수어 목록 / Completed Signs</div>
-        <div id="progress-list" style="display:flex;flex-direction:column;gap:8px;">
-          <div style="color:var(--text-dim);font-size:12px;text-align:center;padding:20px;">
-            로딩 중... / Loading...
-          </div>
+        <div class="panel">
+          <h2 class="panel-title">완료한 수어 / Completed Signs</h2>
+          <div id="progress-list"><div style="color:var(--text-dim);font-size:13px;text-align:center;padding:20px;">로딩 중... / Loading...</div></div>
         </div>
-        <button class="btn-all" style="margin-top:14px;" onclick="goTo('lessons')">
-          계속 학습하기 / Continue Learning →
-        </button>
+        <div style="margin-top:22px;"><button class="cta-btn" onclick="goTo('lessons')">계속 학습하기 / Continue Learning <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
       </div>
     </div>
 
     <!-- ══ LESSONS ══ -->
     <div id="screen-lessons" class="screen">
       <div class="topnav">
-        <div class="logo" onclick="goTo('dashboard')" style="cursor:pointer;">수어 플랫폼</div>
-        <div class="nav-links">
-          <button class="nav-btn" onclick="goTo('dashboard')"><span class="nav-icon">🏠</span>홈</button>
-          <button class="nav-btn active" onclick="goTo('lessons')"><span class="nav-icon">📚</span>레슨</button>
-          <button class="nav-btn" onclick="goTo('progress')"><span class="nav-icon">📊</span>진행도</button>
-        </div>
-        <div class="avatar-btn">유</div>
+        <div class="logo" onclick="goTo('dashboard')" style="cursor:pointer;" data-no-i18n>수어 플랫폼</div>
+        <div class="nav-links"><button class="nav-btn" onclick="goTo('dashboard')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>홈 / Home</button><button class="nav-btn active" onclick="goTo('lessons')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>레슨 / Lessons</button><button class="nav-btn" onclick="goTo('progress')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>진행도 / Progress</button></div>
+        <div class="topnav-right"><div class="avatar-btn">유</div></div>
       </div>
       <div class="content">
-        <div class="section-title">카테고리 선택 / Choose Category</div>
-        <div class="cat-grid">
-          <div class="cat-card" onclick="showCategory('지문자')">
-            <span class="cat-emoji">🤟</span>
-            <div class="cat-name">기본 손가락 철자</div>
-            <div class="cat-sub">Fingerspelling · 26개</div>
-            <span class="cat-badge started">38% 완료</span>
-            <div class="bar-bg" style="margin-top:8px;">
-              <div class="bar-fill" style="width:38%"></div>
-            </div>
-          </div>
-          <div class="cat-card" onclick="showCategory('숫자')">
-            <span class="cat-emoji">✌️</span>
-            <div class="cat-name">숫자</div>
-            <div class="cat-sub">Numbers · 10개</div>
-            <span class="cat-badge started">70% 완료</span>
-            <div class="bar-bg" style="margin-top:8px;">
-              <div class="bar-fill" style="width:70%"></div>
-            </div>
-          </div>
-          <div class="cat-card" onclick="showCategory('인사')">
-            <span class="cat-emoji">👋</span>
-            <div class="cat-name">인사</div>
-            <div class="cat-sub">Greetings · 8개</div>
-            <span class="cat-badge notstarted">미시작</span>
-            <div class="bar-bg" style="margin-top:8px;">
-              <div class="bar-fill" style="width:0%"></div>
-            </div>
-          </div>
-          <div class="cat-card" onclick="showCategory('일상')">
-            <span class="cat-emoji">💬</span>
-            <div class="cat-name">일상 표현</div>
-            <div class="cat-sub">Daily · 15개</div>
-            <span class="cat-badge notstarted">미시작</span>
-            <div class="bar-bg" style="margin-top:8px;">
-              <div class="bar-fill" style="width:0%"></div>
-            </div>
-          </div>
+        <div class="page-head">
+          <h1>카테고리 선택 / Choose Category</h1>
+          <div class="page-sub">배우고 싶은 걸 골라요! / Pick what you want to learn.</div>
         </div>
+        <div class="cat-grid"></div>
       </div>
     </div>
 
     <!-- ══ SIGN LIST ══ -->
     <div id="screen-signs" class="screen">
       <div class="topnav">
-        <div class="logo" onclick="goTo('dashboard')" style="cursor:pointer;">수어 플랫폼</div>
-        <div class="nav-links">
-          <button class="nav-btn" onclick="goTo('lessons')"><span class="nav-icon">📚</span>레슨</button>
-        </div>
-        <div class="avatar-btn">유</div>
+        <div class="logo" onclick="goTo('dashboard')" style="cursor:pointer;" data-no-i18n>수어 플랫폼</div>
+        <div class="nav-links"><button class="nav-btn" onclick="goTo('dashboard')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>홈 / Home</button><button class="nav-btn active" onclick="goTo('lessons')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>레슨 / Lessons</button><button class="nav-btn" onclick="goTo('progress')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>진행도 / Progress</button></div>
+        <div class="topnav-right"><div class="avatar-btn">유</div></div>
       </div>
       <div class="content">
-        <button class="back-btn" onclick="goTo('lessons')">← 카테고리 / Categories</button>
-        <div class="section-title" id="signs-title">수어 목록 / Sign List</div>
+        <button class="back-btn" onclick="goTo('lessons')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> 카테고리 / Categories</button>
+        <div class="signs-head">
+          <div>
+            <h1 id="signs-title">수어 목록 / Sign List</h1>
+            <div class="page-sub" id="signs-sub"></div>
+          </div>
+          <div class="signs-tools">
+            <div class="seg" id="signs-filter">
+              <button class="on" data-f="all" onclick="filterSigns('all')">전체 / All</button>
+              <button data-f="todo" onclick="filterSigns('todo')">미시작 / Todo</button>
+              <button data-f="done" onclick="filterSigns('done')">완료 / Done</button>
+            </div>
+            <label class="search-box"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="signs-search" oninput="filterSigns()" placeholder="검색 / Search" autocomplete="off"></label>
+          </div>
+        </div>
+        <div class="bar-bg" id="signs-progress"><div class="bar-fill" id="signs-bar" style="width:0%"></div></div>
         <div class="sign-list" id="sign-list-container"></div>
       </div>
     </div>
@@ -1740,41 +1955,48 @@
     <!-- ══ LEARN ══ -->
     <div id="screen-learn" class="screen">
       <div class="topnav">
-        <div class="logo" onclick="goTo('dashboard')" style="cursor:pointer;">수어 플랫폼</div>
-        <div class="nav-links">
-          <button class="nav-btn" onclick="goTo('lessons')"><span class="nav-icon">📚</span>레슨</button>
-        </div>
-        <div class="avatar-btn">유</div>
+        <div class="logo" onclick="goTo('dashboard')" style="cursor:pointer;" data-no-i18n>수어 플랫폼</div>
+        <div class="nav-links"><button class="nav-btn" onclick="goTo('dashboard')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>홈 / Home</button><button class="nav-btn active" onclick="goTo('lessons')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>레슨 / Lessons</button><button class="nav-btn" onclick="goTo('progress')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>진행도 / Progress</button></div>
+        <div class="topnav-right"><div class="avatar-btn">유</div></div>
       </div>
       <div class="content">
-        <button class="back-btn" id="learn-back-btn">← 목록 / List</button>
-        <div class="sign-nav"><button id="learn-prev" onclick="navigateSign(-1)">← 이전 / Previous</button><button id="learn-next" onclick="navigateSign(1)">다음 / Next →</button></div>
-        <div class="learn-title-row">
-          <div class="learn-title" id="learn-sign-name">HELLO</div>
+        <div class="page-top">
+          <button class="back-btn" id="learn-back-btn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> 목록 / List</button>
+          <div class="sign-nav"><button id="learn-prev" onclick="navigateSign(-1)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> 이전 / Previous</button><button id="learn-next" onclick="navigateSign(1)">다음 / Next <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         </div>
-        <div class="learn-meta" id="learn-sign-sub">인사 표현 · 난이도: 쉬움 / Greetings · Easy</div>
-        <div class="learn-grid">
-        <div class="demo-frame" id="demo-frame">
-          <div class="mode-badge">학습 모드 / Learn</div>
-          <!-- Video player (hidden by default) -->
-          <video id="demo-video" controls
-            style="width:100%;height:100%;object-fit:cover;display:none;border-radius:var(--radius-lg);">
-          </video>
-          <!-- Image (hidden by default) -->
-          <img id="demo-image" alt="Sign demonstration"
-            style="width:100%;height:100%;object-fit:contain;display:none;border-radius:var(--radius-lg);" />
-          <!-- Emoji fallback -->
-          <div id="demo-emoji-container" style="display:flex;flex-direction:column;align-items:center;">
-            <div class="demo-emoji" id="learn-emoji">👋</div>
-            <div class="demo-label">▶ 시연 영상/이미지 영역 / Demo Area</div>
+        <div class="learn-head">
+          <div class="tile tile-teal" id="learn-tile">A</div>
+          <div>
+            <div class="learn-title" id="learn-sign-name" data-no-i18n>HELLO</div>
+            <div class="learn-meta" id="learn-sign-sub"></div>
           </div>
+          <span class="tag" id="learn-kind" style="display:none;"></span>
         </div>
-        <div>
-        <div class="learn-desc" id="learn-desc">손을 위로 들어 좌우로 흔드세요. 상대방을 향해 밝게 인사하는 동작입니다.</div>
-        <button class="btn-practice" onclick="goTo('practice')">
-          <span>연습 시작하기</span><span style="opacity:0.7;">/ Start Practice →</span>
-        </button>
-        </div>
+        <div class="learn-grid">
+          <div class="demo-frame" id="demo-frame">
+            <div class="mode-badge">학습 모드 / Learn</div>
+            <video id="demo-video" controls
+              style="width:100%;height:100%;object-fit:contain;display:none;border-radius:28px;">
+            </video>
+            <img id="demo-image" alt="Sign demonstration"
+              style="width:100%;height:100%;object-fit:contain;display:none;border-radius:28px;" />
+            <div id="demo-emoji-container" style="display:flex;flex-direction:column;align-items:center;">
+              <div class="demo-play"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></div>
+              <div class="demo-emoji" id="learn-emoji">👋</div>
+              <div class="demo-label">시연 영상/이미지 / Demo video or image</div>
+            </div>
+          </div>
+          <div>
+            <div class="panel howto" id="learn-howto">
+              <h3>만드는 방법 / How to make it</h3>
+              <div id="learn-desc" data-no-i18n></div>
+            </div>
+            <div class="tip-card" id="learn-tip" style="display:none;">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+              <div><h3>힌트 / Tip</h3><p id="learn-tip-text" data-no-i18n></p></div>
+            </div>
+            <button class="cta-btn" onclick="goTo('practice')">연습 시작하기 / Start Practice <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
         </div>
       </div>
     </div>
@@ -1782,86 +2004,68 @@
     <!-- ══ PRACTICE ══ -->
     <div id="screen-practice" class="screen">
       <div class="topnav">
-        <div class="logo" onclick="goTo('dashboard')" style="cursor:pointer;">수어 플랫폼</div>
-        <div class="nav-links">
-          <button class="nav-btn" onclick="goTo('learn')"><span class="nav-icon">📖</span>학습</button>
-        </div>
-        <div class="avatar-btn">유</div>
+        <div class="logo" onclick="goTo('dashboard')" style="cursor:pointer;" data-no-i18n>수어 플랫폼</div>
+        <div class="nav-links"><button class="nav-btn" onclick="goTo('dashboard')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>홈 / Home</button><button class="nav-btn active" onclick="goTo('lessons')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>레슨 / Lessons</button><button class="nav-btn" onclick="goTo('progress')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>진행도 / Progress</button></div>
+        <div class="topnav-right"><div class="avatar-btn">유</div></div>
       </div>
       <div class="content">
-        <button class="back-btn" id="practice-back-btn">← 학습으로 / Back to Learn</button>
-        <div class="sign-nav"><button id="practice-prev" onclick="navigateSign(-1)">← 이전 / Previous</button><button id="practice-next" onclick="navigateSign(1)">다음 / Next →</button></div>
-        <div class="section-title" id="practice-title">연습 / Practice: HELLO</div>
+        <div class="practice-top">
+          <button class="back-btn" id="practice-back-btn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> 학습으로 / Back to Learn</button>
+          <div class="sign-nav"><button id="practice-prev" onclick="navigateSign(-1)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> 이전 / Previous</button><button id="practice-next" onclick="navigateSign(1)">다음 / Next <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="page-head"><h1 id="practice-title">연습 / Practice</h1></div>
 
         <div class="practice-grid">
         <div class="practice-col">
-        <!-- WEBCAM -->
-        <div class="practice-cam">
-          <video id="webcam-video" autoplay playsinline></video>
-          <!-- Overlay canvas for drawing landmarks -->
-          <canvas id="landmark-canvas" style="pointer-events:none;"></canvas>
-          <!-- Hidden canvas for capture -->
-          <canvas id="webcam-canvas" style="display:none;"></canvas>
-          <div class="cam-chip" style="bottom:12px;right:12px;color:var(--teal);font-family:var(--mono);font-size:10px;">MediaPipe Live</div>
-          <div id="webcam-status" class="cam-chip" style="top:12px;left:12px;color:var(--text-mid);">
-            📷 카메라 시작 중... / Starting camera...
+          <div class="practice-cam">
+            <video id="webcam-video" autoplay playsinline></video>
+            <canvas id="landmark-canvas" style="pointer-events:none;"></canvas>
+            <canvas id="webcam-canvas" style="display:none;"></canvas>
+            <div class="guide"><i></i><i></i><i></i><i></i></div>
+            <div id="webcam-status" class="cam-chip" style="top:14px;left:14px;color:var(--text-mid);">📷 카메라 시작 중... / Starting camera...</div>
+            <div class="rec-pill" id="rec-pill" data-no-i18n>REC</div>
           </div>
-        </div>
-        <div class="btn-row">
-          <button class="btn-capture" onclick="doCapture()">
-            📸 캡처 / Capture
-          </button>
-          <button class="btn-sec" onclick="resetPractice()">↺ 리셋</button>
-          <button class="btn-sec" onclick="stopWebcam(); goTo('learn')">← 학습</button>
-        </div>
+          <div class="practice-controls">
+            <button class="btn-sec" onclick="resetPractice()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg> 다시 / Reset</button>
+            <button class="btn-shutter" onclick="doCapture()" aria-label="Capture"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+            <button class="btn-sec" onclick="stopWebcam(); goTo('learn')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> 학습 / Learn</button>
+          </div>
+          <div class="capture-hint">손을 틀 안에 보이게 하고 가운데 버튼을 누르세요. / Keep your hand in the frame and tap the round button.</div>
         </div>
         <div class="practice-col">
-        <!-- ATTEMPT TRACKER -->
-        <div class="attempt-row">
-          <div class="attempt-label">시도 기록 / Attempts</div>
-          <div class="attempt-dots" id="attempt-dots">
-            <div class="attempt-dot" id="dot-0"></div>
-            <div class="attempt-dot" id="dot-1"></div>
-            <div class="attempt-dot" id="dot-2"></div>
-          </div>
-        </div>
-
-        <!-- HINT BOX -->
-        <div class="hint-box" id="hint-box">
-          <div class="hint-icon">💡</div>
-          <div class="hint-text">
-            <div class="hint-title">힌트 / Hint</div>
-            <span id="hint-content">손의 위치를 조정해보세요 / Try adjusting your hand position</span>
-          </div>
-        </div>
-
-        <div class="ref-row">
-          <div class="ref-box">
-            <div class="ref-label">기준 수어 / Reference</div>
-            <div class="ref-sign" id="practice-emoji">👋</div>
-          </div>
-          <div class="ref-box" style="flex:2">
-            <div class="ref-label">손 인식 상태 / Hand Status</div>
-            <div style="font-size:13px;color:var(--teal);
-          font-family:var(--mono);margin-top:4px;" id="hand-status">
-              대기 중... / Waiting
+          <div class="panel">
+            <div class="sign-card">
+              <div class="tile tile-teal" id="practice-emoji">A</div>
+              <div><div class="sc-eyebrow">오늘의 수어 / Today's sign</div><div class="sc-name" id="practice-name" data-no-i18n></div></div>
             </div>
-            <div style="font-size:11px;color:var(--text-dim);margin-top:4px;">
-              손을 카메라에 보여주세요 / Show your hand
+            <div class="howto" id="practice-howto"><div id="practice-steps" data-no-i18n></div></div>
+          </div>
+          <div class="panel">
+            <div class="status-card">
+              <div class="tile tile-blue"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
+              <div>
+                <div class="hand-status" id="hand-status">대기 중... / Waiting</div>
+                <div class="hint-box" id="hint-box">
+                  <div class="hint-text"><div class="hint-title">힌트 / Hint</div><span id="hint-content">손의 위치를 조정해보세요 / Try adjusting your hand position</span></div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-
-        <!-- BIG VISUAL FEEDBACK BANNER -->
-        <div class="vfb-banner neutral" id="vfb-banner">
-          <div class="vfb-icon-big" id="vfb-icon">🤲</div>
-          <div class="vfb-text-block">
-            <div class="vfb-headline neutral" id="vfb-headline">준비 완료 / Ready</div>
+          <div class="vfb-banner neutral" id="vfb-banner">
+            <div class="vfb-icon-big" id="vfb-icon">🤲</div>
+            <div class="vfb-text-block"><div class="vfb-headline neutral" id="vfb-headline">준비 완료 / Ready</div></div>
+            <div class="vfb-score neutral" id="vfb-score">—</div>
             <div class="vfb-sub" id="vfb-sub">캡처 버튼을 눌러 분석하세요 / Press capture to analyze</div>
+            <div class="vfb-stars" id="vfb-stars"></div>
           </div>
-          <div class="vfb-score neutral" id="vfb-score">—</div>
-        </div>
-
+          <div class="attempt-row" style="margin-top:16px;">
+            <div class="attempt-label">시도 / Tries</div>
+            <div class="attempt-dots" id="attempt-dots">
+              <div class="attempt-dot" id="dot-0"></div>
+              <div class="attempt-dot" id="dot-1"></div>
+              <div class="attempt-dot" id="dot-2"></div>
+            </div>
+          </div>
         </div>
         </div>
         <details id="practice-diagnostics" style="display:none;margin-top:20px;border:1px solid var(--border-faint);padding:14px;border-radius:12px;">
@@ -1901,11 +2105,9 @@
     <!-- ══ ADMIN: ADD SIGN ══ -->
     <div id="screen-admin-add-sign" class="screen">
       <div class="topnav">
-        <div class="logo" onclick="goTo('admin')" style="cursor:pointer;">수어 플랫폼 <span
-            style="font-size:10px;color:var(--yellow);margin-left:4px;">ADMIN</span></div>
-        <div class="nav-links"><button class="nav-btn active">➕ 새 수어 추가</button></div>
-        <div class="avatar-btn"
-          style="background:rgba(255,215,0,0.15);border-color:rgba(255,215,0,0.4);color:var(--yellow);">A</div>
+        <div class="logo" onclick="goTo('admin')" style="cursor:pointer;" data-no-i18n>수어 플랫폼 <span>ADMIN</span></div>
+        <div class="nav-links"><button class="nav-btn" onclick="goTo('admin')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>대시보드 / Dashboard</button><button class="nav-btn active" onclick="goTo('admin-lessons-list')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>레슨 관리 / Lessons</button><button class="nav-btn" onclick="goTo('admin-users')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>사용자 / Users</button></div>
+        <div class="topnav-right"><div class="avatar-btn">A</div></div>
       </div>
       <div class="content">
         <button class="back-btn" onclick="goTo('admin')">← 대시보드 / Dashboard</button>
@@ -1935,7 +2137,7 @@
           <input type="file" id="add-media-file" onchange="previewDemoMedia('add')" accept=".jpg,.jpeg,.png,.gif,.mp4,.mov,.avi,.webm" class="field-input"
             style="padding:8px;cursor:pointer;" />
           <div style="font-size:11px;color:var(--text-dim);margin-top:-10px;margin-bottom:14px;">
-            MP4, MOV, JPG, PNG · 최대 30MB
+            MP4, MOV, JPG, PNG · 최대 30MB / MP4, MOV, JPG, PNG · max 30MB
           </div>
           <div id="add-media-preview" style="display:none;margin-bottom:14px;">
             <video id="add-video-preview" controls
@@ -2008,11 +2210,9 @@
     <!-- ══ ADMIN: EDIT SIGN ══ -->
     <div id="screen-admin-edit-sign" class="screen">
       <div class="topnav">
-        <div class="logo" onclick="goTo('admin')" style="cursor:pointer;">수어 플랫폼 <span
-            style="font-size:10px;color:var(--yellow);margin-left:4px;">ADMIN</span></div>
-        <div class="nav-links"><button class="nav-btn active">✏️ 수어 수정</button></div>
-        <div class="avatar-btn"
-          style="background:rgba(255,215,0,0.15);border-color:rgba(255,215,0,0.4);color:var(--yellow);">A</div>
+        <div class="logo" onclick="goTo('admin')" style="cursor:pointer;" data-no-i18n>수어 플랫폼 <span>ADMIN</span></div>
+        <div class="nav-links"><button class="nav-btn" onclick="goTo('admin')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>대시보드 / Dashboard</button><button class="nav-btn active" onclick="goTo('admin-lessons-list')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>레슨 관리 / Lessons</button><button class="nav-btn" onclick="goTo('admin-users')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>사용자 / Users</button></div>
+        <div class="topnav-right"><div class="avatar-btn">A</div></div>
       </div>
       <div class="content">
         <button class="back-btn" onclick="goTo('admin')">← 대시보드 / Dashboard</button>
@@ -2049,7 +2249,7 @@
             <input type="file" id="edit-media-file" accept=".jpg,.jpeg,.png,.gif,.mp4,.mov,.avi,.webm"
               class="field-input" onchange="previewDemoMedia('edit')" />
             <div style="font-size:11px;color:var(--text-dim);margin-bottom:14px;">
-              선택 후 변경 사항 저장 / Choose a file, then save changes. JPG, PNG, GIF, MP4, MOV, AVI, WEBM · 최대 30MB
+              파일 선택 후 변경 사항 저장 / Choose a file, then save changes. JPG, PNG, GIF, MP4, MOV, AVI, WEBM · max 30MB
             </div>
             <div id="edit-media-preview" style="display:none;margin-bottom:14px;">
               <video id="edit-video-preview" controls style="width:100%;max-height:240px;object-fit:contain;display:none;"></video>
@@ -2121,11 +2321,9 @@
     <!-- ══ ADMIN: DELETE SIGN ══ -->
     <div id="screen-admin-delete-sign" class="screen">
       <div class="topnav">
-        <div class="logo" onclick="goTo('admin')" style="cursor:pointer;">수어 플랫폼 <span
-            style="font-size:10px;color:var(--yellow);margin-left:4px;">ADMIN</span></div>
-        <div class="nav-links"><button class="nav-btn active">🗑 수어 삭제</button></div>
-        <div class="avatar-btn"
-          style="background:rgba(255,215,0,0.15);border-color:rgba(255,215,0,0.4);color:var(--yellow);">A</div>
+        <div class="logo" onclick="goTo('admin')" style="cursor:pointer;" data-no-i18n>수어 플랫폼 <span>ADMIN</span></div>
+        <div class="nav-links"><button class="nav-btn" onclick="goTo('admin')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>대시보드 / Dashboard</button><button class="nav-btn active" onclick="goTo('admin-lessons-list')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>레슨 관리 / Lessons</button><button class="nav-btn" onclick="goTo('admin-users')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>사용자 / Users</button></div>
+        <div class="topnav-right"><div class="avatar-btn">A</div></div>
       </div>
       <div class="content">
         <button class="back-btn" onclick="goTo('admin')">← 대시보드 / Dashboard</button>
@@ -2166,11 +2364,9 @@
     <!-- ══ ADMIN: ALL USERS ══ -->
     <div id="screen-admin-users" class="screen">
       <div class="topnav">
-        <div class="logo" onclick="goTo('admin')" style="cursor:pointer;">수어 플랫폼 <span
-            style="font-size:10px;color:var(--yellow);margin-left:4px;">ADMIN</span></div>
-        <div class="nav-links"><button class="nav-btn active">👥 사용자 목록</button></div>
-        <div class="avatar-btn"
-          style="background:rgba(255,215,0,0.15);border-color:rgba(255,215,0,0.4);color:var(--yellow);">A</div>
+        <div class="logo" onclick="goTo('admin')" style="cursor:pointer;" data-no-i18n>수어 플랫폼 <span>ADMIN</span></div>
+        <div class="nav-links"><button class="nav-btn" onclick="goTo('admin')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>대시보드 / Dashboard</button><button class="nav-btn" onclick="goTo('admin-lessons-list')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>레슨 관리 / Lessons</button><button class="nav-btn active" onclick="goTo('admin-users')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>사용자 / Users</button></div>
+        <div class="topnav-right"><div class="avatar-btn">A</div></div>
       </div>
       <div class="content">
         <button class="back-btn" onclick="goTo('admin')">← 대시보드 / Dashboard</button>
@@ -2184,11 +2380,9 @@
     <!-- ══ ADMIN: ALL LESSONS LIST ══ -->
     <div id="screen-admin-lessons-list" class="screen">
       <div class="topnav">
-        <div class="logo" onclick="goTo('admin')" style="cursor:pointer;">수어 플랫폼 <span
-            style="font-size:10px;color:var(--yellow);margin-left:4px;">ADMIN</span></div>
-        <div class="nav-links"><button class="nav-btn active">📝 레슨 목록</button></div>
-        <div class="avatar-btn"
-          style="background:rgba(255,215,0,0.15);border-color:rgba(255,215,0,0.4);color:var(--yellow);">A</div>
+        <div class="logo" onclick="goTo('admin')" style="cursor:pointer;" data-no-i18n>수어 플랫폼 <span>ADMIN</span></div>
+        <div class="nav-links"><button class="nav-btn" onclick="goTo('admin')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>대시보드 / Dashboard</button><button class="nav-btn active" onclick="goTo('admin-lessons-list')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>레슨 관리 / Lessons</button><button class="nav-btn" onclick="goTo('admin-users')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>사용자 / Users</button></div>
+        <div class="topnav-right"><div class="avatar-btn">A</div></div>
       </div>
       <div class="content">
         <button class="back-btn" onclick="goTo('admin')">← 대시보드 / Dashboard</button>
@@ -2200,30 +2394,25 @@
     <!-- ══ ADMIN: ALL PROGRESS ══ -->
     <div id="screen-admin-all-progress" class="screen">
       <div class="topnav">
-        <div class="logo" onclick="goTo('admin')" style="cursor:pointer;">수어 플랫폼 <span
-            style="font-size:10px;color:var(--yellow);margin-left:4px;">ADMIN</span></div>
-        <div class="nav-links"><button class="nav-btn active">📊 진행 현황</button></div>
-        <div class="avatar-btn"
-          style="background:rgba(255,215,0,0.15);border-color:rgba(255,215,0,0.4);color:var(--yellow);">A</div>
+        <div class="logo" onclick="goTo('admin')" style="cursor:pointer;" data-no-i18n>수어 플랫폼 <span>ADMIN</span></div>
+        <div class="nav-links"><button class="nav-btn active" onclick="goTo('admin')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>대시보드 / Dashboard</button><button class="nav-btn" onclick="goTo('admin-lessons-list')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>레슨 관리 / Lessons</button><button class="nav-btn" onclick="goTo('admin-users')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>사용자 / Users</button></div>
+        <div class="topnav-right"><div class="avatar-btn">A</div></div>
       </div>
       <div class="content">
         <button class="back-btn" onclick="goTo('admin')">← 대시보드 / Dashboard</button>
         <div class="section-title">전체 사용자 진행 현황 / All Users Progress</div>
-        <div class="stat-row" style="margin-bottom:20px;">
+        <div class="stat-row">
           <div class="stat-card">
-            <div class="stat-icon">✅</div>
-            <div class="stat-val" id="admin-completion-rate">—</div>
-            <div class="stat-lbl">전체 완료율<br>Overall Rate</div>
+            <div class="stat-icon tile tile-green"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
+            <div><div class="stat-val" id="admin-completion-rate">—</div><div class="stat-lbl">전체 완료율 / Overall Rate</div></div>
           </div>
           <div class="stat-card">
-            <div class="stat-icon">👥</div>
-            <div class="stat-val" id="admin-total-users">—</div>
-            <div class="stat-lbl">총 사용자<br>Total Users</div>
+            <div class="stat-icon tile tile-teal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+            <div><div class="stat-val" id="admin-total-users">—</div><div class="stat-lbl">총 사용자 / Total Users</div></div>
           </div>
           <div class="stat-card">
-            <div class="stat-icon">📝</div>
-            <div class="stat-val" id="admin-total-lessons">—</div>
-            <div class="stat-lbl">총 레슨<br>Total Lessons</div>
+            <div class="stat-icon tile tile-amber"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg></div>
+            <div><div class="stat-val" id="admin-total-lessons">—</div><div class="stat-lbl">총 레슨 / Total Lessons</div></div>
           </div>
         </div>
         <div class="section-title">완료 현황판 / Completion Board</div>
@@ -2306,14 +2495,14 @@
         const data = await res.json();
         if (res.ok) {
           currentUser = data;
-          document.getElementById('dash-greeting').textContent = data.username + '님, 안녕하세요! 👋';
+          refreshGreeting();
           document.getElementById('stat-streak').textContent = data.streak || 0;
           if (data.role === 'admin') {
             document.querySelector('#screen-admin .avatar-btn').textContent = data.username[0].toUpperCase();
             setTimeout(() => goTo('admin'), 600);
           } else {
             document.getElementById('dash-avatar').textContent = data.username[0].toUpperCase();
-            document.getElementById('dash-greeting').textContent = data.username + '님, 안녕하세요! 👋';
+            refreshGreeting();
             setTimeout(() => goTo('dashboard'), 600);
           }
         } else {
@@ -2383,61 +2572,54 @@
 
     async function showCategory(catId, catName) {
       currentCategory = catName;
-
-      // Show skeleton immediately
-      document.getElementById('sign-list-container').innerHTML = `
-    <div class="skeleton skeleton-card"></div>
-    <div class="skeleton skeleton-card"></div>
-    <div class="skeleton skeleton-card"></div>`;
+      signFilter = 'all';
+      const se = document.getElementById('signs-search'); if (se) se.value = '';
+      document.getElementById('sign-list-container').innerHTML = '<div class="skeleton skeleton-card"></div>'.repeat(3);
       goTo('signs');
-
       try {
-        const res = await fetch(`${API}/lessons/${catId}`);
-        const lessons = await res.json();
+        const lessons = await fetchJson(`${API}/lessons/${catId}`);
         if (lessons.length === 0) {
           showToast('아직 레슨이 없습니다 / No lessons yet', 'info');
           return;
         }
-
-        // Get user progress
         let completedIds = [];
         if (currentUser) {
           try {
-            const progRes = await fetch(`${API}/progress/${currentUser.user_id}`);
-            const progress = await progRes.json();
+            const progress = await fetchJson(`${API}/progress/${currentUser.user_id}`);
             completedIds = progress.map(p => p.lesson_id);
           } catch (e) { }
         }
-
         const emojiMap = {
-          'A': '✊', 'B': '🖐', 'C': '🤏', 'D': '👆', 'E': '🤙',
-          'F': '🤘', 'G': '👉', 'H': '🤞', 'I': '🤙', 'J': '🤙',
-          'K': '✌️', 'L': '👆', 'M': '✊', 'N': '✊', 'O': '👌',
-          'P': '👇', 'Q': '👇', 'R': '🤞', 'S': '✊', 'T': '✊',
+          'A': '✊', 'B': '🖐', 'C': '🤏', 'D': '👆', 'E': '🤙', 'F': '🤘', 'G': '👉', 'H': '🤞', 'I': '🤙', 'J': '🤙',
+          'K': '✌️', 'L': '👆', 'M': '✊', 'N': '✊', 'O': '👌', 'P': '👇', 'Q': '👇', 'R': '🤞', 'S': '✊', 'T': '✊',
           'U': '✌️', 'V': '✌️', 'W': '🤟', 'X': '👆', 'Y': '🤙', 'Z': '👆',
-          '1': '☝️', '2': '✌️', '3': '🤟', '4': '🖐', '5': '✋',
-          '6': '🤙', '7': '🖐', '8': '🤌', '9': '👌', '10': '🖐',
-          '안녕하세요': '👋', '감사합니다': '🙏', '반갑습니다': '🤝',
-          '이름': '🏷️', '밥': '🍚', '물': '💧'
+          '1': '☝️', '2': '✌️', '3': '🤟', '4': '🖐', '5': '✋', '6': '🤙', '7': '🖐', '8': '🤌', '9': '👌', '10': '🖐',
+          '안녕하세요': '👋', '감사합니다': '🙏', '반갑습니다': '🤝', '이름': '🏷️', '밥': '🍚', '물': '💧'
         };
-
-        document.getElementById('signs-title').textContent = catName + ' — 수어 목록 / Signs';
+        const doneCount = lessons.filter(s => completedIds.includes(s.lesson_id)).length;
+        document.getElementById('signs-title').textContent = KO_ONLY[catName] ? catName + ' / ' + KO_ONLY[catName][0] : catName;
+        document.getElementById('signs-sub').textContent = `${doneCount}/${lessons.length} 완료 / ${doneCount} of ${lessons.length} completed`;
+        document.getElementById('signs-bar').style.width = (lessons.length ? Math.round(doneCount / lessons.length * 100) : 0) + '%';
         const c = document.getElementById('sign-list-container');
         c.innerHTML = lessons.map((s) => {
           const isDone = completedIds.includes(s.lesson_id);
+          const diffEn = DIFF_EN[s.difficulty] || '';
           return `
-        <div class="sign-item" onclick="showLearnFromDB(${JSON.stringify(s).replace(/"/g, '&quot;')})">
-          <div class="sign-thumb">${emojiMap[s.sign_name] || '🤲'}</div>
+        <div class="sign-item" data-lesson-id="${s.lesson_id}" data-state="${isDone ? 'done' : 'todo'}" data-name="${esc(String(s.sign_name).toLowerCase())}" onclick="showLearnFromDB(${JSON.stringify(s).replace(/"/g, '&quot;')})">
+          <div class="sign-thumb">${esc(lessonTile(s.sign_name, emojiMap[s.sign_name] || '🤲'))}</div>
           <div class="sign-info">
-            <div class="sign-name">${s.sign_name}</div>
-            <div class="sign-diff">난이도: ${s.difficulty} / ${s.difficulty === '쉬움' ? 'Easy' : s.difficulty === '보통' ? 'Medium' : 'Hard'}</div>
+            <div class="sign-name" data-no-i18n>${esc(s.sign_name)}</div>
+            <div class="sign-diff">${esc(s.difficulty)}${diffEn ? ' / ' + diffEn : ''}</div>
           </div>
-          <div class="sign-status-badge ${isDone ? 'done' : 'todo'}">
-            <div class="status-dot ${isDone ? 'done' : 'todo'}"></div>
-            ${isDone ? '완료 ✓' : '미시작 / Todo'}
-          </div>
+          <div class="sign-status-badge ${isDone ? 'done' : 'todo'}">${isDone ? '완료 / Done ✓' : '미시작 / Todo'}</div>
         </div>`;
         }).join('');
+        filterSigns('all');
+        lessons.forEach(l => getMovingInfo(l.lesson_id).then(info => {
+          if (!info || !info.moving) return;
+          const el = c.querySelector(`.sign-item[data-lesson-id="${l.lesson_id}"] .sign-info`);
+          if (el && !el.querySelector('.kind-chip')) el.insertAdjacentHTML('beforeend', '<span class="kind-chip">움직임 / Moving</span>');
+        }));
         goTo('signs');
       } catch (err) {
         showToast('레슨 로드 실패 / Failed to load lessons', 'error');
@@ -2470,12 +2652,12 @@
 
       currentSign = lesson;
       document.getElementById('learn-sign-name').textContent = lesson.sign_name;
-      document.getElementById('learn-sign-sub').textContent = currentCategory + ' · 난이도: ' + lesson.difficulty;
-      document.getElementById('learn-desc').textContent = lesson.description || '설명 없음';
+      setLearnMeta(lesson);
+      fillLessonExtras(lesson, emoji);
       document.getElementById('learn-back-btn').onclick = () => goTo('signs');
       document.getElementById('practice-back-btn').onclick = () => goTo('learn');
-      document.getElementById('practice-title').textContent = '연습 / Practice: ' + lesson.sign_name;
-      document.getElementById('practice-emoji').textContent = emoji;
+      document.getElementById('practice-title').textContent = '연습: ' + lesson.sign_name + ' / Practice: ' + lesson.sign_name;
+      // practice tile is filled by fillLessonExtras
 
       // Handle media display
       const video = document.getElementById('demo-video');
@@ -2544,6 +2726,7 @@
 
     function resetPractice() {
       attemptCount = 0; failCount = 0;
+      recPill(false);
       for (let i = 0; i < 3; i++) {
         const d = document.getElementById('dot-' + i);
         if (d) { d.className = 'attempt-dot'; }
@@ -2566,6 +2749,12 @@
       headlineEl.textContent = headline;
       subEl.textContent = sub;
       scoreEl.className = 'vfb-score ' + type;
+      const starsEl = document.getElementById('vfb-stars');
+      if (starsEl) {
+        const sc = parseInt(score);
+        const n = sc >= 90 ? 3 : sc >= 75 ? 2 : 1;
+        starsEl.textContent = (type === 'success' && !isNaN(sc)) ? '★'.repeat(n) + '☆'.repeat(3 - n) : '';
+      }
 
       // Animate score counting up
       if (score !== '—' && score.includes('%')) {
@@ -2708,6 +2897,7 @@
         await wait(1000);
       }
       const frames = [];
+      recPill(true);
       const seconds = info.record_seconds || 3;
       const start = performance.now();
       while (performance.now() - start < seconds * 1000) {
@@ -2716,6 +2906,7 @@
         if (latestPracticeLandmarks) frames.push(latestPracticeLandmarks.map(p => ({...p})));
         await wait(60);
       }
+      recPill(false);
       status.textContent = '분석 중... / Analyzing...';
       const res = await fetch(`${API}/analyze-sequence`, {
         method: 'POST',
@@ -3508,27 +3699,13 @@
     }
 
     async function loadUserStats() {
-      // Show skeleton first
-      document.getElementById('stat-completed').innerHTML = '<div class="skeleton skeleton-text" style="width:40px;margin:auto;"></div>';
-      document.getElementById('stat-avg').innerHTML = '<div class="skeleton skeleton-text" style="width:50px;margin:auto;"></div>';
-      document.getElementById('stat-streak').innerHTML = '<div class="skeleton skeleton-text" style="width:40px;margin:auto;"></div>';
-
-      // Show date
-      const days = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
-      const now = new Date();
-      const dateStr = `${now.getMonth() + 1}월 ${now.getDate()}일 ${days[now.getDay()]}`;
-      document.getElementById('dash-greeting-sub').textContent =
-        `${dateStr} · 오늘도 수어를 연습해볼까요? / Ready to practice!`;
-
+      for (const id of ['stat-completed', 'stat-avg', 'stat-streak'])
+        document.getElementById(id).innerHTML = '<div class="skeleton skeleton-text" style="width:50px;"></div>';
+      refreshGreeting();
       if (!currentUser) return;
-
-      // Small delay so skeleton is visible
-      await new Promise(resolve => setTimeout(resolve, 600));
-      console.log('currentUser:', currentUser); // ← add this
-
+      await new Promise(resolve => setTimeout(resolve, 300));
       try {
-        const res = await fetch(`${API}/stats/${currentUser.user_id}`);
-        const data = await res.json();
+        const data = await fetchJson(`${API}/stats/${currentUser.user_id}`);
         document.getElementById('stat-completed').textContent = data.completed;
         document.getElementById('stat-avg').textContent = data.avg_score + '%';
         document.getElementById('stat-streak').textContent = currentUser.streak || 0;
@@ -3540,36 +3717,26 @@
     async function loadUserProgress() {
       if (!currentUser) return;
       try {
-        // Load stats
-        const statsRes = await fetch(`${API}/stats/${currentUser.user_id}`);
-        const stats = await statsRes.json();
+        const stats = await fetchJson(`${API}/stats/${currentUser.user_id}`);
         document.getElementById('prog-completed').textContent = stats.completed;
         document.getElementById('prog-remaining').textContent = stats.remaining;
         document.getElementById('prog-avg').textContent = stats.avg_score + '%';
-
-        // Load completed lessons
-        const progRes = await fetch(`${API}/progress/${currentUser.user_id}`);
-        const progress = await progRes.json();
+        const progress = await fetchJson(`${API}/progress/${currentUser.user_id}`);
         const list = document.getElementById('progress-list');
         if (progress.length === 0) {
-          list.innerHTML = `<div style="color:var(--text-dim);font-size:12px;
-        text-align:center;padding:20px;">
-        아직 완료한 레슨이 없습니다 / No completed lessons yet
-      </div>`;
+          list.innerHTML = '<div style="color:var(--text-dim);font-size:13px;text-align:center;padding:20px;">아직 완료한 레슨이 없습니다 / No completed lessons yet</div>';
           return;
         }
-        list.innerHTML = progress.map(p => `
-      <div class="sign-item">
-        <div class="sign-thumb">🤲</div>
-        <div class="sign-info">
-          <div class="sign-name">${p.sign_name}</div>
-          <div class="sign-diff">점수: ${p.score}% · ${p.attempted_at.split(' ')[0]}</div>
-        </div>
-        <div class="sign-status-badge ${p.status === 'completed' ? 'done' : 'todo'}">
-          <div class="status-dot ${p.status === 'completed' ? 'done' : 'todo'}"></div>
-          ${p.status === 'completed' ? '완료' : '진행중'}
-        </div>
-      </div>`).join('');
+        list.innerHTML = progress.map(p => {
+          const ok = p.status === 'completed';
+          return `
+      <div class="done-row">
+        <div class="tile tile-teal">${esc(lessonTile(p.sign_name, '🤲'))}</div>
+        <div class="d-name"><span data-no-i18n>${esc(p.sign_name)}</span> <small style="color:var(--text-mid);">· ${esc(String(p.attempted_at).split(' ')[0])}</small></div>
+        <div class="d-bar"><div class="bar-bg"><div class="bar-fill ${ok ? 'ok' : 'bad'}" style="width:${p.score}%"></div></div></div>
+        <div class="d-pct ${ok ? 'good' : 'bad'}">${p.score}%</div>
+      </div>`;
+        }).join('');
       } catch (err) {
         showToast('진행도 로드 실패 / Failed to load progress', 'error');
       }
@@ -3577,39 +3744,28 @@
 
     async function loadCategories() {
       const grid = document.querySelector('#screen-lessons .cat-grid');
-
-      // Show skeleton
-      grid.innerHTML = `
-      <div class="skeleton" style="height:130px;border-radius:var(--radius-md);"></div>
-      <div class="skeleton" style="height:130px;border-radius:var(--radius-md);"></div>
-      <div class="skeleton" style="height:130px;border-radius:var(--radius-md);"></div>
-      <div class="skeleton" style="height:130px;border-radius:var(--radius-md);"></div>`;
-
+      grid.innerHTML = '<div class="skeleton" style="height:240px;border-radius:24px;"></div>'.repeat(4);
       try {
-        const res = await fetch(`${API}/categories`);
-        const categories = await res.json();
-        const iconMap = { '지문자': '🤟', '숫자': '✌️', '인사': '👋', '일상': '💬' };
-        const grid = document.querySelector('#screen-lessons .cat-grid');
-
-        // Get lessons count per category
-        const lessonsPerCat = {};
-        for (const cat of categories) {
-          const lRes = await fetch(`${API}/lessons/${cat.category_id}`);
-          const lessons = await lRes.json();
-          lessonsPerCat[cat.category_id] = lessons.length;
-        }
-
-        grid.innerHTML = categories.map(cat => {
-          const total = lessonsPerCat[cat.category_id] || 0;
+        const cats = await fetchJson(`${API}/categories`);
+        let prog = [];
+        if (currentUser) { try { prog = await fetchJson(`${API}/progress/${currentUser.user_id}`); } catch (e) {} }
+        const doneIds = new Set((prog || []).map(p => p.lesson_id));
+        const lists = await Promise.all(cats.map(c => fetchJson(`${API}/lessons/${c.category_id}`)));
+        grid.innerHTML = cats.map((cat, i) => {
+          const lessons = lists[i] || [];
+          const total = lessons.length;
+          const done = lessons.filter(l => doneIds.has(l.lesson_id)).length;
+          const pct = total ? Math.round(done / total * 100) : 0;
+          const m = catMeta(cat.name, i);
+          const dr = diffRange(lessons);
+          const safe = String(cat.name).replace(/'/g, "\\'");
           return `
-        <div class="cat-card" onclick="showCategory(${cat.category_id}, '${cat.name}')">
-          <span class="cat-emoji">${iconMap[cat.name] || '🤲'}</span>
-          <div class="cat-name">${cat.name}</div>
-          <div class="cat-sub">${cat.description} · ${total}개</div>
-          <span class="cat-badge notstarted">시작하기</span>
-          <div class="bar-bg" style="margin-top:8px;">
-            <div class="bar-fill" style="width:0%"></div>
-          </div>
+        <div class="cat-card" onclick="showCategory(${cat.category_id}, '${safe}')">
+          <div class="cat-top"><div class="tile tile-${m.color}">${esc(m.tile)}</div>${ring(pct, m.ring)}</div>
+          <div><div class="cat-name">${esc(cat.name)}</div>
+            <div class="cat-sub">${total} signs</div></div>
+          ${dr ? `<div><span class="tag">${esc(dr[0])} / ${esc(dr[1])}</span></div>` : ''}
+          <div class="cat-cta ${done > 0 ? '' : 'outline'}">${done > 0 ? '계속하기 / Continue' : '시작하기 / Start'}</div>
         </div>`;
         }).join('');
       } catch (err) {
@@ -3619,63 +3775,48 @@
 
     async function loadDashboardCategories() {
       const container = document.getElementById('dashboard-category-list');
-
-      // Show skeleton first
-      container.innerHTML = `
-    <div class="skeleton skeleton-card"></div>
-    <div class="skeleton skeleton-card"></div>
-    <div class="skeleton skeleton-card"></div>
-    <div class="skeleton skeleton-card"></div>`;
-
+      container.innerHTML = '<div class="skeleton skeleton-card"></div>'.repeat(4);
+      const cont = document.getElementById('dash-continue');
       try {
-        const res = await fetch(`${API}/categories`);
-        const categories = await res.json();
-        const iconMap = { '지문자': '🤟', '숫자': '✌️', '인사': '👋', '일상': '💬' };
-        const container = document.getElementById('dashboard-category-list');
-
-        // Get user progress
-        let completedLessons = [];
-        if (currentUser) {
-          try {
-            const progRes = await fetch(`${API}/progress/${currentUser.user_id}`);
-            completedLessons = await progRes.json();
-          } catch (e) { }
-        }
-
-        // Get lessons per category
-        const lessonsPerCat = {};
-        const lessonsByCat = {};
-        for (const cat of categories) {
-          const lRes = await fetch(`${API}/lessons/${cat.category_id}`);
-          const lessons = await lRes.json();
-          lessonsPerCat[cat.category_id] = lessons.length;
-          lessonsByCat[cat.category_id] = lessons.map(l => l.lesson_id);
-        }
-
-        container.innerHTML = categories.map(cat => {
-          const total = lessonsPerCat[cat.category_id] || 0;
-          const catLessonIds = lessonsByCat[cat.category_id] || [];
-          // Count only completed lessons that belong to this category
-          const completed = completedLessons.filter(p =>
-            catLessonIds.includes(p.lesson_id)
-          ).length;
-          const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
-
+        const cats = await fetchJson(`${API}/categories`);
+        let prog = [];
+        if (currentUser) { try { prog = await fetchJson(`${API}/progress/${currentUser.user_id}`); } catch (e) {} }
+        const doneIds = new Set((prog || []).map(p => p.lesson_id));
+        const lists = await Promise.all(cats.map(c => fetchJson(`${API}/lessons/${c.category_id}`)));
+        let resume = null, firstFresh = null;
+        container.innerHTML = cats.map((cat, i) => {
+          const lessons = lists[i] || [];
+          const total = lessons.length;
+          const done = lessons.filter(l => doneIds.has(l.lesson_id)).length;
+          const pct = total ? Math.round(done / total * 100) : 0;
+          const next = lessons.find(l => !doneIds.has(l.lesson_id));
+          if (next && done > 0 && !resume) resume = { cat, next, done, total };
+          if (next && done === 0 && !firstFresh) firstFresh = { cat, next, done, total };
+          const safe = String(cat.name).replace(/'/g, "\\'");
+          const blue = i % 4 === 1 ? ' blue' : '';
           return `
-        <div class="progress-item" onclick="showCategory(${cat.category_id}, '${cat.name}')">
-          <div class="progress-icon">${iconMap[cat.name] || '🤲'}</div>
-          <div class="progress-info">
-            <div class="progress-name">${cat.name} / ${cat.description}</div>
-            <div class="progress-count">${completed} / ${total} 완료</div>
+        <div class="cat-row" onclick="showCategory(${cat.category_id}, '${safe}')">
+          <div class="cat-row-top">
+            <div class="cat-row-name">${esc(cat.name)} <small>${total} signs</small></div>
+            ${done > 0 ? `<div class="cat-row-pct">${pct}%</div>` : '<div class="cat-row-pct none">시작 전 / Not started</div>'}
           </div>
-          <div class="progress-right">
-            <div class="progress-pct">${pct}%</div>
-            <div class="bar-bg">
-              <div class="bar-fill" style="width:${pct}%"></div>
-            </div>
-          </div>
+          <div class="bar-bg"><div class="bar-fill${blue}" style="width:${pct}%"></div></div>
         </div>`;
         }).join('');
+        const r = resume || firstFresh;
+        if (r) {
+          const safe = String(r.cat.name).replace(/'/g, "\\'");
+          cont.innerHTML = `
+        <div class="continue-card">
+          <div class="tile">${esc(lessonTile(r.next.sign_name, '🤲'))}</div>
+          <div class="c-info">
+            <div class="c-eyebrow">이어서 학습 / CONTINUE</div>
+            <div class="c-title"><span>${esc(r.cat.name)}</span> · <span data-no-i18n>${esc(r.next.sign_name)}</span></div>
+            <div class="c-sub">${r.done + 1} / ${r.total}</div>
+          </div>
+          <button class="cta-btn yellow" onclick="continueLesson(${r.cat.category_id}, '${safe}', ${r.next.lesson_id})">계속하기 / Continue ${uiIcon('arrowR')}</button>
+        </div>`;
+        } else cont.innerHTML = '';
       } catch (err) {
         console.log('Dashboard category error:', err);
       }
@@ -4059,6 +4200,224 @@
       });
     }
 
+    /* ═══════════ UI helpers + language (KO / EN / MS) ═══════════ */
+    const UI_ICONS = {"hand": "<path d=\"M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V3.5a1.5 1.5 0 0 1 3 0V11M14 11V5a1.5 1.5 0 0 1 3 0v8M17 12.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L4 15a1.5 1.5 0 0 1 2.4-1.8L8 15\"/>", "home": "<path d=\"M3 11l9-8 9 8\"/><path d=\"M5 10v10h5v-6h4v6h5V10\"/>", "book": "<path d=\"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z\"/><path d=\"M4 21V5\"/>", "chart": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/>", "flame": "<path d=\"M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z\"/>", "check": "<path d=\"M5 12l5 5 9-10\"/>", "arrowR": "<path d=\"M5 12h14M13 6l6 6-6 6\"/>", "arrowL": "<path d=\"M15 5l-7 7 7 7\"/>", "arrowUR": "<path d=\"M7 17L17 7M8 7h9v9\"/>", "play": "<path d=\"M7 4v16l13-8z\"/>", "camera": "<path d=\"M4 8h3l2-3h6l2 3h3v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "pencil": "<path d=\"M4 20l4-1L19 8l-3-3L5 16z\"/>", "trash": "<path d=\"M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20 20l-4-4\"/>", "logout": "<path d=\"M9 4H5v16h4M16 8l4 4-4 4M20 12H9\"/>", "reset": "<path d=\"M4 12a8 8 0 1 0 3-6.2M4 4v5h5\"/>"};
+    const MS_DICT = {"Home": "Utama", "Lessons": "Pelajaran", "Progress": "Kemajuan", "Learn": "Belajar", "Practice": "Latihan", "Dashboard": "Papan pemuka", "Users": "Pengguna", "Admin": "Pentadbir", "Logout": "Log keluar", "Login": "Log masuk", "Register": "Daftar", "Name": "Nama", "Email": "E-mel", "Email or Name": "E-mel atau nama", "Password": "Kata laluan", "Confirm": "Sahkan", "Learner": "Pelajar", "Back to Login": "Kembali ke log masuk", "Join the platform": "Sertai platform", "Min 8 chars, 1 uppercase, 1 special character": "Min. 8 aksara, 1 huruf besar, 1 aksara khas", "MP4, MOV, JPG, PNG · max 30MB": "MP4, MOV, JPG, PNG · maks. 30MB", "Back to Learn": "Kembali ke pembelajaran", "List": "Senarai", "Categories": "Kategori", "Previous": "Sebelumnya", "Next": "Seterusnya", "Sign List": "Senarai isyarat", "Signs": "Isyarat", "Sign": "Isyarat", "No account?": "Belum ada akaun?", "Sign Language Learning Platform": "Platform Pembelajaran Bahasa Isyarat", "Sign Language Platform": "Platform Bahasa Isyarat", "Let's learn together!": "Mari belajar bersama!", "Let's learn sign language together.": "Mari belajar bahasa isyarat bersama.", "Watch and learn": "Tonton dan belajar", "A video or image for every sign": "Video atau imej untuk setiap isyarat", "Try it yourself": "Cuba sendiri", "Your webcam checks your hand shape": "Kamera web anda menyemak bentuk tangan anda", "A little each day": "Sedikit setiap hari", "Scores and daily streak": "Skor dan rekod harian", "Hello!": "Helo!", "Ready to practice today?": "Sedia berlatih hari ini?", "Ready to practice!": "Sedia berlatih!", "Signs learned": "Isyarat dipelajari", "Signs Learned": "Isyarat dipelajari", "Avg score": "Skor purata", "Avg Score": "Skor purata", "Day streak": "Hari berturut-turut", "Progress by Category": "Kemajuan mengikut kategori", "View all lessons": "Lihat semua pelajaran", "View All Lessons": "Lihat semua pelajaran", "Continue": "Teruskan", "CONTINUE": "SAMBUNG BELAJAR", "Start": "Mula", "Easy": "Mudah", "Medium": "Sederhana", "Hard": "Sukar", "Easy–Hard": "Mudah–Sukar", "# signs": "# isyarat", "# of #": "# daripada #", "Choose Category": "Pilih kategori", "Pick what you want to learn.": "Pilih apa yang anda mahu pelajari.", "Fingerspelling": "Ejaan jari", "Numbers": "Nombor", "Greetings": "Ucapan", "Daily": "Harian", "All": "Semua", "Todo": "Belum mula", "Done": "Selesai", "Search": "Cari", "completed": "selesai", "# / # completed": "# / # selesai", "Moving sign": "Isyarat bergerak", "Static sign": "Isyarat statik", "Level": "Tahap", "How to make it": "Cara membuatnya", "Tip": "Petua", "Start Practice": "Mula berlatih", "Demo video or image": "Video atau imej demo", "Demo Area": "Kawasan demo", "My Learning Stats": "Statistik pembelajaran saya", "Completed": "Selesai", "Remaining": "Berbaki", "Completed Signs": "Isyarat selesai", "Continue Learning": "Teruskan belajar", "No completed lessons yet": "Belum ada pelajaran selesai", "Failed to load progress": "Gagal memuatkan kemajuan", "Failed to load categories": "Gagal memuatkan kategori", "Failed to load lessons": "Gagal memuatkan pelajaran", "Failed to load": "Gagal memuatkan", "Loading...": "Memuatkan...", "Score": "Skor", "In progress": "Sedang berjalan", "Not started": "Belum bermula", "No lessons yet": "Belum ada pelajaran", "No description": "Tiada penerangan", "Study streak": "Rekod belajar", "Today's sign": "Isyarat hari ini", "Reset": "Set semula", "Capture": "Tangkap", "Hand Status": "Status tangan", "Waiting": "Menunggu", "Show your hand": "Tunjukkan tangan anda", "Hand found": "Tangan ditemui", "Reference": "Rujukan", "Tries": "Cubaan", "Attempts": "Percubaan", "Ready": "Sedia", "Press capture to analyze": "Tekan tangkap untuk menganalisis", "Try adjusting your hand position": "Cuba laraskan kedudukan tangan anda", "Hint": "Petunjuk", "Ready? Keep your hand in the frame and tap the round button.": "Sedia? Pastikan tangan anda dalam bingkai dan tekan butang bulat.", "Get ready… #": "Bersedia… #", "Get ready #…": "Bersedia #…", "Recording #s": "Merakam #s", "Recording": "Merakam", "Analyzing...": "Menganalisis...", "Correct! #%": "Betul! #%", "Incorrect (#%)": "Salah (#%)", "Try Again": "Cuba lagi", "Great job!": "Syabas!", "Please recapture": "Sila tangkap semula", "Please recapture your hand": "Sila tangkap tangan anda semula", "Adjust your hand position": "Laraskan kedudukan tangan anda", "Correct!": "Betul!", "Correct, but progress was not saved. Please try again.": "Betul, tetapi kemajuan tidak disimpan. Sila cuba lagi.", "Keep your hand in view, then make the whole motion": "Pastikan tangan anda kelihatan, kemudian lakukan keseluruhan gerakan", "Camera not active": "Kamera tidak aktif", "Cannot access camera": "Tidak dapat mengakses kamera", "Camera error": "Ralat kamera", "Camera Error": "Ralat kamera", "Camera Active": "Kamera aktif", "Starting camera...": "Memulakan kamera...", "Hand detected": "Tangan dikesan", "Hand detected!": "Tangan dikesan!", "No hand": "Tiada tangan", "No hand detected": "Tiada tangan dikesan", "Capture failed": "Tangkapan gagal", "Server error": "Ralat pelayan", "Server Error": "Ralat pelayan", "Server error occurred": "Ralat pelayan berlaku", "Category complete!": "Kategori selesai!", "Other Categories": "Kategori lain", "Welcome!": "Selamat datang!", "Logged out": "Telah log keluar", "Login failed": "Log masuk gagal", "Register failed": "Pendaftaran gagal", "Fill all fields": "Sila isi semua ruangan", "Passwords do not match": "Kata laluan tidak sepadan", "Invalid email format": "Format e-mel tidak sah", "Password must be at least 8 characters": "Kata laluan mesti sekurang-kurangnya 8 aksara", "Password must contain an uppercase letter": "Kata laluan mesti mengandungi huruf besar", "Password must contain a special character": "Kata laluan mesti mengandungi aksara khas", "Test recording": "Rakaman ujian", "Learn mode": "Mod belajar", "Admin Dashboard": "Papan pemuka pentadbir", "System management": "Pengurusan sistem", "Total users": "Jumlah pengguna", "Total lessons": "Jumlah pelajaran", "Completion": "Kadar siap", "View": "Lihat", "Management": "Pengurusan", "Add new sign / lesson": "Tambah isyarat / pelajaran baharu", "Edit sign / lesson": "Sunting isyarat / pelajaran", "View all progress": "Lihat semua kemajuan", "Delete sign / lesson": "Padam isyarat / pelajaran", "Delete Sign/Lesson": "Padam isyarat/pelajaran", "Add New Sign/Lesson": "Tambah isyarat/pelajaran baharu", "Edit Sign/Lesson": "Sunting isyarat/pelajaran", "View All Progress": "Lihat semua kemajuan", "User List": "Senarai pengguna", "All Lessons": "Semua pelajaran", "All Users Progress": "Kemajuan semua pengguna", "Completion Board": "Papan penyiapan", "Overall Rate": "Kadar keseluruhan", "Total Users": "Jumlah pengguna", "Total Lessons": "Jumlah pelajaran", "Add New Sign": "Tambah isyarat baharu", "Sign Name": "Nama isyarat", "Category": "Kategori", "Difficulty": "Kesukaran", "Description": "Penerangan", "Demo Media": "Media demo", "Capture Reference Landmark": "Tangkap mercu rujukan", "Capture Landmark via Camera": "Tangkap mercu melalui kamera", "Re-capture Landmark": "Tangkap semula mercu", "Optional — keeps existing if not captured": "Pilihan — mercu sedia ada dikekalkan jika tidak ditangkap", "Not captured yet": "Belum ditangkap", "Save Sign": "Simpan isyarat", "Save Changes": "Simpan perubahan", "Edit Sign": "Sunting isyarat", "Delete Sign": "Padam isyarat", "Select Sign to Edit": "Pilih isyarat untuk disunting", "Replace Demo Media": "Gantikan media demo", "Cancel": "Batal", "Delete": "Padam", "Failed to delete": "Gagal memadam", "Deleted!": "Dipadam!", "Failed to update": "Gagal mengemas kini", "Changes saved!": "Perubahan disimpan!", "Sign added with landmark!": "Isyarat ditambah dengan mercu!", "Sign + landmark updated!": "Isyarat + mercu dikemas kini!", "Please select a lesson": "Sila pilih pelajaran", "Enter name and description": "Masukkan nama dan penerangan", "Landmark captured! (# points)": "Mercu ditangkap! (# titik)", "New landmark captured! (# points)": "Mercu baharu ditangkap! (# titik)", "Captured!": "Ditangkap!", "Landmark captured!": "Mercu ditangkap!", "Please capture landmark first": "Sila tangkap mercu dahulu", "Failed to load users": "Gagal memuatkan pengguna", "# users registered": "# pengguna berdaftar", "Failed": "Gagal", "File must be 30MB or smaller.": "Fail mesti 30MB atau lebih kecil.", "Media upload failed.": "Muat naik media gagal.", "Choose a supported image or video.": "Pilih imej atau video yang disokong.", "Welcome": "Selamat datang", "Hint shown on failure": "Petunjuk ditunjukkan apabila gagal", "Describe the sign movement...": "Terangkan gerakan isyarat...", "e.g. Hello": "cth. Helo", "Choose a file, then save changes. JPG, PNG, GIF, MP4, MOV, AVI, WEBM · max 30MB": "Pilih fail, kemudian simpan perubahan. JPG, PNG, GIF, MP4, MOV, AVI, WEBM · maks. 30MB", "Sample data": "Data contoh", "Delete this lesson?": "Padam pelajaran ini?", "Deleted lessons cannot be recovered. Linked user progress is also deleted.": "Pelajaran yang dipadam tidak boleh dipulihkan. Kemajuan pengguna yang berkaitan juga dipadam.", "Linked user progress is also deleted.": "Kemajuan pengguna yang berkaitan juga dipadam.", "Welcome back": "Selamat kembali", "attempts": "percubaan", "completed signs": "isyarat selesai", "Tries left": "Cubaan berbaki", "# of # completed": "# daripada # selesai", "signs": "isyarat", "Moving": "Bergerak", "Static": "Statik", "Loading": "Memuatkan", "Failed to save": "Gagal menyimpan", "Doing great!": "Bagus sekali!"};
+    const KO_ONLY = {"쉬움": ["Easy", "Mudah"], "보통": ["Medium", "Sederhana"], "어려움": ["Hard", "Sukar"], "지문자": ["Fingerspelling", "Ejaan jari"], "숫자": ["Numbers", "Nombor"], "인사": ["Greetings", "Ucapan"], "일상": ["Daily", "Harian"], "일상 표현": ["Daily expressions", "Ungkapan harian"], "기본 손가락 철자": ["Basic fingerspelling", "Ejaan jari asas"], "완료": ["Done", "Selesai"], "완료 ✓": ["Done ✓", "Selesai ✓"], "진행중": ["In progress", "Sedang berjalan"], "미시작": ["Not started", "Belum bermula"], "설명 없음": ["No description", "Tiada penerangan"], "이 레슨을 삭제하시겠습니까?": ["Delete this lesson?", "Padam pelajaran ini?"], "삭제된 레슨은 복구할 수 없습니다. 연결된 사용자 진행 데이터도 함께 삭제됩니다.": ["Deleted lessons cannot be recovered. Linked user progress is also deleted.", "Pelajaran yang dipadam tidak boleh dipulihkan. Kemajuan pengguna yang berkaitan juga dipadam."], "⚠️ 이 레슨에 연결된 사용자 진행 데이터도 함께 삭제됩니다.": ["⚠️ Linked user progress is also deleted.", "⚠️ Kemajuan pengguna yang berkaitan juga dipadam."], "취소": ["Cancel", "Batal"], "삭제": ["Delete", "Padam"], "홍길동": ["Alex Tan", "Ali Rahman"], "안녕하세요": ["Hello", "Helo"], "감사합니다": ["Thank you", "Terima kasih"], "반갑습니다": ["Nice to meet you", "Selamat berkenalan"], "이름": ["Name", "Nama"], "밥": ["Rice", "Nasi"], "물": ["Water", "Air"]};
+    let LANG = 'ko';
+
+    function uiIcon(n) {
+      return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + UI_ICONS[n] + '</svg>';
+    }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+    async function fetchJson(url) { const r = await fetch(url); return r.json(); }
+
+    const DIFF_EN = { '쉬움': 'Easy', '보통': 'Medium', '어려움': 'Hard' };
+    const DIFF_ORDER = ['쉬움', '보통', '어려움'];
+    const CAT_META = {
+      '지문자': { tile: 'A', color: 'teal', ring: 'var(--teal)' },
+      '숫자': { tile: '1', color: 'blue', ring: 'var(--tile-blue-fg)' },
+      '인사': { tile: '안', color: 'amber', ring: '#E8A200' },
+      '일상': { tile: '밥', color: 'red', ring: 'var(--tile-red-fg)' }
+    };
+    const CAT_COLORS = ['teal', 'blue', 'amber', 'red'];
+    const RING_COLORS = { teal: 'var(--teal)', blue: 'var(--tile-blue-fg)', amber: '#E8A200', red: 'var(--tile-red-fg)' };
+    function catMeta(name, idx) {
+      const m = CAT_META[name];
+      if (m) return m;
+      const color = CAT_COLORS[idx % 4];
+      return { tile: (name || '?').trim().charAt(0), color, ring: RING_COLORS[color] };
+    }
+    function enCat(name) { return (KO_ONLY[name] && KO_ONLY[name][0]) || name; }
+    function lessonTile(name, emoji) { return name && String(name).length <= 3 ? name : emoji; }
+    function ring(pct, color) {
+      const c = 169.6, off = (c * (1 - pct / 100)).toFixed(1);
+      return '<svg class="ring" width="72" height="72" viewBox="0 0 64 64" role="img" aria-label="' + pct + '%"><circle cx="32" cy="32" r="27" fill="none" style="stroke:var(--bar-track)" stroke-width="7"/><circle cx="32" cy="32" r="27" fill="none" style="stroke:' + color + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + c + '" stroke-dashoffset="' + off + '" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-weight="900" font-size="14">' + pct + '%</text></svg>';
+    }
+    function diffRange(lessons) {
+      const idx = lessons.map(l => DIFF_ORDER.indexOf(l.difficulty)).filter(i => i >= 0);
+      if (!idx.length) return null;
+      const a = DIFF_ORDER[Math.min(...idx)], b = DIFF_ORDER[Math.max(...idx)];
+      return a === b ? [a, DIFF_EN[a]] : [a + '~' + b, DIFF_EN[a] + '–' + DIFF_EN[b]];
+    }
+    function renderSteps(el, text) {
+      if (!el) return;
+      const t = (text || '').trim();
+      if (!t) { el.innerHTML = ''; return; }
+      const parts = t.split(/(?<=[.!?。])\s+|\n+/).map(s => s.trim()).filter(Boolean).slice(0, 6);
+      el.innerHTML = parts.map((p, i) => '<div class="step"><div class="step-n">' + (i + 1) + '</div><div class="step-t">' + esc(p) + '</div></div>').join('');
+    }
+    function recPill(on) { const p = document.getElementById('rec-pill'); if (p) p.classList.toggle('on', !!on); }
+
+    function refreshGreeting() {
+      const el = document.getElementById('dash-greeting'); if (!el) return;
+      const n = currentUser && currentUser.username;
+      el.textContent = LANG === 'ko' ? (n ? n + '님, 안녕하세요! / Hello, ' + n + '!' : '안녕하세요! / Hello!')
+        : LANG === 'en' ? (n ? 'Hello, ' + n + '!' : 'Hello!') : (n ? 'Helo, ' + n + '!' : 'Helo!');
+      const sub = document.getElementById('dash-greeting-sub'); if (!sub) return;
+      const now = new Date();
+      const d = now.toLocaleDateString({ ko: 'ko-KR', en: 'en-US', ms: 'ms-MY' }[LANG], { month: 'long', day: 'numeric', weekday: 'long' });
+      sub.textContent = LANG === 'ko' ? d + ' · 오늘도 수어를 연습해볼까요? / Ready to practice today?'
+        : LANG === 'en' ? d + ' · Ready to practice today?' : d + ' · Sedia berlatih hari ini?';
+    }
+
+    /* Korean / English strings are written "한국어 / English".
+       KO shows them as written, EN shows the English half, MS looks the English half up in MS_DICT. */
+    const HANGUL = /[가-힣]/;
+    function normNums(s) { const nums = []; const k = s.replace(/\d+/g, m => { nums.push(m); return '#'; }); return [k, nums]; }
+    function fillNums(t, nums) { let i = 0; return t.replace(/#/g, () => nums[i++] !== undefined ? nums[i - 1] : '#'); }
+    const MS_NORM = {};
+    for (const k in MS_DICT) MS_NORM[normNums(k)[0]] = MS_DICT[k];
+    function msLookup(en) {
+      const [k, nums] = normNums(en);
+      return MS_NORM[k] !== undefined ? fillNums(MS_NORM[k], nums) : null;
+    }
+    function msTr(en) {
+      const core = en.replace(/^[^\p{L}\p{N}#]+/u, ''), pre = en.slice(0, en.length - core.length);
+      const tail = (core.match(/[^\p{L}\p{N}#)!?%.…]+$/u) || [''])[0];
+      const body = tail ? core.slice(0, core.length - tail.length) : core;
+      let r = msLookup(body);
+      if (r === null && body.includes(' · ')) r = body.split(' · ').map(p => msTr(p)).join(' · ');
+      if (r === null && body.includes('–')) r = body.split('–').map(p => msTr(p)).join('–');
+      if (r === null && /: /.test(body)) { const i = body.indexOf(': '); r = msTr(body.slice(0, i)) + ': ' + msTr(body.slice(i + 2)); }
+      if (r === null) return en;
+      return pre + r + tail;
+    }
+    function splitBilingual(t) {
+      const i = t.indexOf(' / ');
+      if (i <= 0) return null;
+      let a = t.slice(0, i), b = t.slice(i + 3), ko, en;
+      if (HANGUL.test(a)) { ko = a; en = b; } else if (HANGUL.test(b)) { ko = b; en = a; } else return null;
+      const pre = (ko.match(/^[^\p{L}\p{N}]+/u) || [''])[0];
+      if (pre && !/^[^\p{L}\p{N}]/u.test(en)) en = pre + en;
+      const post = (en.match(/[→←↗✓]+$/u) || [''])[0];
+      if (post && !/[→←↗✓]$/u.test(ko)) ko = ko.replace(/\s+$/, '') + ' ' + post;
+      return { ko, en };
+    }
+    function trStr(src) {
+      const lead = src.match(/^\s*/)[0], trail = src.match(/\s*$/)[0], t = src.trim();
+      if (!t || LANG === 'ko') return src;
+      const bi = splitBilingual(t);
+      let out;
+      if (bi) { out = LANG === 'en' ? bi.en : msTr(bi.en); }
+      else if (HANGUL.test(t)) {
+        const x = KO_ONLY[t];
+        out = x ? (LANG === 'en' ? x[0] : x[1]) : t;
+      } else { out = LANG === 'ms' ? msTr(t) : t; }
+      return lead + out + trail;
+    }
+    const I18N_SKIP = 'SCRIPT,STYLE,TEXTAREA,CODE';
+    function skipNode(n) {
+      for (let e = n.nodeType === 1 ? n : n.parentElement; e; e = e.parentElement) {
+        if (e.hasAttribute && e.hasAttribute('data-no-i18n')) return true;
+        if (e.classList && (e.classList.contains('tile') || e.classList.contains('sign-thumb') || e.classList.contains('step-t') || e.classList.contains('sign-name'))) return true;
+        if (I18N_SKIP.includes(e.tagName)) return true;
+      }
+      return false;
+    }
+    function i18nText(node) {
+      if (node.__src === undefined || node.nodeValue !== node.__out) node.__src = node.nodeValue;
+      if (skipNode(node)) { node.__out = node.nodeValue; return; }
+      const out = trStr(node.__src);
+      node.__out = out;
+      if (out !== node.nodeValue) node.nodeValue = out;
+    }
+    function i18nAttrs(el) {
+      for (const a of ['placeholder', 'title', 'aria-label']) {
+        if (!el.hasAttribute(a)) continue;
+        const ks = 'data-i18n-' + a, ko = ks + '-out';
+        if (!el.hasAttribute(ks) || el.getAttribute(a) !== el.getAttribute(ko)) el.setAttribute(ks, el.getAttribute(a));
+        const src = el.getAttribute(ks);
+        const out = skipNode(el) ? src : trStr(src);
+        el.setAttribute(ko, out);
+        if (el.getAttribute(a) !== out) el.setAttribute(a, out);
+      }
+    }
+    let i18nBusy = false;
+    function i18nWalk(root) {
+      if (i18nBusy) return;
+      i18nBusy = true;
+      try {
+        if (root.nodeType === 3) { i18nText(root); return; }
+        if (root.nodeType !== 1) return;
+        const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+        let n = root.nodeType === 1 ? root : w.nextNode();
+        i18nAttrs(root);
+        while ((n = w.nextNode())) { if (n.nodeType === 3) i18nText(n); else i18nAttrs(n); }
+      } finally { i18nBusy = false; }
+    }
+    const i18nObserver = new MutationObserver(muts => {
+      if (i18nBusy) return;
+      for (const m of muts) {
+        if (m.type === 'characterData') i18nWalk(m.target);
+        else if (m.type === 'attributes') { if (!i18nBusy) { i18nBusy = true; try { i18nAttrs(m.target); } finally { i18nBusy = false; } } }
+        else m.addedNodes.forEach(n => i18nWalk(n));
+      }
+    });
+    function setLang(l) {
+      LANG = l;
+      try { localStorage.setItem('lang', l); } catch (e) {}
+      document.documentElement.lang = l;
+      document.querySelectorAll('.lang-pill button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
+      i18nWalk(document.body);
+      refreshGreeting();
+    }
+    function startI18n() {
+      let saved = 'ko';
+      try { saved = localStorage.getItem('lang') || 'ko'; } catch (e) {}
+      LANG = ['ko', 'en', 'ms'].includes(saved) ? saved : 'ko';
+      i18nObserver.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'title', 'aria-label'] });
+      setLang(LANG);
+    }
+    function makeLangPill() {
+      const d = document.createElement('div');
+      d.className = 'lang-pill';
+      d.innerHTML = '<button type="button" data-lang="ko">KO</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="ms">MS</button>';
+      d.querySelectorAll('button').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+      return d;
+    }
+
+    /* ── Sign list filter ── */
+    let signFilter = 'all';
+    function filterSigns(f) {
+      if (f) signFilter = f;
+      document.querySelectorAll('#signs-filter button').forEach(b => b.classList.toggle('on', b.dataset.f === signFilter));
+      const q = ((document.getElementById('signs-search') || {}).value || '').trim().toLowerCase();
+      document.querySelectorAll('#sign-list-container .sign-item').forEach(it => {
+        const ok = (signFilter === 'all' || it.dataset.state === signFilter) && (!q || (it.dataset.name || '').includes(q));
+        it.style.display = ok ? '' : 'none';
+      });
+    }
+    async function continueLesson(catId, catName, lessonId) {
+      await showCategory(catId, catName);
+      const t = signNavItems().find(i => i.dataset.lessonId == lessonId);
+      if (t) t.click();
+    }
+    function setLearnMeta(lesson) {
+      const d = lesson.difficulty || '';
+      document.getElementById('learn-sign-sub').innerHTML =
+        '<span>' + esc(currentCategory) + '</span> · <span>난이도 / Level</span>: <span>' + esc(d) + (DIFF_EN[d] ? ' / ' + DIFF_EN[d] : '') + '</span>';
+    }
+    function fillLessonExtras(lesson, emoji) {
+      const tile = lessonTile(lesson.sign_name, emoji);
+      const lt = document.getElementById('learn-tile'); if (lt) lt.textContent = tile;
+      const pe = document.getElementById('practice-emoji'); if (pe) pe.textContent = tile;
+      const pn = document.getElementById('practice-name'); if (pn) pn.textContent = lesson.sign_name;
+      renderSteps(document.getElementById('learn-desc'), lesson.description || '');
+      renderSteps(document.getElementById('practice-steps'), lesson.description || '');
+      const tip = document.getElementById('learn-tip'), tt = document.getElementById('learn-tip-text');
+      if (tip && tt) { tt.textContent = lesson.hint || ''; tip.style.display = lesson.hint ? 'flex' : 'none'; }
+      const kind = document.getElementById('learn-kind');
+      if (kind) {
+        kind.style.display = 'none';
+        getMovingInfo(lesson.lesson_id).then(info => {
+          if (!currentSign || currentSign.lesson_id !== lesson.lesson_id) return;
+          kind.textContent = info && info.moving ? '움직임 수어 / Moving sign' : '정적 수어 / Static sign';
+          kind.style.display = 'inline-block';
+        });
+      }
+    }
+
     function applyTheme(mode) {
       document.body.classList.toggle('dark-mode', mode === 'dark');
       document.documentElement.style.colorScheme = mode;
@@ -4077,33 +4436,32 @@
     function loadTheme() {
       let saved = null;
       try { saved = localStorage.getItem('theme'); } catch (e) {}
-      // add a toggle to every top bar that lacks one; login/signup get a floating one
-      document.querySelectorAll('.topnav').forEach(nav => {
-        if (nav.querySelector('.theme-toggle')) return;
-        const b = document.createElement('button');
-        b.className = 'theme-toggle'; b.type = 'button'; b.onclick = toggleTheme;
-        const av = nav.querySelector('.avatar-btn');
-        let holder = av ? av.parentElement : nav;
-        if (av && holder === nav) {   // avatar sits directly in the bar: group it with the toggle
-          holder = document.createElement('div');
-          holder.style.cssText = 'display:flex;align-items:center;gap:8px;';
-          nav.insertBefore(holder, av);
-          holder.appendChild(av);
+      document.querySelectorAll('.topnav-right').forEach(r => {
+        if (!r.querySelector('.lang-pill')) r.insertBefore(makeLangPill(), r.firstChild);
+        if (!r.querySelector('.theme-toggle')) {
+          const b = document.createElement('button');
+          b.className = 'theme-toggle'; b.type = 'button'; b.onclick = toggleTheme;
+          r.insertBefore(b, r.querySelector('.avatar-btn'));
         }
-        holder.insertBefore(b, av || null);
       });
       ['screen-login', 'screen-signup'].forEach(id => {
-        const sc = document.getElementById(id);
-        if (sc && !sc.querySelector('.theme-toggle')) {
+        const card = document.querySelector('#' + id + ' .auth-card');
+        if (card && !card.querySelector('.lang-chips')) {
+          const w = document.createElement('div'); w.className = 'lang-chips'; w.appendChild(makeLangPill());
+          card.insertBefore(w, card.firstChild);
+        }
+        const right = document.querySelector('#' + id + ' .auth-right');
+        if (right && !right.querySelector('.theme-toggle')) {
           const b = document.createElement('button');
           b.className = 'theme-toggle theme-fab'; b.type = 'button'; b.onclick = toggleTheme;
-          sc.appendChild(b);
+          right.appendChild(b);
         }
       });
       applyTheme(saved === 'dark' ? 'dark' : 'light');
     }
 
     loadTheme();
+    startI18n();
 
     // Handle direct URL hash navigation
     window.addEventListener('load', () => {
