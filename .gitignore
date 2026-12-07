@@ -29,3 +29,9 @@ Thumbs.db
 test_mediapipe.py
 test_webcam.py
 test_hands.py
+
+# Scratch / local-only work
+scratch/
+lesson_transfer_backups/
+static/uploads/shared/
+*.pkl
