@@ -1,0 +1,20 @@
+{
+  "format": "fyp-static-lesson",
+  "version": 1,
+  "kind": "moving",
+  "identity": {
+    "language": "ASL",
+    "category": "지문자",
+    "sign_name": "Z"
+  },
+  "category_description": "Basic Fingerspelling",
+  "lesson": {
+    "sign_name": "Z",
+    "difficulty": "보통",
+    "video_url": null,
+    "image_url": null,
+    "description": "Point your index finger forward and draw the letter \"Z\" in the air: a line across, a diagonal down, and another line across.\n\n검지를 앞으로 향하게 하고, 공중에 \"Z\"를 그립니다. 가로선을 긋고, 대각선으로 내려온 뒤, 다시 가로선을 긋습니다.",
+    "hint": "moving sign"
+  },
+  "assets": []
+}
