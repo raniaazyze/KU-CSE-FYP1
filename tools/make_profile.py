@@ -29,7 +29,11 @@ TIP_PAIRS = {'thumb-index': (4, 8), 'thumb-middle': (4, 12), 'thumb-ring': (4, 1
              # Crossed fingers (R): the middle fingertip lies over the index finger's middle joint.
              'middle-tip-index-pip': (12, 6), 'index-tip-middle-pip': (8, 10),
              # Reach of the index fingertip from the wrist (X: the hooked finger is held out, not tucked in).
-             'wrist-index-tip': (0, 8)}
+             'wrist-index-tip': (0, 8),
+             # Thumb tucked between the fingers (N): thumb tip stays close to the middle finger's base joint.
+             'thumb-middle-base': (4, 9),
+             # P rests the thumb on the middle finger's middle joint; Q holds it away (separates P from Q).
+             'thumb-middle-pip': (4, 10)}
 BACKUP_DIR = ROOT / 'lesson_transfer_backups'
 
 

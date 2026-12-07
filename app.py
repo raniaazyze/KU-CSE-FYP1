@@ -25,6 +25,7 @@ from werkzeug.utils import secure_filename
 from gesture_utils import compare, average, validate, compare_sequence, LandmarkError
 
 from static_recognition import compare_lesson
+from moving_signs import compare_moving, moving_profile_for
 
 import config
 
@@ -657,6 +658,55 @@ def score_dtw_experiment():
         return jsonify({'results': results})
     except (LandmarkError, TypeError, KeyError) as error:
         return jsonify({'error': str(error)}), 400
+
+# ── MOVING SIGNS (J, Z): LIVE LESSON FLOW ──
+# The practice page asks whether a lesson is a moving sign; if so it records a short
+# burst of landmark frames in the browser and posts them here. Profiles are keyed by
+# sign name in recognition/moving_profiles.json (not by lesson ID).
+def _lesson_sign_name(lesson_id):
+    cur = mysql.connection.cursor()
+    cur.execute("SELECT sign_name FROM LESSONS WHERE lesson_id = %s", (lesson_id,))
+    row = cur.fetchone()
+    cur.close()
+    return row[0] if row else None
+
+@app.route('/api/moving-profile/<int:lesson_id>', methods=['GET'])
+def get_moving_profile(lesson_id):
+    try:
+        name = _lesson_sign_name(lesson_id)
+        profile = moving_profile_for(name) if name else None
+        return jsonify({'moving': profile is not None, 'sign_name': name,
+                        'record_seconds': (profile or {}).get('record_seconds', 3.0)})
+    except Exception as e:
+        return jsonify({'moving': False, 'error': str(e)}), 500
+
+@app.route('/api/analyze-sequence', methods=['POST'])
+def analyze_sequence():
+    try:
+        data = get_json_body()
+        missing = require_fields(data, ['lesson_id', 'frames'])
+        if missing:
+            return error_response(f'{missing} is required / {missing}이(가) 필요합니다')
+        name = _lesson_sign_name(data['lesson_id'])
+        profile = moving_profile_for(name) if name else None
+        if profile is None:
+            return jsonify({'error': 'This lesson has no moving-sign profile.'}), 404
+        frames = data['frames']
+        if not isinstance(frames, list) or len(frames) > 200:
+            return jsonify({'error': 'Send between 1 and 200 frames.'}), 400
+        try:
+            result = compare_moving(frames, profile)
+        except LandmarkError as error:
+            return jsonify({'detected': True, 'scorable': False, 'score': None,
+                            'passed': False, 'message': str(error)}), 422
+        return app.response_class(
+            response=json.dumps({'detected': True, 'scorable': True, **result,
+                                 'message': '정답! / Correct!' if result['passed'] else '다시 시도 / Try Again'},
+                                ensure_ascii=False),
+            status=200, mimetype='application/json')
+    except Exception as e:
+        print(f"Sequence analysis error: {e}")
+        return jsonify({'error': str(e)}), 500
 
 # ── ANALYZE GESTURE FROM WEBCAM FRAME ──
 @app.route('/api/analyze', methods=['POST'])

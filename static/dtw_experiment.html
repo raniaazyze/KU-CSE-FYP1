@@ -45,10 +45,21 @@ body{font:16px/1.55 system-ui,sans-serif;background:#f4f7fa;color:#182b3a;margin
 <div class="row"><button id="export">Download experiment JSON</button><label>Reopen an experiment <input id="import" type="file" accept=".json,application/json"></label></div>
 <p><button id="reset">Start a new experiment</button></p>
 </section></main>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
 <script>
 'use strict';
 const STORAGE_KEY = 'dtw-experiment-v1';
-const RECORD_MS = 2000, FRAME_INTERVAL_MS = 150, LEAD_IN_MS = 1200;
+const RECORD_MS = 3000, FRAME_INTERVAL_MS = 150, LEAD_IN_MS = 1500;
+// Landmarks are found in the browser (like the practice page) so a recording gets ~15-20 frames a second;
+// sending every frame to the server gave only 7-10 frames, too few to trace a fingertip path.
+let browserHands=null, browserLatest=null;
+function ensureBrowserHands() {
+  if (browserHands || typeof Hands==="undefined") return browserHands;
+  browserHands=new Hands({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/hands/${f}`});
+  browserHands.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:0.7,minTrackingConfidence:0.5});
+  browserHands.onResults(r=>{browserLatest=(r.multiHandLandmarks&&r.multiHandLandmarks.length)?r.multiHandLandmarks[0].map(p=>({x:p.x,y:p.y,z:p.z})):null;});
+  return browserHands;
+}
 const $ = id => document.getElementById(id);
 let state = freshState();
 let stream = null;
@@ -101,11 +112,24 @@ async function recordSequence(buttonEl) {
     let elapsed=0;
     while (elapsed < RECORD_MS) {
       buttonEl.textContent=`Recording… ${Math.ceil((RECORD_MS-elapsed)/1000)}s (${frames.length} frames)`;
+      if (!previewImage) {
+        const pc=document.createElement('canvas'); pc.width=video.videoWidth; pc.height=video.videoHeight;
+        pc.getContext('2d').drawImage(video,0,0); previewImage=pc.toDataURL('image/jpeg',0.7);
+      }
+      if (ensureBrowserHands()) {
+        try {
+          browserLatest=null;
+          await browserHands.send({image:video});
+          if (browserLatest) {validateLandmarks(browserLatest); frames.push(browserLatest.map(p=>({...p})));}
+          else noHandCount++;
+        } catch(e) { errorCount++; lastError=e.message; console.warn('browser hand detection failed:', e); }
+        elapsed=performance.now()-start;
+        continue;
+      }
       const canvas=document.createElement('canvas');
       canvas.width=video.videoWidth; canvas.height=video.videoHeight;
       canvas.getContext('2d').drawImage(video,0,0);
       const image=canvas.toDataURL('image/jpeg',0.7);
-      if (!previewImage) previewImage=image;
       try {
         const data=await api('/extract-landmarks',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image})});
         if (data.detected) {validateLandmarks(data.landmarks); frames.push(data.landmarks);}

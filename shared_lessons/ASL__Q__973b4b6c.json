@@ -1,0 +1,192 @@
+{
+  "format": "fyp-static-lesson",
+  "version": 1,
+  "identity": {
+    "language": "ASL",
+    "category": "지문자",
+    "sign_name": "Q"
+  },
+  "category_description": "Basic Fingerspelling",
+  "lesson": {
+    "sign_name": "Q",
+    "difficulty": "어려움",
+    "video_url": null,
+    "image_url": null,
+    "description": "Point your hand downward, extend your index finger and thumb toward the floor with a small gap between them, and curl your other fingers into your palm.\n\n손을 아래쪽으로 향하게 하고, 검지와 엄지를 바닥 쪽으로 펴서 서로 약간 떨어뜨리고, 나머지 손가락은 손바닥 안으로 말아 줍니다.",
+    "hint": ""
+  },
+  "gesture": {
+    "sign_name": "Q",
+    "category": "지문자",
+    "hand": "right",
+    "landmarks": [
+      {
+        "id": 0,
+        "x": 0.5242,
+        "y": 0.5395,
+        "z": 0
+      },
+      {
+        "id": 1,
+        "x": 0.4552,
+        "y": 0.5412,
+        "z": -0.0574
+      },
+      {
+        "id": 2,
+        "x": 0.3973,
+        "y": 0.544,
+        "z": -0.1042
+      },
+      {
+        "id": 3,
+        "x": 0.3631,
+        "y": 0.5803,
+        "z": -0.1442
+      },
+      {
+        "id": 4,
+        "x": 0.34,
+        "y": 0.6218,
+        "z": -0.1823
+      },
+      {
+        "id": 5,
+        "x": 0.422,
+        "y": 0.3309,
+        "z": -0.0908
+      },
+      {
+        "id": 6,
+        "x": 0.3857,
+        "y": 0.4325,
+        "z": -0.1427
+      },
+      {
+        "id": 7,
+        "x": 0.3787,
+        "y": 0.5274,
+        "z": -0.1785
+      },
+      {
+        "id": 8,
+        "x": 0.379,
+        "y": 0.5758,
+        "z": -0.1998
+      },
+      {
+        "id": 9,
+        "x": 0.4851,
+        "y": 0.3243,
+        "z": -0.0888
+      },
+      {
+        "id": 10,
+        "x": 0.446,
+        "y": 0.4459,
+        "z": -0.1301
+      },
+      {
+        "id": 11,
+        "x": 0.4325,
+        "y": 0.5177,
+        "z": -0.1449
+      },
+      {
+        "id": 12,
+        "x": 0.4287,
+        "y": 0.5342,
+        "z": -0.154
+      },
+      {
+        "id": 13,
+        "x": 0.5402,
+        "y": 0.3595,
+        "z": -0.0913
+      },
+      {
+        "id": 14,
+        "x": 0.4986,
+        "y": 0.4814,
+        "z": -0.123
+      },
+      {
+        "id": 15,
+        "x": 0.4796,
+        "y": 0.5308,
+        "z": -0.1162
+      },
+      {
+        "id": 16,
+        "x": 0.4723,
+        "y": 0.5302,
+        "z": -0.1104
+      },
+      {
+        "id": 17,
+        "x": 0.5799,
+        "y": 0.4099,
+        "z": -0.1003
+      },
+      {
+        "id": 18,
+        "x": 0.5468,
+        "y": 0.5075,
+        "z": -0.1195
+      },
+      {
+        "id": 19,
+        "x": 0.5307,
+        "y": 0.5421,
+        "z": -0.1103
+      },
+      {
+        "id": 20,
+        "x": 0.5246,
+        "y": 0.5386,
+        "z": -0.1011
+      }
+    ]
+  },
+  "recognition_profile": {
+    "enabled": true,
+    "sign_name": "Q",
+    "method": "angles",
+    "slope": 1,
+    "threshold": 45.0,
+    "reference": {
+      "angles": [
+        129.28436524873524,
+        167.55509012254865,
+        166.63020264050195,
+        176.31990915577884,
+        152.20450210107995,
+        84.17478338048156,
+        127.03010073803807,
+        73.84205954317868,
+        125.12864165275627,
+        81.50677803437739
+      ],
+      "reference_method": "mean_joint_angles"
+    },
+    "reference_hand": "left",
+    "capture_count": 5,
+    "source": "Five reference captures from lesson-41-Q_experiment.json",
+    "evaluation_scope": "Left-hand Q profile from five captures; not yet validated against look-alike wrong poses.",
+    "tip_contact_check": {
+      "enabled": true,
+      "version": 1,
+      "name": "thumb_middle_pip_tip_gap",
+      "landmarks": [
+        4,
+        10
+      ],
+      "lower_limit": 0.662900655833988,
+      "reference_minima": 0.6929006558339881,
+      "additive_margin": 0.03,
+      "construction": "Smallest thumb-middle-pip tip gap across the five references minus a provisional margin, in palm-length units (the tips must stay apart).",
+      "validation_scope": "Limit built from the five references only; fresh-data evaluation pending."
+    }
+  },
+  "assets": []
+}

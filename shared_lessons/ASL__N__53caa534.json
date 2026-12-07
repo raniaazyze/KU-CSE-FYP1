@@ -1,0 +1,192 @@
+{
+  "format": "fyp-static-lesson",
+  "version": 1,
+  "identity": {
+    "language": "ASL",
+    "category": "지문자",
+    "sign_name": "N"
+  },
+  "category_description": "Basic Fingerspelling",
+  "lesson": {
+    "sign_name": "N",
+    "difficulty": "어려움",
+    "video_url": null,
+    "image_url": null,
+    "description": "Make a fist with your dominant hand, fold your index and middle fingers down over your thumb so the thumb is tucked underneath, and keep your ring and little fingers curled in.\n\n주로 사용하는 손으로 주먹을 쥐고, 검지와 중지를 엄지 위로 덮어 엄지가 아래에 숨도록 하며, 약지와 새끼손가락은 안으로 말아 줍니다.",
+    "hint": ""
+  },
+  "gesture": {
+    "sign_name": "N",
+    "category": "지문자",
+    "hand": "right",
+    "landmarks": [
+      {
+        "id": 0,
+        "x": 0.5424,
+        "y": 0.6773,
+        "z": 0
+      },
+      {
+        "id": 1,
+        "x": 0.4921,
+        "y": 0.6068,
+        "z": -0.0085
+      },
+      {
+        "id": 2,
+        "x": 0.4844,
+        "y": 0.4967,
+        "z": -0.0092
+      },
+      {
+        "id": 3,
+        "x": 0.5172,
+        "y": 0.4204,
+        "z": -0.0149
+      },
+      {
+        "id": 4,
+        "x": 0.5493,
+        "y": 0.3656,
+        "z": -0.0168
+      },
+      {
+        "id": 5,
+        "x": 0.5102,
+        "y": 0.4357,
+        "z": 0.0243
+      },
+      {
+        "id": 6,
+        "x": 0.5044,
+        "y": 0.3593,
+        "z": -0.0157
+      },
+      {
+        "id": 7,
+        "x": 0.4899,
+        "y": 0.3969,
+        "z": -0.0375
+      },
+      {
+        "id": 8,
+        "x": 0.4906,
+        "y": 0.4463,
+        "z": -0.0437
+      },
+      {
+        "id": 9,
+        "x": 0.5529,
+        "y": 0.439,
+        "z": 0.0123
+      },
+      {
+        "id": 10,
+        "x": 0.5445,
+        "y": 0.3391,
+        "z": -0.0363
+      },
+      {
+        "id": 11,
+        "x": 0.5213,
+        "y": 0.4111,
+        "z": -0.0501
+      },
+      {
+        "id": 12,
+        "x": 0.525,
+        "y": 0.4669,
+        "z": -0.0417
+      },
+      {
+        "id": 13,
+        "x": 0.5939,
+        "y": 0.4627,
+        "z": -0.0065
+      },
+      {
+        "id": 14,
+        "x": 0.5726,
+        "y": 0.4119,
+        "z": -0.0517
+      },
+      {
+        "id": 15,
+        "x": 0.5521,
+        "y": 0.4988,
+        "z": -0.0398
+      },
+      {
+        "id": 16,
+        "x": 0.5612,
+        "y": 0.5376,
+        "z": -0.0147
+      },
+      {
+        "id": 17,
+        "x": 0.6363,
+        "y": 0.4987,
+        "z": -0.0266
+      },
+      {
+        "id": 18,
+        "x": 0.6045,
+        "y": 0.4587,
+        "z": -0.0471
+      },
+      {
+        "id": 19,
+        "x": 0.5882,
+        "y": 0.5154,
+        "z": -0.0305
+      },
+      {
+        "id": 20,
+        "x": 0.5978,
+        "y": 0.5376,
+        "z": -0.0096
+      }
+    ]
+  },
+  "recognition_profile": {
+    "enabled": true,
+    "sign_name": "N",
+    "method": "angles",
+    "slope": 1,
+    "threshold": 50.0,
+    "reference": {
+      "angles": [
+        150.43216851931953,
+        162.76078753743576,
+        77.21661586412844,
+        154.87904467570547,
+        61.61380144399461,
+        148.38167459582002,
+        73.96464098278139,
+        140.21475880042277,
+        89.6087936644571,
+        127.27661552041563
+      ],
+      "reference_method": "mean_joint_angles"
+    },
+    "reference_hand": "left",
+    "capture_count": 5,
+    "source": "Five reference captures from lesson-39-N_experiment.json",
+    "evaluation_scope": "Left-hand N profile from five captures; not yet validated against look-alike wrong poses.",
+    "tip_contact_check": {
+      "enabled": true,
+      "version": 1,
+      "name": "thumb_middle_base_tip_gap",
+      "landmarks": [
+        4,
+        9
+      ],
+      "upper_limit": 0.4054890088443344,
+      "reference_maxima": 0.35548900884433443,
+      "additive_margin": 0.05,
+      "construction": "Largest thumb-middle-base tip gap across the five references plus a provisional margin, in palm-length units.",
+      "validation_scope": "Limit built from the five references only; fresh-data evaluation pending."
+    }
+  },
+  "assets": []
+}
