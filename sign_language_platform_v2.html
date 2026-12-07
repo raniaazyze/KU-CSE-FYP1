@@ -21,29 +21,35 @@
     }
 
     :root {
-      --navy: #001C3D;
-      --navy-mid: #002B5B;
-      --navy-light: #003875;
-      --teal: #40E0D0;
-      --teal-dim: rgba(64, 224, 208, 0.15);
-      --teal-border: rgba(64, 224, 208, 0.25);
-      --yellow: #FFD700;
-      --yellow-dim: rgba(255, 215, 0, 0.12);
-      --yellow-border: rgba(255, 215, 0, 0.4);
-      --green-ok: #2ECC71;
-      --green-ok-dim: rgba(46, 204, 113, 0.15);
-      --red-err: #E74C3C;
-      --red-err-dim: rgba(231, 76, 60, 0.15);
-      --text-bright: #F0FAF5;
-      --text-mid: #9EC4B0;
-      --text-dim: #5A7A68;
-      --border-faint: rgba(64, 224, 208, 0.12);
-      --border-mid: rgba(64, 224, 208, 0.25);
+      /* Friendly light theme (default). Dark overrides: body.dark-mode */
+      --navy: #F3F7FB;
+      --navy-mid: #FFFFFF;
+      --navy-light: #E6EDF5;
+      --teal: #0F766E;
+      --teal-dim: rgba(15, 118, 110, 0.10);
+      --teal-border: rgba(15, 118, 110, 0.30);
+      --yellow: #F59E0B;
+      --yellow-dim: rgba(245, 158, 11, 0.14);
+      --yellow-border: rgba(245, 158, 11, 0.45);
+      --amber-text: #92400E;
+      --green-ok: #15803D;
+      --green-ok-dim: rgba(21, 128, 61, 0.12);
+      --red-err: #DC2626;
+      --red-err-dim: rgba(220, 38, 38, 0.10);
+      --text-bright: #12263F;
+      --text-mid: #506478;
+      --text-dim: #6B7C8E;
+      --border-faint: rgba(18, 38, 63, 0.08);
+      --border-mid: rgba(18, 38, 63, 0.16);
+      --shadow: 0 1px 2px rgba(18, 38, 63, 0.05), 0 6px 18px -8px rgba(18, 38, 63, 0.12);
+      --shadow-lg: 0 10px 30px -12px rgba(18, 38, 63, 0.28);
       --mono: 'DM Mono', monospace;
-      --sans: 'Noto Sans KR', sans-serif;
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
+      --sans: 'Noto Sans KR', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      color-scheme: light;
     }
 
     body {
@@ -1204,27 +1210,125 @@
       border-radius: var(--radius-md);
     }
 
-    /* ── LIGHT MODE ── */
-    body.light-mode {
-      --navy: #F0F4F8;
-      --navy-mid: #E2E8F0;
-      --navy-light: #CBD5E0;
-      --teal: #0097A7;
-      --teal-dim: rgba(0, 151, 167, 0.15);
-      --teal-border: rgba(0, 151, 167, 0.25);
-      --yellow: #F59E0B;
-      --yellow-dim: rgba(245, 158, 11, 0.12);
-      --yellow-border: rgba(245, 158, 11, 0.4);
-      --green-ok: #059669;
-      --green-ok-dim: rgba(5, 150, 105, 0.15);
-      --red-err: #DC2626;
-      --red-err-dim: rgba(220, 38, 38, 0.15);
-      --text-bright: #1A202C;
-      --text-mid: #4A5568;
-      --text-dim: #718096;
-      --border-faint: rgba(0, 151, 167, 0.12);
-      --border-mid: rgba(0, 151, 167, 0.25);
+    /* ── DARK THEME ── */
+    body.dark-mode {
+      --navy: #0B1626;
+      --navy-mid: #13233A;
+      --navy-light: #1B3250;
+      --teal: #2DD4BF;
+      --teal-dim: rgba(45, 212, 191, 0.13);
+      --teal-border: rgba(45, 212, 191, 0.32);
+      --yellow: #FBBF24;
+      --yellow-dim: rgba(251, 191, 36, 0.12);
+      --yellow-border: rgba(251, 191, 36, 0.40);
+      --amber-text: #FBBF24;
+      --green-ok: #34D399;
+      --green-ok-dim: rgba(52, 211, 153, 0.14);
+      --red-err: #F87171;
+      --red-err-dim: rgba(248, 113, 113, 0.14);
+      --text-bright: #EAF2FA;
+      --text-mid: #A9BCCF;
+      --text-dim: #7B8FA5;
+      --border-faint: rgba(255, 255, 255, 0.08);
+      --border-mid: rgba(255, 255, 255, 0.16);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 22px -10px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 14px 34px -14px rgba(0, 0, 0, 0.7);
+      color-scheme: dark;
     }
+
+    /* ── FRIENDLY STYLE (shared by light and dark) ── */
+    body { -webkit-font-smoothing: antialiased; transition: background 0.2s, color 0.2s; }
+    .topnav { background: var(--navy-mid); box-shadow: var(--shadow); }
+    .logo { font-family: var(--sans); font-weight: 900; font-size: 15px; letter-spacing: 0; }
+    .nav-btn { font-size: 13px; font-weight: 500; color: var(--text-mid); border-radius: 999px; padding: 8px 14px; }
+    .nav-btn:hover { background: var(--teal-dim); color: var(--teal); }
+    .section-title { font-size: 13px; font-weight: 700; letter-spacing: 0.02em; text-transform: none; }
+    .login-card { border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); }
+    .progress-item, .sign-item, .ref-box, .learn-desc, .vfb-banner.neutral { box-shadow: var(--shadow); }
+    .field-input { border-radius: var(--radius-sm); background: var(--navy-mid); }
+    .field-input:focus { box-shadow: 0 0 0 3px var(--teal-dim); }
+    .btn-primary, .btn-capture, .btn-sec, .sign-nav button { border-radius: 999px; }
+    .btn-primary { color: #12263F; box-shadow: 0 8px 18px -8px var(--yellow-border); }
+    .btn-capture { box-shadow: 0 8px 18px -8px var(--teal-border); font-size: 15px; }
+    .btn-capture:hover, .btn-primary:hover { opacity: 1; transform: translateY(-1px); }
+    .sign-nav button { box-shadow: var(--shadow); }
+    .hint-text { color: var(--amber-text); }
+    .back-btn { font-size: 13px; font-weight: 500; }
+    .theme-toggle { background: transparent; border: 1px solid var(--border-mid); border-radius: 999px;
+      width: 36px; height: 36px; cursor: pointer; font-size: 15px; color: var(--text-mid); line-height: 1; }
+    .theme-toggle:hover { background: var(--teal-dim); }
+    .theme-fab { position: fixed; top: 14px; right: 14px; z-index: 50; background: var(--navy-mid); box-shadow: var(--shadow); }
+
+    /* ── PRACTICE LAYOUT ── */
+    #screen-practice .content, #screen-learn .content { width: 100%; max-width: 1040px; margin: 0 auto; }
+    .practice-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+    .practice-col { display: flex; flex-direction: column; min-width: 0; }
+    .practice-cam { position: relative; width: 100%; max-width: 560px; aspect-ratio: 1 / 1; margin: 0 auto 16px; }
+    .practice-cam video, .practice-cam #landmark-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; border-radius: var(--radius-xl);
+    }
+    .practice-cam video { object-fit: cover; background: var(--navy-light); border: 1px solid var(--border-mid); box-shadow: var(--shadow-lg); }
+    .cam-chip { position: absolute; z-index: 10; background: var(--navy-mid); border: 1px solid var(--border-mid);
+      box-shadow: var(--shadow); font-size: 11px; padding: 5px 12px; border-radius: 999px; }
+    .practice-col .vfb-banner { padding: 20px 22px; border-radius: var(--radius-lg); }
+    .practice-col .vfb-score { font-size: 34px; }
+    @media (max-width: 900px) { .practice-grid { grid-template-columns: 1fr; gap: 14px; } }
+
+
+    /* ── FRIENDLY: PAGE LAYOUTS ── */
+    .screen .content { width: 100%; max-width: 1040px; margin: 0 auto; }
+    /* dashboard / progress */
+    .greeting { font-size: 28px; letter-spacing: -0.01em; }
+    .greeting-sub { font-size: 14px; }
+    .stat-row { gap: 16px; }
+    .stat-card { border-radius: var(--radius-lg); padding: 20px 14px; box-shadow: var(--shadow); }
+    .stat-icon { width: 46px; height: 46px; border-radius: 50%; background: var(--teal-dim);
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-size: 22px; }
+    .stat-val { font-family: var(--sans); font-weight: 900; font-size: 30px; color: var(--teal); }
+    .stat-lbl { font-size: 11px; }
+    .progress-item { border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 16px 18px; margin-bottom: 0; }
+    .progress-item:hover, .sign-item:hover, .cat-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+    .progress-icon { width: 48px; height: 48px; border-radius: 14px; background: var(--teal-dim); border: none; }
+    .progress-name { font-size: 15px; }
+    .progress-pct { font-family: var(--sans); font-weight: 700; color: var(--teal); }
+    .bar-bg { background: var(--navy-light); height: 8px; border-radius: 99px; }
+    .bar-fill { height: 8px; border-radius: 99px; background: linear-gradient(90deg, var(--teal), var(--green-ok)); }
+    .btn-all { border-radius: 999px; padding: 14px; background: var(--navy-mid); box-shadow: var(--shadow); }
+    #dashboard-category-list, #progress-list { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+    /* lessons */
+    .cat-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .cat-card { border-radius: var(--radius-lg); padding: 22px 18px; box-shadow: var(--shadow); }
+    .cat-emoji { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center;
+      background: var(--teal-dim); border-radius: 16px; font-size: 28px; margin-bottom: 14px; }
+    .cat-badge.started { color: var(--amber-text); }
+    .cat-name { font-size: 16px; }
+    .cat-sub { font-size: 12px; }
+    /* sign list */
+    .sign-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+    .sign-item { border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+    .sign-thumb { width: 52px; height: 52px; border-radius: 14px; background: var(--teal-dim); border: none; }
+    .sign-name { font-size: 16px; }
+    /* learn */
+    .learn-title { font-size: 30px; }
+    .learn-meta { font-size: 13px; }
+    .learn-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+    .demo-frame { border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); margin-bottom: 0; }
+    .learn-desc { border-radius: var(--radius-lg); font-size: 15px; line-height: 1.8; padding: 20px 22px; box-shadow: var(--shadow); }
+    .btn-practice { border-radius: 999px; box-shadow: 0 8px 18px -8px var(--teal-border); font-size: 15px; }
+    @media (max-width: 900px) { .learn-grid { grid-template-columns: 1fr; gap: 16px; } }
+
+    /* admin */
+    .logo span { color: var(--amber-text) !important; font-weight: 700; }
+    .admin-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+    .admin-card { border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 22px 18px; }
+    .admin-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+    .admin-card-icon { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center;
+      background: var(--yellow-dim); border-radius: 16px; font-size: 24px; margin-bottom: 14px; }
+    .admin-card-title { font-size: 16px; }
+    #screen-admin-add-sign .login-card, #screen-admin-edit-sign .login-card { max-width: 760px !important; margin: 0 auto; }
+    #screen-admin-add-sign .section-title, #screen-admin-edit-sign .section-title { max-width: 760px; margin-left: auto; margin-right: auto; }
+    #screen-admin-add-sign .back-btn, #screen-admin-edit-sign .back-btn { display: flex; width: 100%; justify-content: flex-start; max-width: 760px; margin-left: auto; margin-right: auto; }
+    .field-label { font-size: 12px; font-weight: 700; letter-spacing: 0.02em; text-transform: none; color: var(--text-mid); }
 
     /* ── MOBILE RESPONSIVE ── */
     @media (max-width: 600px) {
@@ -1259,17 +1363,6 @@
 
       .stat-lbl {
         font-size: 9px;
-      }
-
-      /* Full width webcam on mobile */
-      #screen-practice .content>div[style*="500px"] {
-        width: 100% !important;
-      }
-
-      #webcam-video,
-      #landmark-canvas {
-        width: 100% !important;
-        height: auto !important;
       }
 
       /* Stack category grid */
@@ -1427,11 +1520,7 @@
           <button class="nav-btn" onclick="goTo('progress')"><span class="nav-icon">📊</span>진행도</button>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <button class="theme-toggle" onclick="toggleTheme()" style="background:transparent;border:1px solid var(--border-faint);
-        border-radius:var(--radius-sm);padding:5px 8px;color:var(--text-dim);
-        font-size:14px;cursor:pointer;transition:all 0.15s;">
-            🌙
-          </button>
+          <button class="theme-toggle" onclick="toggleTheme()"></button>
           <div class="avatar-btn" id="dash-avatar" onclick="goTo('dashboard')">유</div>
         </div>
       </div>
@@ -1478,11 +1567,7 @@
           <button class="nav-btn active">🛡 관리자</button>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <button class="theme-toggle" onclick="toggleTheme()" style="background:transparent;border:1px solid var(--border-faint);
-        border-radius:var(--radius-sm);padding:5px 8px;color:var(--text-dim);
-        font-size:14px;cursor:pointer;transition:all 0.15s;">
-            🌙
-          </button>
+          <button class="theme-toggle" onclick="toggleTheme()"></button>
           <div class="avatar-btn"
             style="background:rgba(255,215,0,0.15);border-color:rgba(255,215,0,0.4);color:var(--yellow);">A</div>
         </div>
@@ -1668,6 +1753,7 @@
           <div class="learn-title" id="learn-sign-name">HELLO</div>
         </div>
         <div class="learn-meta" id="learn-sign-sub">인사 표현 · 난이도: 쉬움 / Greetings · Easy</div>
+        <div class="learn-grid">
         <div class="demo-frame" id="demo-frame">
           <div class="mode-badge">학습 모드 / Learn</div>
           <!-- Video player (hidden by default) -->
@@ -1683,10 +1769,13 @@
             <div class="demo-label">▶ 시연 영상/이미지 영역 / Demo Area</div>
           </div>
         </div>
+        <div>
         <div class="learn-desc" id="learn-desc">손을 위로 들어 좌우로 흔드세요. 상대방을 향해 밝게 인사하는 동작입니다.</div>
         <button class="btn-practice" onclick="goTo('practice')">
           <span>연습 시작하기</span><span style="opacity:0.7;">/ Start Practice →</span>
         </button>
+        </div>
+        </div>
       </div>
     </div>
 
@@ -1704,38 +1793,29 @@
         <div class="sign-nav"><button id="practice-prev" onclick="navigateSign(-1)">← 이전 / Previous</button><button id="practice-next" onclick="navigateSign(1)">다음 / Next →</button></div>
         <div class="section-title" id="practice-title">연습 / Practice: HELLO</div>
 
+        <div class="practice-grid">
+        <div class="practice-col">
         <!-- WEBCAM -->
-        <div style="display:flex;justify-content:center;margin-bottom:14px;">
-          <div style="position:relative;width:500px;height:500px;">
-            <video id="webcam-video" autoplay playsinline style="width:500px;height:500px;object-fit:cover;
-          border-radius:var(--radius-lg);
-          border:1px solid var(--border-mid);
-          background:var(--navy-mid);
-          position:absolute;top:0;left:0;">
-            </video>
-            <!-- Overlay canvas for drawing landmarks -->
-            <canvas id="landmark-canvas" style="position:absolute;top:0;left:0;
-          width:500px;height:500px;
-          border-radius:var(--radius-lg);
-          pointer-events:none;">
-            </canvas>
-            <!-- Hidden canvas for capture -->
-            <canvas id="webcam-canvas" style="display:none;"></canvas>
-            <div style="position:absolute;bottom:10px;right:10px;
-          background:rgba(0,28,61,0.85);border:1px solid var(--border-faint);
-          color:var(--teal);font-size:9px;padding:3px 9px;
-          border-radius:var(--radius-sm);font-family:var(--mono);z-index:10;">
-              MediaPipe Live
-            </div>
-            <div id="webcam-status" style="position:absolute;top:10px;left:10px;
-          background:rgba(0,28,61,0.85);border:1px solid var(--border-faint);
-          color:var(--text-dim);font-size:11px;padding:4px 10px;
-          border-radius:var(--radius-sm);z-index:10;">
-              📷 카메라 시작 중... / Starting camera...
-            </div>
+        <div class="practice-cam">
+          <video id="webcam-video" autoplay playsinline></video>
+          <!-- Overlay canvas for drawing landmarks -->
+          <canvas id="landmark-canvas" style="pointer-events:none;"></canvas>
+          <!-- Hidden canvas for capture -->
+          <canvas id="webcam-canvas" style="display:none;"></canvas>
+          <div class="cam-chip" style="bottom:12px;right:12px;color:var(--teal);font-family:var(--mono);font-size:10px;">MediaPipe Live</div>
+          <div id="webcam-status" class="cam-chip" style="top:12px;left:12px;color:var(--text-mid);">
+            📷 카메라 시작 중... / Starting camera...
           </div>
         </div>
-
+        <div class="btn-row">
+          <button class="btn-capture" onclick="doCapture()">
+            📸 캡처 / Capture
+          </button>
+          <button class="btn-sec" onclick="resetPractice()">↺ 리셋</button>
+          <button class="btn-sec" onclick="stopWebcam(); goTo('learn')">← 학습</button>
+        </div>
+        </div>
+        <div class="practice-col">
         <!-- ATTEMPT TRACKER -->
         <div class="attempt-row">
           <div class="attempt-label">시도 기록 / Attempts</div>
@@ -1782,12 +1862,7 @@
           <div class="vfb-score neutral" id="vfb-score">—</div>
         </div>
 
-        <div class="btn-row">
-          <button class="btn-capture" onclick="doCapture()">
-            📸 캡처 / Capture
-          </button>
-          <button class="btn-sec" onclick="resetPractice()">↺ 리셋</button>
-          <button class="btn-sec" onclick="stopWebcam(); goTo('learn')">← 학습</button>
+        </div>
         </div>
         <details id="practice-diagnostics" style="display:none;margin-top:20px;border:1px solid var(--border-faint);padding:14px;border-radius:12px;">
           <summary>실험 기록 / Test recording</summary>
@@ -3984,27 +4059,48 @@
       });
     }
 
-    function toggleTheme() {
-      const body = document.body;
-      const isLight = body.classList.contains('light-mode');
+    function applyTheme(mode) {
+      document.body.classList.toggle('dark-mode', mode === 'dark');
+      document.documentElement.style.colorScheme = mode;
+      document.querySelectorAll('.theme-toggle').forEach(btn => {
+        btn.textContent = mode === 'dark' ? '☀️' : '🌙';
+        btn.title = mode === 'dark' ? 'Light mode' : 'Dark mode';
+      });
+    }
 
-      if (isLight) {
-        body.classList.remove('light-mode');
-        document.querySelectorAll('.theme-toggle-btn').forEach(btn => btn.textContent = '🌙');
-        localStorage.setItem('theme', 'dark');
-      } else {
-        body.classList.add('light-mode');
-        document.querySelectorAll('.theme-toggle-btn').forEach(btn => btn.textContent = '☀️');
-        localStorage.setItem('theme', 'light');
-      }
+    function toggleTheme() {
+      const next = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
     }
 
     function loadTheme() {
-      const saved = localStorage.getItem('theme');
-      if (saved === 'light') {
-        document.body.classList.add('light-mode');
-        document.querySelectorAll('.theme-toggle-btn').forEach(btn => btn.textContent = '☀️');
-      }
+      let saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      // add a toggle to every top bar that lacks one; login/signup get a floating one
+      document.querySelectorAll('.topnav').forEach(nav => {
+        if (nav.querySelector('.theme-toggle')) return;
+        const b = document.createElement('button');
+        b.className = 'theme-toggle'; b.type = 'button'; b.onclick = toggleTheme;
+        const av = nav.querySelector('.avatar-btn');
+        let holder = av ? av.parentElement : nav;
+        if (av && holder === nav) {   // avatar sits directly in the bar: group it with the toggle
+          holder = document.createElement('div');
+          holder.style.cssText = 'display:flex;align-items:center;gap:8px;';
+          nav.insertBefore(holder, av);
+          holder.appendChild(av);
+        }
+        holder.insertBefore(b, av || null);
+      });
+      ['screen-login', 'screen-signup'].forEach(id => {
+        const sc = document.getElementById(id);
+        if (sc && !sc.querySelector('.theme-toggle')) {
+          const b = document.createElement('button');
+          b.className = 'theme-toggle theme-fab'; b.type = 'button'; b.onclick = toggleTheme;
+          sc.appendChild(b);
+        }
+      });
+      applyTheme(saved === 'dark' ? 'dark' : 'light');
     }
 
     loadTheme();
