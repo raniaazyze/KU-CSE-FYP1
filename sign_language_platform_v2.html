@@ -4240,12 +4240,31 @@
       const a = DIFF_ORDER[Math.min(...idx)], b = DIFF_ORDER[Math.max(...idx)];
       return a === b ? [a, DIFF_EN[a]] : [a + '~' + b, DIFF_EN[a] + '–' + DIFF_EN[b]];
     }
+    function pickLang(parts) {
+      const ko = parts.filter(p => HANGUL.test(p)), other = parts.filter(p => !HANGUL.test(p));
+      if (LANG === 'ko') return ko.length ? ko : parts;
+      return other.length ? other : parts;     // EN and MS: lesson text is stored in Korean and English only
+    }
+    function splitSentences(text) {
+      return (text || '').trim().split(/(?<=[.!?。])\s+|\n+/).map(s => s.trim()).filter(Boolean);
+    }
     function renderSteps(el, text) {
       if (!el) return;
-      const t = (text || '').trim();
-      if (!t) { el.innerHTML = ''; return; }
-      const parts = t.split(/(?<=[.!?。])\s+|\n+/).map(s => s.trim()).filter(Boolean).slice(0, 6);
+      el.dataset.src = text || '';
+      const parts = pickLang(splitSentences(text)).slice(0, 6);
       el.innerHTML = parts.map((p, i) => '<div class="step"><div class="step-n">' + (i + 1) + '</div><div class="step-t">' + esc(p) + '</div></div>').join('');
+    }
+    function renderTip(text) {
+      const tip = document.getElementById('learn-tip'), tt = document.getElementById('learn-tip-text');
+      if (!tip || !tt) return;
+      tt.dataset.src = text || '';
+      const t = pickLang(splitSentences(text)).join(' ');
+      tt.textContent = t;
+      tip.style.display = t ? 'flex' : 'none';
+    }
+    function refreshLessonText() {
+      for (const id of ['learn-desc', 'practice-steps']) { const e = document.getElementById(id); if (e && e.dataset.src !== undefined) renderSteps(e, e.dataset.src); }
+      const tt = document.getElementById('learn-tip-text'); if (tt && tt.dataset.src !== undefined) renderTip(tt.dataset.src);
     }
     function recPill(on) { const p = document.getElementById('rec-pill'); if (p) p.classList.toggle('on', !!on); }
 
@@ -4361,6 +4380,7 @@
       document.querySelectorAll('.lang-pill button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
       i18nWalk(document.body);
       refreshGreeting();
+      refreshLessonText();
     }
     function startI18n() {
       let saved = 'ko';
@@ -4405,8 +4425,7 @@
       const pn = document.getElementById('practice-name'); if (pn) pn.textContent = lesson.sign_name;
       renderSteps(document.getElementById('learn-desc'), lesson.description || '');
       renderSteps(document.getElementById('practice-steps'), lesson.description || '');
-      const tip = document.getElementById('learn-tip'), tt = document.getElementById('learn-tip-text');
-      if (tip && tt) { tt.textContent = lesson.hint || ''; tip.style.display = lesson.hint ? 'flex' : 'none'; }
+      renderTip(lesson.hint || '');
       const kind = document.getElementById('learn-kind');
       if (kind) {
         kind.style.display = 'none';

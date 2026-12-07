@@ -1,4 +1,4 @@
-"""Portable static lesson exchange. Run from either project's virtual environment.
+"""Portable lesson exchange (static signs, and moving signs J/Z without a static reference). Run from either project's virtual environment.
 
 No Flask/MediaPipe startup. Uses local config.py and PyMySQL only for database access.
 Import previews by default; --apply writes lessons, landmarks, media and profiles.
@@ -101,6 +101,14 @@ def validate_bundle(data):
         if lesson[key] is not None and not isinstance(lesson[key], str):
             raise ValueError('Demo URLs must be strings or null.')
     sys.path.insert(0, str(ROOT))
+    if data.get('kind') == 'moving':
+        # Moving signs (J, Z) have no static reference: recognition lives in
+        # recognition/moving_profiles.json, which is shared through git and keyed by sign name.
+        from moving_signs import moving_profile_for
+        if moving_profile_for(identity['sign_name']) is None:
+            raise ValueError('No moving profile for ' + identity['sign_name']
+                             + ' in recognition/moving_profiles.json. Pull the latest code first.')
+        return data
     from gesture_utils import validate, compare, apply_shape_checks
     landmarks = data.get('gesture', {}).get('landmarks')
     validate(landmarks)
@@ -126,15 +134,22 @@ def export_lessons(connection, ids, language, output):
             row = unique(cur.fetchall(), 'lesson ID')
             if not row:
                 raise ValueError('Lesson not found: ' + str(lesson_id))
-            cur.execute('SELECT landmark_json FROM GESTURE_DATA WHERE lesson_id=%s', (lesson_id,))
-            gesture = unique(cur.fetchall(), 'gesture reference')
-            if not gesture:
-                raise ValueError('Missing database gesture for lesson ' + str(lesson_id))
-            profile = profiles['lessons'].get(str(lesson_id))
-            data = {'format': 'fyp-static-lesson', 'version': 1,
-                    'identity': {'language': language, 'category': row[6], 'sign_name': row[0]},
-                    'category_description': row[7], 'lesson': dict(zip(FIELDS, row[:6])),
-                    'gesture': json.loads(gesture[0]), 'recognition_profile': copy.deepcopy(profile), 'assets': []}
+            sys.path.insert(0, str(ROOT))
+            from moving_signs import moving_profile_for
+            if moving_profile_for(row[0]) is not None:
+                data = {'format': 'fyp-static-lesson', 'version': 1, 'kind': 'moving',
+                        'identity': {'language': language, 'category': row[6], 'sign_name': row[0]},
+                        'category_description': row[7], 'lesson': dict(zip(FIELDS, row[:6])), 'assets': []}
+            else:
+                cur.execute('SELECT landmark_json FROM GESTURE_DATA WHERE lesson_id=%s', (lesson_id,))
+                gesture = unique(cur.fetchall(), 'gesture reference')
+                if not gesture:
+                    raise ValueError('Missing database gesture for lesson ' + str(lesson_id))
+                profile = profiles['lessons'].get(str(lesson_id))
+                data = {'format': 'fyp-static-lesson', 'version': 1,
+                        'identity': {'language': language, 'category': row[6], 'sign_name': row[0]},
+                        'category_description': row[7], 'lesson': dict(zip(FIELDS, row[:6])),
+                        'gesture': json.loads(gesture[0]), 'recognition_profile': copy.deepcopy(profile), 'assets': []}
             validate_bundle(data)
             assets = []
             for field in ('image_url', 'video_url'):
@@ -254,14 +269,15 @@ def apply_import(connection, plans):
                             (cat_id,) + tuple(data['lesson'][k] for k in FIELDS))
                 lesson_id = cur.lastrowid
             snapshots.append(snapshot)
-            cur.execute('SELECT landmark_json FROM GESTURE_DATA WHERE lesson_id=%s', (lesson_id,))
-            exists = unique(cur.fetchall(), 'gesture')
-            payload = json.dumps(data['gesture'], ensure_ascii=False, allow_nan=False)
-            if exists:
-                cur.execute('UPDATE GESTURE_DATA SET landmark_json=%s WHERE lesson_id=%s', (payload, lesson_id))
-            else:
-                cur.execute('INSERT INTO GESTURE_DATA (lesson_id,landmark_json) VALUES (%s,%s)', (lesson_id, payload))
-            profiles['lessons'][str(lesson_id)] = data['recognition_profile']
+            if data.get('kind') != 'moving':
+                cur.execute('SELECT landmark_json FROM GESTURE_DATA WHERE lesson_id=%s', (lesson_id,))
+                exists = unique(cur.fetchall(), 'gesture')
+                payload = json.dumps(data['gesture'], ensure_ascii=False, allow_nan=False)
+                if exists:
+                    cur.execute('UPDATE GESTURE_DATA SET landmark_json=%s WHERE lesson_id=%s', (payload, lesson_id))
+                else:
+                    cur.execute('INSERT INTO GESTURE_DATA (lesson_id,landmark_json) VALUES (%s,%s)', (lesson_id, payload))
+                profiles['lessons'][str(lesson_id)] = data['recognition_profile']
             for dest, content in plan['media']:
                 if not dest.exists():
                     dest.parent.mkdir(parents=True, exist_ok=True)

@@ -48,7 +48,7 @@ Python, Flask, MediaPipe Hands, OpenCV, MySQL, plain HTML/JS frontend.
 | `recognition/moving_profiles.json` | Moving-sign profiles, keyed by **sign name** (committed) |
 | `tools/make_profile.py` | Builds a static profile from a reference-experiment JSON export |
 | `tools/make_moving_profile.py` | Builds a moving-sign profile from DTW-experiment recordings |
-| `tools/lesson_transfer.py` | Exports and imports lessons between laptops |
+| `tools/lesson_transfer.py` | Exports and imports lessons between laptops (static signs, and moving signs J/Z, which carry only the lesson text and use `recognition/moving_profiles.json`) |
 | `tools/check_lessons.py`, `tools/check_categories.py` | Print lesson and category IDs from your local database |
 | `shared_lessons/` | Exported lesson JSON files shared through git |
 | `test_*.py` | Unit tests (tip contact, finger crossing, DTW features, moving signs) |
@@ -99,7 +99,7 @@ python tools/lesson_transfer.py import --files shared_lessons/<file>.json --appl
 ## Tests
 
 ```bash
-python -m unittest test_moving_signs test_dtw_sequences test_tip_contact test_finger_cross
+python -m unittest test_lesson_transfer_moving test_moving_signs test_dtw_sequences test_tip_contact test_finger_cross
 ```
 
 ## Known limitations
