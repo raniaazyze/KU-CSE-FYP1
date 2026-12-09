@@ -11,7 +11,7 @@
     "sign_name": "N",
     "difficulty": "어려움",
     "video_url": null,
-    "image_url": null,
+    "image_url": "/static/uploads/images/lesson_25_5c8fbb7cb5da4025bb2d77e84f9358e2.png",
     "description": "Make a fist with your dominant hand, fold your index and middle fingers down over your thumb so the thumb is tucked underneath, and keep your ring and little fingers curled in.\n\n주로 사용하는 손으로 주먹을 쥐고, 검지와 중지를 엄지 위로 덮어 엄지가 아래에 숨도록 하며, 약지와 새끼손가락은 안으로 말아 줍니다.",
     "hint": ""
   },
@@ -188,5 +188,11 @@
       "validation_scope": "Limit built from the five references only; fresh-data evaluation pending."
     }
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/06bfc6b5a1b7e832ddf43a07c9a88af0f17cb53e07fd0b4378868f165e2095b1.png",
+      "sha256": "06bfc6b5a1b7e832ddf43a07c9a88af0f17cb53e07fd0b4378868f165e2095b1"
+    }
+  ]
 }

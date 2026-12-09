@@ -11,7 +11,7 @@
     "sign_name": "P",
     "difficulty": "어려움",
     "video_url": null,
-    "image_url": null,
+    "image_url": "/static/uploads/images/lesson_27_6c921143cea64436b9e539cae126c034.png",
     "description": "Point your hand downward, extend your index finger straight out, extend your middle finger slightly lower, and touch your thumb to the middle finger. Keep your other fingers curled.\n\n손을 아래쪽으로 향하게 하고, 검지를 곧게 펴고 중지를 조금 아래로 펴서 엄지를 중지에 닿게 합니다. 나머지 손가락은 구부려 둡니다.",
     "hint": ""
   },
@@ -188,5 +188,11 @@
       "validation_scope": "Limit built from the five references only; fresh-data evaluation pending."
     }
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/2701d6cb71a0d90e51a67d0d1173f461db094b18fb9c0ffb872098165a842110.png",
+      "sha256": "2701d6cb71a0d90e51a67d0d1173f461db094b18fb9c0ffb872098165a842110"
+    }
+  ]
 }

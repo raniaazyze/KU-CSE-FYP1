@@ -11,7 +11,7 @@
     "sign_name": "T",
     "difficulty": "어려움",
     "video_url": null,
-    "image_url": null,
+    "image_url": "/static/uploads/images/lesson_31_c995eec68c8240868aa76aec6c7b099d.png",
     "description": "Make a fist and tuck your thumb between your index and middle fingers, so the thumb tip shows between them.\n\n주먹을 쥐고, 엄지를 검지와 중지 사이에 끼워 엄지 끝이 두 손가락 사이로 보이도록 합니다.",
     "hint": ""
   },
@@ -188,5 +188,11 @@
       "validation_scope": "Limit built from the five references only; fresh-data evaluation pending."
     }
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/029fbde09650a35acbdff0b39a1033e3842d498e2b3a57e4d4eaa8fe617dbc36.png",
+      "sha256": "029fbde09650a35acbdff0b39a1033e3842d498e2b3a57e4d4eaa8fe617dbc36"
+    }
+  ]
 }

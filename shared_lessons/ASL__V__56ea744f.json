@@ -11,7 +11,7 @@
     "sign_name": "V",
     "difficulty": "쉬움",
     "video_url": null,
-    "image_url": null,
+    "image_url": "/static/uploads/images/lesson_33_134479a75c6149ea8da0bf4e2dd39d56.png",
     "description": "Hold your hand up and extend your index and middle fingers straight up, spread apart in a \"V\" shape. Curl your ring and little fingers and hold them down with your thumb.\n\n손을 들어 검지와 중지를 \"V\" 모양으로 벌려 위로 곧게 펴고, 약지와 새끼손가락은 접어 엄지로 눌러 줍니다.",
     "hint": ""
   },
@@ -189,5 +189,11 @@
       "validation_scope": "Limits built from the five references only; fresh-data evaluation pending."
     }
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/f11ef106c8c38eee1ea58fadc5419fb7bc744988ac5cec181533f8c18d11d988.png",
+      "sha256": "f11ef106c8c38eee1ea58fadc5419fb7bc744988ac5cec181533f8c18d11d988"
+    }
+  ]
 }

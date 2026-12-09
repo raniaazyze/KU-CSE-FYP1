@@ -11,7 +11,7 @@
     "sign_name": "S",
     "difficulty": "쉬움",
     "video_url": null,
-    "image_url": null,
+    "image_url": "/static/uploads/images/lesson_30_901b4a8645c24ab584ea335127070d32.png",
     "description": "Make a fist and fold your thumb across the front of your curled fingers.\n\n주먹을 쥐고, 엄지를 구부린 손가락들의 앞쪽으로 가로질러 놓습니다.",
     "hint": ""
   },
@@ -188,5 +188,11 @@
       "validation_scope": "Limit built from the five references only; fresh-data evaluation pending."
     }
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/b96b83a6d64d1955998015d34c551b6b3b5ed1e33c496d8da075dfbbedd17316.png",
+      "sha256": "b96b83a6d64d1955998015d34c551b6b3b5ed1e33c496d8da075dfbbedd17316"
+    }
+  ]
 }

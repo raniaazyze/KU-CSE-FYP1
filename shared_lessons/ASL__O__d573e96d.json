@@ -11,7 +11,7 @@
     "sign_name": "O",
     "difficulty": "보통",
     "video_url": null,
-    "image_url": null,
+    "image_url": "/static/uploads/images/lesson_26_b9da1da4e5be44abb8684388766db3b7.png",
     "description": "Curve all of your fingers and bring their tips together to touch your thumb tip, forming a round \"O\" shape.\n\n모든 손가락을 둥글게 구부려 손끝을 엄지 끝에 맞대어 동그란 \"O\" 모양을 만듭니다.",
     "hint": ""
   },
@@ -188,5 +188,11 @@
       "validation_scope": "Limit built from the five references only; fresh-data evaluation pending."
     }
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/df3675fa9aa28a2912c9a4e0c672a8853fb32a7909ca14fe91371aef759d105a.png",
+      "sha256": "df3675fa9aa28a2912c9a4e0c672a8853fb32a7909ca14fe91371aef759d105a"
+    }
+  ]
 }

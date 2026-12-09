@@ -11,10 +11,16 @@
   "lesson": {
     "sign_name": "J",
     "difficulty": "보통",
-    "video_url": null,
+    "video_url": "/static/uploads/videos/lesson_37_99613e227acb4435a4238ed9f7a9eea3.mp4",
     "image_url": null,
     "description": "Make the \"I\" handshape with your little finger pointing up and your other fingers curled into a fist. Then draw the letter \"J\" in the air by moving your hand downward and curving it up to the side.\n\n새끼손가락을 위로 세우고 나머지 손가락은 주먹을 쥔 \"I\" 모양을 만듭니다. 그런 다음 손을 아래로 내리며 옆으로 휘어 올려 공중에 \"J\"를 그립니다.",
     "hint": "moving sign"
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "video_url",
+      "file": "media/b7a062508b9c3733604b854f978d22c95d0df1f7102b4a100165c74741c728d7.mp4",
+      "sha256": "b7a062508b9c3733604b854f978d22c95d0df1f7102b4a100165c74741c728d7"
+    }
+  ]
 }

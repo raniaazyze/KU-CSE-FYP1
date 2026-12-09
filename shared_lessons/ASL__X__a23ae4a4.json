@@ -11,7 +11,7 @@
     "sign_name": "X",
     "difficulty": "보통",
     "video_url": null,
-    "image_url": null,
+    "image_url": "/static/uploads/images/lesson_35_186cfbd2e9e64b2d96ef9150745f04fe.png",
     "description": "Make a fist and raise your index finger, bending it into a hook at the middle joint. Keep your thumb across your other fingers.\n\n주먹을 쥔 상태에서 검지만 세워 가운데 관절을 갈고리처럼 구부립니다. 엄지는 나머지 손가락 위에 놓습니다.",
     "hint": ""
   },
@@ -188,5 +188,11 @@
       "validation_scope": "Limit built from the five references only; fresh-data evaluation pending."
     }
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/39268b82507704d4cd7da881c239f81cf162034fd9c32c92befdcb2fd21c5d8e.png",
+      "sha256": "39268b82507704d4cd7da881c239f81cf162034fd9c32c92befdcb2fd21c5d8e"
+    }
+  ]
 }

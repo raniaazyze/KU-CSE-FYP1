@@ -11,7 +11,7 @@
     "sign_name": "Y",
     "difficulty": "쉬움",
     "video_url": null,
-    "image_url": "/static/uploads/images/lesson_30_a1a5394f37c5417c856cc633fbb666a8.png",
+    "image_url": "/static/uploads/images/lesson_36_1eba0a3a167f480c8581894f499ac21a.png",
     "description": "Extend your thumb and little finger outward, and curl your index, middle and ring fingers into your palm.\n\n엄지와 새끼손가락을 바깥쪽으로 펴고, 검지, 중지, 약지는 손바닥 안으로 말아 줍니다.",
     "hint": ""
   },
@@ -177,8 +177,8 @@
   "assets": [
     {
       "field": "image_url",
-      "file": "media/c93351d8ea455545d9a7296fa2e39b95cb7dd91c37ed81c776e8b6a3a6280e9d.png",
-      "sha256": "c93351d8ea455545d9a7296fa2e39b95cb7dd91c37ed81c776e8b6a3a6280e9d"
+      "file": "media/35d950ea584d2e1c183634b37c90c20cdb65103738465968eb43f5968fc3f7e7.png",
+      "sha256": "35d950ea584d2e1c183634b37c90c20cdb65103738465968eb43f5968fc3f7e7"
     }
   ]
 }

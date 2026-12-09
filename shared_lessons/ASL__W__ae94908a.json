@@ -11,7 +11,7 @@
     "sign_name": "W",
     "difficulty": "쉬움",
     "video_url": null,
-    "image_url": null,
+    "image_url": "/static/uploads/images/lesson_34_a7f9feccadd6474099821e203ea10cd7.png",
     "description": "Hold your hand up and extend your index, middle and ring fingers upward, spread apart. Hold your little finger down with your thumb.\n\n손을 들어 검지, 중지, 약지를 벌려 위로 펴고, 새끼손가락은 엄지로 눌러 줍니다.",
     "hint": ""
   },
@@ -192,5 +192,11 @@
       "validation_scope": "Limits built from the five references only; fresh-data evaluation pending."
     }
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "image_url",
+      "file": "media/2a149792373d2b2c8b89a190ab7963f2b17903a489f39b78d0f5519de664919a.png",
+      "sha256": "2a149792373d2b2c8b89a190ab7963f2b17903a489f39b78d0f5519de664919a"
+    }
+  ]
 }
