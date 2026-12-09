@@ -134,11 +134,13 @@ def export_lessons(connection, ids, language, output):
             row = unique(cur.fetchall(), 'lesson ID')
             if not row:
                 raise ValueError('Lesson not found: ' + str(lesson_id))
+            # A category already named "ASL · X" exports as "X": import adds the prefix back.
+            category_name = row[6][len(language) + 3:] if row[6].startswith(language + ' · ') else row[6]
             sys.path.insert(0, str(ROOT))
             from moving_signs import moving_profile_for
             if moving_profile_for(row[0]) is not None:
                 data = {'format': 'fyp-static-lesson', 'version': 1, 'kind': 'moving',
-                        'identity': {'language': language, 'category': row[6], 'sign_name': row[0]},
+                        'identity': {'language': language, 'category': category_name, 'sign_name': row[0]},
                         'category_description': row[7], 'lesson': dict(zip(FIELDS, row[:6])), 'assets': []}
             else:
                 cur.execute('SELECT landmark_json FROM GESTURE_DATA WHERE lesson_id=%s', (lesson_id,))
@@ -147,7 +149,7 @@ def export_lessons(connection, ids, language, output):
                     raise ValueError('Missing database gesture for lesson ' + str(lesson_id))
                 profile = profiles['lessons'].get(str(lesson_id))
                 data = {'format': 'fyp-static-lesson', 'version': 1,
-                        'identity': {'language': language, 'category': row[6], 'sign_name': row[0]},
+                        'identity': {'language': language, 'category': category_name, 'sign_name': row[0]},
                         'category_description': row[7], 'lesson': dict(zip(FIELDS, row[:6])),
                         'gesture': json.loads(gesture[0]), 'recognition_profile': copy.deepcopy(profile), 'assets': []}
             validate_bundle(data)

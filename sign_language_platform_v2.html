@@ -2120,7 +2120,6 @@
             <option value="지문자">기본 손가락 철자 / Fingerspelling</option>
             <option value="숫자">숫자 / Numbers</option>
             <option value="인사">인사 / Greetings</option>
-            <option value="일상">일상 표현 / Daily</option>
           </select>
           <div class="field-label">난이도 / Difficulty</div>
           <select class="field-input" id="add-diff" style="cursor:pointer;">
@@ -4229,7 +4228,7 @@
     const CAT_COLORS = ['teal', 'blue', 'amber', 'red'];
     const RING_COLORS = { teal: 'var(--teal)', blue: 'var(--tile-blue-fg)', amber: '#E8A200', red: 'var(--tile-red-fg)' };
     function catMeta(name, idx) {
-      const m = CAT_META[name];
+      const m = CAT_META[name] || CAT_META[String(name || '').replace(/^[A-Za-z]+ · /, '')];
       if (m) return m;
       const color = CAT_COLORS[idx % 4];
       return { tile: (name || '?').trim().charAt(0), color, ring: RING_COLORS[color] };
