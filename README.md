@@ -4,7 +4,7 @@
 
 *Konkuk University, Department of Computer Science and Engineering – Graduation Project Result*
 
-Team: Rujhan and Rania. The software is registered here for the Anchor Project (앵커사업) first-year report.
+Team: 루즈한 (202314516), 라니아 (202313534). The software is registered here for the Anchor Project (앵커사업) first-year report.
 
 <details>
 <summary><b>🇰🇷 한국어 설명 보기 (클릭하여 펼치기) / Korean version (click to expand)</b></summary>
@@ -70,7 +70,7 @@ pip install -r requirements.txt
 
 ### 팀
 
-Rujhan, Rania – 건국대학교 컴퓨터공학부 (졸업프로젝트, 2026).
+루즈한 (202314516), 라니아 (202313534) – 건국대학교 컴퓨터공학부 (졸업프로젝트, 2026).
 
 </details>
 
@@ -200,7 +200,7 @@ python -m unittest test_lesson_transfer_moving test_moving_signs test_dtw_sequen
 
 - Results so far come from small development datasets; thresholds are provisional and need testing with more people and both hands.
 - DTW handles speed differences only. For Z, the path is compared at its recorded size, so a very small Z can fail.
-- Every letter A–Z has a profile (A–M by Rania, N–Z by Rujhan), but the weakest are N (can be confused with M and T), Q (angles are noisy; it relies on a thumb-distance check), and the fist-like signs (A, E, M, N, S, T), where the thumb position is hard to measure.
+- Every letter A–Z has a profile (A–M by 라니아, N–Z by 루즈한), but the weakest are N (can be confused with M and T), Q (angles are noisy; it relies on a thumb-distance check), and the fist-like signs (A, E, M, N, S, T), where the thumb position is hard to measure.
 - Right-hand attempts often score lower than left-hand ones when the reference was recorded with the left hand.
 - Moving-sign thresholds were tuned on one person's recordings. Hello and Thank you are both one-hand motions near the face, and Thank you also uses a hand-set hand-shape limit (0.30) chosen from the recordings. Practice records at about 7 frames per second against about 17 on the experiment page, so live scores can be lower than the profile preview.
 - The Malay interface text was written by the team and has not been reviewed by a native speaker. Lesson descriptions are only translated where the database holds `[KO]`, `[EN]` and `[MS]` sections.
@@ -209,4 +209,4 @@ python -m unittest test_lesson_transfer_moving test_moving_signs test_dtw_sequen
 
 ## Team
 
-Rujhan and Rania, Department of Computer Science and Engineering, Konkuk University (graduation project, 2026).
+루즈한 (202314516) and 라니아 (202313534), Department of Computer Science and Engineering, Konkuk University (graduation project, 2026).
