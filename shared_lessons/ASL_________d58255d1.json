@@ -1,0 +1,20 @@
+{
+  "format": "fyp-static-lesson",
+  "version": 1,
+  "kind": "moving",
+  "identity": {
+    "language": "ASL",
+    "category": "인사",
+    "sign_name": "감사합니다"
+  },
+  "category_description": "Greetings",
+  "lesson": {
+    "sign_name": "감사합니다",
+    "difficulty": "쉬움",
+    "video_url": null,
+    "image_url": null,
+    "description": "[KO]\n손끝을 턱에 댄 뒤, 손을 앞쪽 아래로 부드럽게 내밉니다.\n\n[EN]\nTouch your fingertips to your chin, then move your hand forward and slightly down.\n\n[MS]\nSentuh dagu dengan hujung jari, kemudian gerakkan tangan ke hadapan dan sedikit ke bawah.",
+    "hint": ""
+  },
+  "assets": []
+}
