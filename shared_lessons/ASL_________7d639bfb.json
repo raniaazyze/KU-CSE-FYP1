@@ -1,0 +1,20 @@
+{
+  "format": "fyp-static-lesson",
+  "version": 1,
+  "kind": "moving",
+  "identity": {
+    "language": "ASL",
+    "category": "인사",
+    "sign_name": "안녕하세요"
+  },
+  "category_description": "Greetings",
+  "lesson": {
+    "sign_name": "안녕하세요",
+    "difficulty": "쉬움",
+    "video_url": null,
+    "image_url": null,
+    "description": "the usual flat-hand salute from the forehead, moving outward.",
+    "hint": ""
+  },
+  "assets": []
+}
