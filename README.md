@@ -1,9 +1,78 @@
 # Sign Language Learning and Gesture Recognition Platform
 
 **건국대학교 컴퓨터공학부 졸업프로젝트 결과물**
+
 *Konkuk University, Department of Computer Science and Engineering – Graduation Project Result*
 
 Team: Rujhan and Rania. The software is registered here for the Anchor Project (앵커사업) first-year report.
+
+<details>
+<summary><b>🇰🇷 한국어 설명 보기 (클릭하여 펼치기) / Korean version (click to expand)</b></summary>
+
+## 수어 학습 및 제스처 인식 플랫폼
+
+웹캠으로 손 동작을 인식해 수어를 배우고 연습할 수 있는 웹 기반 수어 학습 시스템입니다 (건국대학교 졸업프로젝트). 사용자는 참조 이미지/영상으로 수어를 학습한 뒤, 웹캠 앞에서 직접 따라 합니다. 시스템은 MediaPipe로 손 랜드마크를 추출하고 저장된 기준 데이터와 비교하여 **정답** 또는 **다시 시도**로 알려 줍니다.
+
+목표: 수어 학습의 접근성을 높이고 청인과 농인 사이의 의사소통 장벽을 낮추는 것.
+
+### 주요 기능
+
+- **학습 모드** – 수어를 선택하고 참조 이미지나 영상으로 학습합니다.
+- **연습 모드** – 웹캠 앞에서 수어를 하면 기준 데이터와 비교하여 점수와 피드백을 줍니다. 통과할 때까지 반복할 수 있습니다.
+- **정적 수어 (A–I, K–Y, 숫자 0–9)** – 손가락 관절 각도 10개로 평가합니다. 기준은 5회 촬영의 평균이며 통과 점수는 수어마다 다릅니다. 일부 수어는 손끝 접촉/분리, 손가락 벌림/붙임, 손가락 교차 확인을 추가로 사용합니다 (`static_recognition.py`).
+- **움직이는 수어 (J, Z, 안녕하세요, 감사합니다)** – 연습 화면에서 약 3초간 손 랜드마크를 녹화하고, 서버가 손끝 한 점의 이동 경로를 DTW(동적 시간 정합)로 기준 경로와 비교합니다. 손 모양과 동작 크기도 함께 확인합니다 (`moving_signs.py`).
+- **UI 언어** – 한국어 / English / Bahasa Melayu (헤더의 KO / EN / MS 버튼), 밝은/어두운 테마.
+- **카테고리** – `ASL · 지문자`(A–Z), `ASL · 숫자`(0–9), `ASL · 인사`.
+- **관리자 페이지** – 수어(레슨)와 카테고리 추가, 수정, 삭제.
+
+### 기술 스택
+
+Python, Flask, MediaPipe Hands, OpenCV, MySQL, HTML/JS 프런트엔드.
+
+### 실행 방법
+
+```bash
+python -m venv venv
+source venv/Scripts/activate      # Windows (Git Bash)
+pip install -r requirements.txt
+```
+
+1. MySQL에 `sueo_platform` 데이터베이스를 만들고 `db.sql`로 테이블을 생성합니다.
+2. `config.example.py`를 `config.py`로 복사하고 DB 정보를 입력합니다 (`config.py`는 커밋하지 않습니다).
+3. 레슨 불러오기 (앱을 먼저 종료하세요. 첫 명령은 미리보기입니다):
+   ```bash
+   python tools/lesson_transfer.py import --files shared_lessons/*.json
+   python tools/lesson_transfer.py import --files shared_lessons/*.json --apply
+   ```
+4. 실행: `python app.py` 후 출력된 주소로 접속합니다.
+
+### 데모 계정 (`db.sql`이 생성, 데모 전용)
+
+| 역할 | 로그인(이메일) | 비밀번호 |
+|---|---|---|
+| 관리자 | `admin@sueo.com` | `test1234` |
+| 학습자 | `ruzhan@email.com` 또는 `rania@email.com` | `test1234` |
+
+로그인 화면에서 **학습자** 또는 **관리자**를 먼저 선택하세요. 회원가입으로 만든 계정은 항상 학습자입니다.
+
+### 새 수어 추가, 레슨 공유, 테스트
+
+자세한 명령어는 아래 영어 본문의 *Adding a new sign*, *Adding a moving sign*, *Sharing lessons between laptops*, *Tests* 항목과 같습니다.
+
+### 알려진 한계
+
+- 결과는 소규모 개발 데이터로 얻은 것이며, 기준값은 잠정적입니다. 더 많은 사람과 양손으로 추가 검증이 필요합니다.
+- 움직이는 수어의 기준값은 한 사람의 녹화 데이터로 조정했습니다. 안녕하세요와 감사합니다는 둘 다 얼굴 근처에서 하는 한 손 동작이라 서로 혼동될 수 있습니다.
+- 연습 화면은 초당 약 7프레임으로 녹화하여 실험 화면(약 17프레임)보다 점수가 낮게 나올 수 있습니다.
+- N(M, T와 혼동), Q(각도 오차가 큼), 주먹 모양 수어(A, E, M, N, S, T)는 인식이 상대적으로 약합니다.
+- 말레이어 UI 문구는 팀이 직접 작성했으며 원어민 검수를 거치지 않았습니다.
+- 양손 수어는 현재 점수화하지 않습니다.
+
+### 팀
+
+Rujhan, Rania – 건국대학교 컴퓨터공학부 (졸업프로젝트, 2026).
+
+</details>
 
 A web-based sign language learning system (Konkuk University final-year project). Users learn signs from reference images/videos, then practise in front of a webcam. The system extracts hand landmarks with MediaPipe, compares them with stored reference data, and replies **correct** or **try again**.
 
