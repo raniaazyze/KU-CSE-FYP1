@@ -11,10 +11,16 @@
   "lesson": {
     "sign_name": "감사합니다",
     "difficulty": "쉬움",
-    "video_url": null,
+    "video_url": "/static/uploads/videos/lesson_39_34f8d5ef01c04b8388c4a6984557478e.mp4",
     "image_url": null,
     "description": "[KO]\n손끝을 턱에 댄 뒤, 손을 앞쪽 아래로 부드럽게 내밉니다.\n\n[EN]\nTouch your fingertips to your chin, then move your hand forward and slightly down.\n\n[MS]\nSentuh dagu dengan hujung jari, kemudian gerakkan tangan ke hadapan dan sedikit ke bawah.",
     "hint": ""
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "video_url",
+      "file": "media/2ee1b11548d45c95722b8c07fa75b6d025d2737ec42150fa033c4bab8e2133ea.mp4",
+      "sha256": "2ee1b11548d45c95722b8c07fa75b6d025d2737ec42150fa033c4bab8e2133ea"
+    }
+  ]
 }

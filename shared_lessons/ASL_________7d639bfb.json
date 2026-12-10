@@ -11,10 +11,16 @@
   "lesson": {
     "sign_name": "안녕하세요",
     "difficulty": "쉬움",
-    "video_url": null,
+    "video_url": "/static/uploads/videos/lesson_4_fbafe7d840a3472e9266675f622fffa5.mp4",
     "image_url": null,
-    "description": "the usual flat-hand salute from the forehead, moving outward.",
+    "description": "[KO]\n손가락을 펴고 모아 손을 평평하게 만드세요. 손바닥이 바깥쪽을 향하도록 손을 이마 옆에 댄 뒤, 가볍게 경례하듯 앞으로 움직이세요.\n\n[EN]\nKeep your fingers straight and together, forming a flat hand. With your palm facing outward, place your hand beside your forehead, then move it forward in a small salute.\n\n[MS]\nLuruskan dan rapatkan jari untuk membentuk tangan yang rata. Dengan tapak tangan menghadap ke luar, letakkan tangan di sisi dahi, kemudian gerakkannya ke hadapan seperti memberi tabik ringan.",
     "hint": ""
   },
-  "assets": []
+  "assets": [
+    {
+      "field": "video_url",
+      "file": "media/996de47109936cb480412dfddcee675c5123cfe924ffd472b50382a5cbb2dc9a.mp4",
+      "sha256": "996de47109936cb480412dfddcee675c5123cfe924ffd472b50382a5cbb2dc9a"
+    }
+  ]
 }
