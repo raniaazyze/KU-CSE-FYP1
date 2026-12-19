@@ -4,6 +4,10 @@
 --  Last Updated: 2026-06-03
 -- ============================================================
 
+-- Read this script as UTF-8. On Korean Windows, mysql.exe otherwise decodes it as cp949
+-- and the Korean ENUM values (쉬움, 보통, 어려움) are stored garbled.
+SET NAMES utf8mb4;
+
 -- ── STEP 1: CREATE & SELECT DATABASE ──────────────────────
 CREATE DATABASE IF NOT EXISTS sueo_platform;
 USE sueo_platform;
@@ -62,14 +66,7 @@ CREATE TABLE USER_PROGRESS (
 );
 
 
--- ── STEP 3: INSERT SAMPLE DATA ────────────────────────────
-
--- Categories
-INSERT INTO CATEGORIES (name, description) VALUES
-  ('지문자', 'Basic Fingerspelling'),
-  ('숫자',   'Numbers'),
-  ('인사',   'Greetings'),
-  ('일상',   'Daily Expressions');
+-- ── STEP 3: INSERT DEMO USERS ────────────────────────────
 
 -- Users (passwords will be updated with bcrypt hash in Step 4)
 INSERT INTO USERS (username, email, password, role) VALUES
@@ -77,13 +74,9 @@ INSERT INTO USERS (username, email, password, role) VALUES
   ('ruzhan', 'ruzhan@email.com',    'TEMP_REPLACE', 'user'),
   ('rania',  'rania@email.com',     'TEMP_REPLACE', 'user');
 
--- Lessons
-INSERT INTO LESSONS (category_id, sign_name, difficulty, description, hint) VALUES
-  (1, 'A',      '쉬움', '손을 주먹 쥐고 엄지를 옆으로 세웁니다.',         '엄지가 옆을 향해야 해요'),
-  (1, 'B',      '쉬움', '손가락 네 개를 붙여 위로 펴고 엄지는 접습니다.', '손가락을 붙여주세요'),
-  (2, '1',      '쉬움', '검지 손가락만 펴서 위를 가리킵니다.',             '검지만 펴세요'),
-  (3, '안녕하세요', '쉬움', '손을 위로 들어 좌우로 흔드세요.',             '손을 더 크게 흔들어보세요'),
-  (4, '밥',     '보통', '손을 입 방향으로 가져갑니다.',                    '손을 입쪽으로');
+-- No sample categories or lessons are inserted here. Run the lesson import
+-- (python tools/lesson_transfer.py import --files shared_lessons/*.json --apply)
+-- to create the ASL categories and lessons.
 
 
 -- ── STEP 4: UPDATE PASSWORDS WITH BCRYPT HASH ────────────
