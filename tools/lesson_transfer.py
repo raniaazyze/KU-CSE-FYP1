@@ -5,6 +5,7 @@ Import previews by default; --apply writes lessons, landmarks, media and profile
 """
 import argparse
 import copy
+import glob
 import hashlib
 import importlib
 import json
@@ -303,6 +304,18 @@ def apply_import(connection, plans):
     print('IMPORTED. Local backups:', backup)
 
 
+def expand_files(patterns):
+    """Expand wildcards ourselves: PowerShell and cmd.exe pass `*.json` to the program unchanged."""
+    files = []
+    for pattern in patterns:
+        text = str(pattern)
+        matches = sorted(glob.glob(text)) if glob.has_magic(text) else [text]
+        if not matches:
+            raise SystemExit('No files match: ' + text)
+        files.extend(Path(match) for match in matches)
+    return files
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
@@ -315,6 +328,8 @@ def main():
     imp.add_argument('--category-name', help='Explicit local category to use; only combine signs of the SAME language.')
     imp.add_argument('--apply', action='store_true', help='Write changes. Without this, only preview.')
     args = parser.parse_args()
+    if args.command == 'import':
+        args.files = expand_files(args.files)
     connection = connect()
     try:
         if args.command == 'export':

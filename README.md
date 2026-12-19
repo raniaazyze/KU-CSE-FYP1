@@ -31,20 +31,24 @@ Python, Flask, MediaPipe Hands, OpenCV, MySQL, HTML/JS 프런트엔드.
 
 ### 실행 방법
 
+Python 3.11을 권장합니다.
+
 ```bash
 python -m venv venv
 source venv/Scripts/activate      # Windows (Git Bash)
+# PowerShell: venv\Scripts\Activate.ps1   (오류가 나면 먼저: Set-ExecutionPolicy -Scope Process Bypass)
+# cmd.exe:    venv\Scripts\activate.bat
 pip install -r requirements.txt
 ```
 
-1. MySQL에 `sueo_platform` 데이터베이스를 만들고 `db.sql`로 테이블을 생성합니다.
-2. `config.example.py`를 `config.py`로 복사하고 DB 정보를 입력합니다 (`config.py`는 커밋하지 않습니다).
+1. MySQL에서 `db.sql`을 실행합니다. `sueo_platform` 데이터베이스와 테이블이 함께 만들어집니다 (`mysql -u root -p < db.sql` 또는 MySQL Workbench에서 파일 실행. Windows에서 `mysql` 명령이 없다고 나오면 Workbench를 사용하세요).
+2. `config.example.py`를 `config.py`로 복사하고 5줄(`MYSQL_HOST`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DB`, `SECRET_KEY`)을 모두 채웁니다 (`config.py`는 커밋하지 않습니다).
 3. 레슨 불러오기 (앱을 먼저 종료하세요. 첫 명령은 미리보기입니다):
    ```bash
    python tools/lesson_transfer.py import --files shared_lessons/*.json
    python tools/lesson_transfer.py import --files shared_lessons/*.json --apply
    ```
-4. 실행: `python app.py` 후 출력된 주소로 접속합니다.
+4. 실행: `python app.py` 후 `http://127.0.0.1:5000` 또는 `http://localhost:5000`으로 접속합니다 (IP 주소로 접속하면 Chrome이 웹캠을 막습니다).
 
 ### 데모 계정 (`db.sql`이 생성, 데모 전용)
 
@@ -95,16 +99,18 @@ Python, Flask, MediaPipe Hands, OpenCV, MySQL, plain HTML/JS frontend.
 
 ## Setup
 
-1. Clone the repo and create a virtual environment:
+1. Install Python 3.11 (recommended), clone the repo and create a virtual environment:
    ```bash
    python -m venv venv
    source venv/Scripts/activate      # Windows (Git Bash); on macOS/Linux: source venv/bin/activate
+   # PowerShell: venv\Scripts\Activate.ps1   (if blocked, first run: Set-ExecutionPolicy -Scope Process Bypass)
+   # cmd.exe:    venv\Scripts\activate.bat
    pip install -r requirements.txt
    ```
-   Versions are pinned (`opencv-contrib-python==4.11.0.86`, `numpy==1.26.4`, `mediapipe==0.10.21`). Please do not upgrade them.
-2. Create a MySQL database named `sueo_platform` and load the schema from `db.sql`.
-3. Copy `config.example.py` to `config.py` and fill in your database credentials. Do not commit `config.py`.
-4. Run the app and open the address it prints:
+   Versions are pinned (`opencv-contrib-python==4.11.0.86`, `mediapipe==0.10.21`, `numpy<2`, which installs 1.26.x). Please do not upgrade them.
+2. Run `db.sql` in MySQL. It creates the `sueo_platform` database and its tables: `mysql -u root -p < db.sql`, or open the file in MySQL Workbench. On Windows, if `mysql` is not recognised, use Workbench.
+3. Copy `config.example.py` to `config.py` and fill in all five lines (`MYSQL_HOST`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DB`, `SECRET_KEY`). Do not commit `config.py`.
+4. Run the app and open `http://127.0.0.1:5000` (or `http://localhost:5000`). Opening it through a LAN IP address makes Chrome block the webcam:
    ```bash
    python app.py
    ```
