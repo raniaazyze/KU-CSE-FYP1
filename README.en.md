@@ -208,6 +208,8 @@ Select Learner or Admin before logging in. Registered accounts are learners.
 
 Improved scoring requires an enabled static profile. A lesson without one falls back to the original coordinate-comparison method.
 
+With the app running, open http://127.0.0.1:5000/static/reference_experiment_multi.html in your browser.
+
 1. Add the lesson in Admin and save its initial camera reference.
 2. In `static/reference_experiment_multi.html`, capture five references and separate correct/incorrect test poses, then export JSON.
 3. Preview the profile, then apply it.

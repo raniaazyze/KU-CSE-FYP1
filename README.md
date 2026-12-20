@@ -208,6 +208,8 @@ python app.py
 
 개선된 채점은 활성화된 정적 프로필이 있는 레슨에만 적용됩니다. 프로필이 없으면 기존 좌표 비교 방식으로 돌아갑니다.
 
+앱을 실행한 상태에서 브라우저로 http://127.0.0.1:5000/static/reference_experiment_multi.html 에 접속합니다.
+
 1. 관리자 화면에서 레슨을 추가하고 카메라로 기본 참조를 저장합니다.
 2. `static/reference_experiment_multi.html`에서 참조 5회와 별도의 올바른·잘못된 자세를 촬영하고 JSON을 내보냅니다.
 3. 프로필을 미리 확인한 후 반영합니다.
